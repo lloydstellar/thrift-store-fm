@@ -41,3 +41,23 @@ WOOD PLUCK klonk maar 60 ms en heeft een tragere decay gekregen (carrier D1R 38 
 - Er is geen pitch-envelope, dus FM KICK en DEEP TOM hebben geen pitch-sweep. Ze bestaan uit een klik en een sinus.
 - Er is geen velocity, dus ook geen 303-accent.
 - Akkoordstabs speel je als akkoord (12 stemmen). FIFTH STAB en MAJOR STAB maken met één vinger een kwint of een majeurakkoord uit de zijbanden. Een mineurakkoord met één vinger kan niet: zijbanden op gelijke afstand geven alleen 2:3:4 en 3:4:5.
+
+## Tweede ronde (december 2026)
+
+Erik heeft de eerste 40 beluisterd en tien afgekeurd: DETROIT BASS, SUB FM BASS, DUB SUB, CHORD STAB, DUB CHORD, BLIP, WOOD PLUCK, FM KICK, METAL HAT en DEEP TOM. Wat die gemeen hebben: bijna-sinus, braaf, heel kort, of een drum zonder pitch-envelope. De 30 die bleven zijn rauwer, met feedback, een hoge index, inharmonische verhoudingen en beweging. Met die richting hebben drie agents naar 2-op-klanken gezocht, elk in een eigen hoek. Zij renderden en maten elke klank met `pss480-render --hex` en `scripts/analyze_render.py`.
+
+De 70 nieuwe klanken komen uit drie bronnen:
+
+- **36 uit OPL-banken.** De meeste komen uit de SBTimbre 3.50-banken van Jamie O'Connell (`SYNLEAD*.IBK` in de [libADLMIDI-verzameling](https://github.com/Wohlstand/libADLMIDI/tree/master/fm_banks), MIT). Twee komen uit de 2-op-bank van The Fat Man (MIT) en vijf uit de [instrumentenbibliotheek van Furnace](https://github.com/tildearrow/furnace/tree/master/instruments/OPL), die vrij te gebruiken is. Vertaald met de tabel hierboven. OPL3-golfvormen 4-7 bestaan op deze chip niet: HOOVA en SNAP BASS zijn daarom benaderingen.
+- **32 eigen ontwerpen** naar recepten met een bron. Gebruikt zijn Yamaha's FM-lessen (yamahasynth.com), Sound On Sound "Synth Secrets", Elektronauts (Digitone, hoover), Nail The Mix, MusicRadar, Attack Magazine, de M8-tutorial over dub techno en Battle of the Bits. Per klank staat de bron in `patches.json`.
+- **2 uit de ROM van de YM2413/VRC7**: OPLL BASS en VRC7 BUZZ (tabel uit [emu2413](https://github.com/digital-sound-antiques/emu2413), MIT).
+
+Elke klank in `patches.json` heeft een veld `source` en, waar nodig, `license` en `changes`. Drie kandidaten zijn afgevallen omdat ze op een andere leken (GROWL PLUCK, WUZZLE BASS) of een sub-bas waren (QUARTER SUB).
+
+De schakelaars zijn nu ook per klank vastgelegd. `rev` en `por` zet de plugin bij het laden van het programma (REVERB en PORTAMENTO). VIBRATO en SUSTAIN zitten zoals altijd in byte 23 van de voice.
+
+Daarna zijn alle 100 klanken opnieuw op niveau gebracht volgens dezelfde regel als in de eerste ronde. Alle akkoordpieken liggen nu tussen -13,4 en -12,6 dBFS. De bank is gesorteerd op soort: bassen, stabs, plucks, bellen, percussie, leads, pads en texturen, en effecten.
+
+**Niet gebruikt, wel gevonden:** 35 gebruikersklanken voor de PSS-x80 zelf, als sysex in ons eigen formaat. Ze komen van Keri Ferenc, Alfonse (alfonsemusic.com), Lee Borell en Bobby Spasic. Geen van die verzamelingen noemt een licentie, dus ze staan niet in de bank. De kandidaten en de ruwe bestanden staan lokaal in `downloads/` (niet in git). Twee YMF281B-klanken uit emu2413 zijn ook weggelaten, omdat emu2413 ze zelf een reconstructie noemt en geen ROM-dump.
+
+Een bijvangst: 41 van die sysex-bestanden hebben nibbles boven 15 maar wel een kloppende checksum. `pss::voice::fromSysex` weigert die nu. Als er een sysex-import komt, kunnen we beter de lage 4 bits nemen.
