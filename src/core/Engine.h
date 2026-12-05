@@ -31,6 +31,11 @@ public:
 
     void setAnalogStage(bool on) { analog_.setEnabled(on); }
 
+    // SUB: a sine one or two octaves under every sounding note, following the
+    // carrier's envelope. Not on the PSS-480; mixed in after the analog stage.
+    void setSub(int octaves) { subOctaves_ = octaves; } // 0 off, 1 or 2
+    void setSubLevel(float gain) { subGain_ = gain; }   // linear, 1 = a carrier at TL 13
+
 private:
     float nextChipSample();
 
@@ -39,5 +44,8 @@ private:
     AnalogStage analog_;
     Resampler resampler_;
     double hostRate_ = 48000.0;
+    int subOctaves_ = 0;
+    float subGain_ = 0.5f; // -6 dB
+    double subPhase_[OpuChip::kChannels] {};
 };
 } // namespace pss

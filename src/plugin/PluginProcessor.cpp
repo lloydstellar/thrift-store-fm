@@ -37,6 +37,7 @@ PluginProcessor::PluginProcessor()
     sustainParam_ = params.getParameter("sustain");
     reverbParam_ = params.getParameter("reverb");
     portamentoParam_ = params.getParameter("portamento");
+    subParam_ = params.getParameter("sub");
     for (int p = 0; p < kNumPanel; ++p)
     {
         panelParams_[size_t(p)] = params.getParameter(kPanelIds[p]);
@@ -72,6 +73,10 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createLayou
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "sustain", 1 }, "Sustain", sustainDefault(init)));
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "reverb", 1 }, "Reverb", false));
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "portamento", 1 }, "Portamento", false));
+    // SUB is not on the PSS-480: a sine one or two octaves under each note
+    layout.add(std::make_unique<AudioParameterChoice>(ParameterID { "sub", 1 }, "Sub", StringArray { "Off", "-1 oct", "-2 oct" }, 0));
+    layout.add(std::make_unique<AudioParameterFloat>(ParameterID { "subLevel", 1 }, "Sub Level",
+        NormalisableRange<float>(-24.0f, 6.0f, 0.1f), -6.0f, AudioParameterFloatAttributes().withLabel("dB")));
     addInt("bendRange", "Pitch Bend Range", 0, 12, 12);
     addInt("tuning", "Tuning", -16, 16, 0);
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "analog", 1 }, "Analog Output Stage", true));
@@ -199,7 +204,7 @@ void PluginProcessor::saveToUser(int slot, const juce::String& name)
     auto v = currentVoice();
     pss::voice::setField(v, pss::voice::kVibSus, 7, 1, paramInt(vibratoParam_));
     pss::voice::setField(v, pss::voice::kVibSus, 6, 1, paramInt(sustainParam_));
-    userBank.store(slot, name, v, paramInt(reverbParam_) | (paramInt(portamentoParam_) << 1));
+    userBank.store(slot, name, v, paramInt(reverbParam_) | (paramInt(portamentoParam_) << 1) | (paramInt(subParam_) << 2));
     const int program = kUserBank * kBankSize + slot;
     if (currentProgramIndex() == program)
         reloadVoice_ = true; // same slot: reload it so the stored version is what plays
@@ -224,6 +229,8 @@ void PluginProcessor::loadVoice(int index)
     engine_.firmware().setPortamento((sw & 2) != 0);
     pendingReverb_ = sw & 1;
     pendingPortamento_ = (sw >> 1) & 1;
+    engine_.setSub((sw >> 2) & 3);
+    pendingSub_ = (sw >> 2) & 3;
     triggerAsyncUpdate();
 }
 
@@ -295,6 +302,7 @@ void PluginProcessor::syncParameters()
         lastSustain_ = paramInt(sustainParam_);
         lastReverb_ = paramInt(reverbParam_);
         lastPortamento_ = paramInt(portamentoParam_);
+        lastSub_ = paramInt(subParam_);
     }
 
     bool dirty = false;
@@ -332,6 +340,9 @@ void PluginProcessor::syncParameters()
         fw.setReverb((lastReverb_ = x) != 0);
     if (const int x = paramInt(params.getParameter("portamento")); x != lastPortamento_)
         fw.setPortamento((lastPortamento_ = x) != 0);
+    if (const int x = paramInt(subParam_); x != lastSub_)
+        engine_.setSub(lastSub_ = x);
+    engine_.setSubLevel(juce::Decibels::decibelsToGain(params.getRawParameterValue("subLevel")->load()));
     if (const int x = paramInt(params.getParameter("bendRange")); x != lastBend_)
         fw.setBendRange(lastBend_ = x);
     if (const int x = paramInt(params.getParameter("tuning")); x != lastTuning_)
@@ -410,6 +421,7 @@ void PluginProcessor::handleAsyncUpdate()
     push(sustainParam_, pendingSustain_.exchange(-1));
     push(reverbParam_, pendingReverb_.exchange(-1));
     push(portamentoParam_, pendingPortamento_.exchange(-1));
+    push(subParam_, pendingSub_.exchange(-1));
 }
 
 int PluginProcessor::getCurrentProgram()

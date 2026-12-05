@@ -4,7 +4,7 @@
 //   pss480-render --voice 3 --out piano.wav
 //   pss480-render --all --out-dir renders/
 //   pss480-render --bank techno --all --out-dir renders/
-//   pss480-render --hex <64 hex digits> [--reverb] [--portamento] --out test.wav
+//   pss480-render --hex <64 hex digits> [--reverb] [--portamento] [--sub 0|1|2] --out test.wav
 //     renders one voice record, e.g. from make_techno_bank.py --hex
 //   options: --rate 48000  --raw (no analog stage)  --note 60
 
@@ -24,6 +24,7 @@ namespace
 {
 bool techno = false; // --bank techno: render the TECHNO/ELECTRO bank instead of the factory voices
 bool reverb = false, portamento = false;
+int sub = -1; // --sub 0/1/2 overrides the bank's setting
 pss::VoiceRecord hexVoice {};
 bool useHex = false;
 
@@ -73,6 +74,7 @@ std::vector<float> renderVoice(int voiceIndex, double rate, bool raw, int root)
     const int sw = techno && !useHex ? pss::techno::kSwitches[voiceIndex] : 0;
     engine.firmware().setReverb(reverb || (sw & 1));
     engine.firmware().setPortamento(portamento || (sw & 2));
+    engine.setSub(sub >= 0 ? sub : (sw >> 2) & 3);
 
     std::vector<float> out;
     for (const auto& e : phrase(root))
@@ -122,6 +124,7 @@ int main(int argc, char** argv)
         else if (a == "--bank") techno = next() == "techno";
         else if (a == "--reverb") reverb = true;
         else if (a == "--portamento") portamento = true;
+        else if (a == "--sub") sub = std::atoi(next().c_str());
         else if (a == "--hex")
         {
             const std::string h = next();

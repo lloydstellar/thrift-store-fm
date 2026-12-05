@@ -212,27 +212,27 @@ const char* const kNames[] = {
     "UFO",
 };
 
-// bit 0 REVERB, bit 1 PORTAMENTO
+// bit 0 REVERB, bit 1 PORTAMENTO, bits 2-3 SUB octaves
 const uint8_t kSwitches[] = {
-    0, // LATELY STYLE
-    0, // ACID FM
-    0, // ACID SQUARE
-    0, // REESE FM
-    0, // ELECTRO BASS
-    0, // WAH BASS
-    0, // DIRTY WOBBLE
-    0, // CRUNCH BASS
-    2, // PHASE BASS
-    0, // SNAP BASS
-    0, // GROWL OCT DOWN
-    0, // GRIT 3-2 BASS
-    0, // SWELL BASS
-    2, // OVERMOD BASS
-    2, // PULSE ACID
-    0, // CLANK BASS
-    0, // VOWEL BASS
-    0, // STAIR BASS
-    0, // OPLL BASS
+    4, // LATELY STYLE
+    4, // ACID FM
+    4, // ACID SQUARE
+    4, // REESE FM
+    4, // ELECTRO BASS
+    4, // WAH BASS
+    4, // DIRTY WOBBLE
+    4, // CRUNCH BASS
+    6, // PHASE BASS
+    4, // SNAP BASS
+    4, // GROWL OCT DOWN
+    4, // GRIT 3-2 BASS
+    4, // SWELL BASS
+    6, // OVERMOD BASS
+    6, // PULSE ACID
+    4, // CLANK BASS
+    4, // VOWEL BASS
+    4, // STAIR BASS
+    4, // OPLL BASS
     0, // FM BRASS HIT
     0, // CRUNCH STAB
     0, // FIFTH STAB

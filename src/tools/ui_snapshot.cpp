@@ -25,6 +25,7 @@ int main(int argc, char** argv)
     midi.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8) 100), 0);
     midi.addEvent(juce::MidiMessage::noteOn(1, 64, (juce::uint8) 100), 0);
     proc.processBlock(buffer, midi);
+    proc.flushPendingUpdates(); // the loaded program's switches reach the parameters
 
     if (argc > 3 && juce::String(argv[3]) == "banktest")
     {

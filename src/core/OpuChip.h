@@ -32,6 +32,16 @@ public:
     // Generate n mono samples of the summed FM output, saturated to 16 bits.
     void generate(int32_t* out, int n);
 
+    // What a channel plays right now, for the SUB oscillator: the note's
+    // frequency (F-number and block, so portamento and pitch bend are in it,
+    // the LFO is not) and the carrier's envelope as a gain (0..1).
+    struct VoiceState
+    {
+        double hz;
+        float envelope;
+    };
+    VoiceState voiceState(int channel) const;
+
     // The LFO rate register's scale is unknown, so the rate is set directly.
     void setLfoRateHz(double hz);
 

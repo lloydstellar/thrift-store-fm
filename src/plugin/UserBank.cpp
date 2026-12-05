@@ -74,7 +74,7 @@ void UserBank::reload()
             if (bytes.getSize() != sizeof(pss::VoiceRecord::b))
                 continue;
             names_[size_t(i)] = cleanName(s["name"].toString());
-            switches_[size_t(i)] = (bool(s["reverb"]) ? 1 : 0) | (bool(s["portamento"]) ? 2 : 0);
+            switches_[size_t(i)] = (bool(s["reverb"]) ? 1 : 0) | (bool(s["portamento"]) ? 2 : 0) | (juce::jlimit(0, 2, int(s["sub"])) << 2);
             std::memcpy(voices_[size_t(i)].b, bytes.getData(), sizeof(pss::VoiceRecord::b));
         }
     }
@@ -93,6 +93,7 @@ void UserBank::save()
             s->setProperty("voice", juce::String::toHexString(voices_[size_t(i)].b, int(sizeof(pss::VoiceRecord::b)), 0));
             s->setProperty("reverb", (switches_[size_t(i)] & 1) != 0);
             s->setProperty("portamento", (switches_[size_t(i)] & 2) != 0);
+            s->setProperty("sub", (switches_[size_t(i)] >> 2) & 3);
             slots.add(juce::var(s));
         }
     }

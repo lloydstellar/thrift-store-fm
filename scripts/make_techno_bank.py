@@ -7,14 +7,15 @@ Usage: python3 -I scripts/make_techno_bank.py research/08-techno-bank/patches.js
 
 Each patch names the PSS-480 voice parameters directly:
   {"name": "DETROIT BASS", "category": "bass", "fb": 5, "pms": 0, "ams": 0,
-   "vdt": 0, "vib": 0, "sus": 0, "rev": 0, "por": 0,
+   "vdt": 0, "vib": 0, "sus": 0, "rev": 0, "por": 0, "sub": 0,
    "ops": [{"mul": 1, "dt1": 0, "dt2": 0, "tl": 30, "wave": 0, "ar": 63,
             "d1r": 20, "d1l": 6, "d2r": 4, "rr": 9, "srr": 4, "rks": 1,
             "lks_lo": 0, "lks_hi": 0, "am": 0},
            {... carrier ...}]}
 ops[0] is the modulator, ops[1] the carrier. vib and sus are stored in the
 voice (byte 23, as on the instrument); rev and por are the REVERB and
-PORTAMENTO switches the plugin sets when the program is selected.
+PORTAMENTO switches and sub the SUB setting (0 off, 1 or 2 octaves down) that
+the plugin sets when the program is selected.
 """
 import json
 import sys
@@ -23,7 +24,7 @@ RANGES = {"mul": (0, 15), "dt1": (-7, 7), "dt2": (0, 1), "tl": (0, 127), "wave":
           "d1r": (0, 63), "d1l": (0, 15), "d2r": (0, 63), "rr": (0, 15), "srr": (0, 15), "rks": (0, 3),
           "lks_lo": (0, 15), "lks_hi": (0, 15), "am": (0, 1)}
 VOICE_RANGES = {"fb": (0, 7), "pms": (0, 7), "ams": (0, 3), "vdt": (0, 127), "vib": (0, 1), "sus": (0, 1),
-                "rev": (0, 1), "por": (0, 1)}
+                "rev": (0, 1), "por": (0, 1), "sub": (0, 2)}
 
 
 def check(name, key, value, rng):
@@ -62,7 +63,7 @@ def encode(p):
 
 
 def switches(p):
-    return p.get("rev", 0) | (p.get("por", 0) << 1)
+    return p.get("rev", 0) | (p.get("por", 0) << 1) | (p.get("sub", 0) << 2)
 
 
 def main():
@@ -84,7 +85,7 @@ def main():
         out.append(f"    {{ {{ {data} }} }}, // {i:02d} {name}")
     out += ["};", "", "const char* const kNames[] = {"]
     out += [f'    "{p["name"].upper()}",' for p in patches]
-    out += ["};", "", "// bit 0 REVERB, bit 1 PORTAMENTO", "const uint8_t kSwitches[] = {"]
+    out += ["};", "", "// bit 0 REVERB, bit 1 PORTAMENTO, bits 2-3 SUB octaves", "const uint8_t kSwitches[] = {"]
     out += [f"    {switches(p)}, // {p['name'].upper()}" for p in patches]
     out += ["};", "} // namespace pss::techno", ""]
     open(sys.argv[2], "w").write("\n".join(out))

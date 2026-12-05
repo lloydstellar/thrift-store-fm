@@ -12,5 +12,5 @@ namespace pss::techno
 extern const int kCount;
 extern const VoiceRecord kPresets[];
 extern const char* const kNames[];
-extern const uint8_t kSwitches[]; // bit 0 REVERB, bit 1 PORTAMENTO, set when the program is selected
+extern const uint8_t kSwitches[]; // bit 0 REVERB, bit 1 PORTAMENTO, bits 2-3 SUB octaves; set when the program is selected
 } // namespace pss::techno

@@ -57,7 +57,7 @@ public:
     bool programExists(int program) const;
     pss::VoiceRecord programVoice(int program) const;
     juce::String programName(int program) const;
-    int programSwitches(int program) const; // bit 0 REVERB, bit 1 PORTAMENTO, set when the program loads
+    int programSwitches(int program) const; // bit 0 REVERB, bit 1 PORTAMENTO, bits 2-3 SUB; set when the program loads
     int currentProgramIndex() const;
 
     // Message thread: store the voice as it is now (with the VIBRATO and
@@ -65,6 +65,8 @@ public:
     void saveToUser(int slot, const juce::String& name);
     void selectProgram(int program);
     void reloadCurrentProgram() { reloadVoice_ = true; }
+    // Push queued parameter changes now instead of on the message loop (tools, tests).
+    void flushPendingUpdates() { handleUpdateNowIfNeeded(); }
 
     // Message thread: replace the voice being edited, panel parameters included.
     void applyVoice(const pss::VoiceRecord& v);
@@ -105,6 +107,7 @@ private:
     juce::RangedAudioParameter* vibratoParam_ = nullptr;
     juce::RangedAudioParameter* reverbParam_ = nullptr;
     juce::RangedAudioParameter* portamentoParam_ = nullptr;
+    juce::RangedAudioParameter* subParam_ = nullptr;
     juce::RangedAudioParameter* sustainParam_ = nullptr;
 
     // last parameter values the processor has acted on
@@ -112,13 +115,13 @@ private:
     std::atomic<bool> reloadVoice_ { false }; // set by the editor after saving over the playing slot
     std::atomic<int> followProgram_ { -1 };
     std::array<int, kNumPanel> lastPanel_ {};
-    int lastVibrato_ = -1, lastSustain_ = -1, lastReverb_ = -1, lastPortamento_ = -1, lastBend_ = -1, lastTuning_ = 999, lastAnalog_ = -1;
+    int lastVibrato_ = -1, lastSustain_ = -1, lastReverb_ = -1, lastPortamento_ = -1, lastBend_ = -1, lastTuning_ = 999, lastAnalog_ = -1, lastSub_ = -1;
 
     // values to push into the parameters on the message thread
     std::atomic<int> pendingVoice_ { -1 };
     std::array<std::atomic<int>, kNumPanel> pendingPanel_ {};
     std::atomic<int> pendingVibrato_ { -1 }, pendingSustain_ { -1 };
-    std::atomic<int> pendingReverb_ { -1 }, pendingPortamento_ { -1 };
+    std::atomic<int> pendingReverb_ { -1 }, pendingPortamento_ { -1 }, pendingSub_ { -1 };
 
     // state restored by setStateInformation, applied on the audio thread
     juce::SpinLock stateLock_;

@@ -21,7 +21,7 @@ public:
 
     juce::String name(int slot) const;
     pss::VoiceRecord voice(int slot) const;
-    int switches(int slot) const; // bit 0 REVERB, bit 1 PORTAMENTO
+    int switches(int slot) const; // bit 0 REVERB, bit 1 PORTAMENTO, bits 2-3 SUB
     bool isInit(int slot) const;
     int firstInit() const;
 

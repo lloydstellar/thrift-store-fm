@@ -48,7 +48,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 1
  },
  {
   "name": "ACID FM",
@@ -99,7 +100,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 1
  },
  {
   "name": "ACID SQUARE",
@@ -150,7 +152,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 1
  },
  {
   "name": "REESE FM",
@@ -201,7 +204,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 1
  },
  {
   "name": "ELECTRO BASS",
@@ -252,7 +256,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 1
  },
  {
   "name": "WAH BASS",
@@ -303,7 +308,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 1
  },
  {
   "name": "DIRTY WOBBLE",
@@ -354,7 +360,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 1
  },
  {
   "name": "CRUNCH BASS",
@@ -407,7 +414,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument CRUNCHY2",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 9 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 9 (level match to -13 dBFS chord peak)",
+  "sub": 1
  },
  {
   "name": "PHASE BASS",
@@ -460,7 +468,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD2.IBK, instrument PHSHF1",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "PORTAMENTO on; carrier TL 0 to 7 (level match to -13 dBFS chord peak)"
+  "changes": "PORTAMENTO on; carrier TL 0 to 7 (level match to -13 dBFS chord peak)",
+  "sub": 1
  },
  {
   "name": "SNAP BASS",
@@ -513,7 +522,8 @@
   ],
   "source": "https://github.com/tildearrow/furnace/blob/master/instruments/OPL/2-OP OPL3 Slap Bass.fui",
   "license": "Furnace instrument library: README says instruments are free of restrictions and may be used in any project",
-  "changes": "car: OPL3 wave 4 (OPL3 only) approximated as wave 2; carrier TL 0 to 9 (level match to -13 dBFS chord peak)"
+  "changes": "car: OPL3 wave 4 (OPL3 only) approximated as wave 2; carrier TL 0 to 9 (level match to -13 dBFS chord peak)",
+  "sub": 1
  },
  {
   "name": "GROWL OCT DOWN",
@@ -566,7 +576,8 @@
   ],
   "source": "https://www.elektronauts.com/t/sound-programming-tips-for-digitone/51236?page=2",
   "changes": "Blush Response's 'modulator an octave down' as MUL 0 (0.5x); half-sine modulator and feedback for extra grit; modulator only sinks a little so the growl stays.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 1
  },
  {
   "name": "GRIT 3-2 BASS",
@@ -619,7 +630,8 @@
   ],
   "source": "https://www.nailthemix.com/fm-synthesis",
   "changes": "Nail The Mix's 1.5 modulator ratio for growl basses, built as MUL 3 on MUL 2 so the root stays at the played note; feedback 4 instead of a separate feedback operator.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 1
  },
  {
   "name": "SWELL BASS",
@@ -672,7 +684,8 @@
   ],
   "source": "https://www.musicradar.com/tuition/tech/how-to-make-a-growling-bass-sound-using-fm-synthesis-606919",
   "changes": "MusicRadar's FM8 growl uses a ratio-2 modulator on a slow-attack envelope; here modulator AR 30, no unison or saturation (the chip has none).",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 1
  },
  {
   "name": "OVERMOD BASS",
@@ -725,7 +738,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis/",
   "changes": "Yamaha's lesson says levels above about 90 change the sound drastically; modulator TL 8 is the chip's version of that; PORTAMENTO on for slides.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 1
  },
  {
   "name": "PULSE ACID",
@@ -778,7 +792,8 @@
   ],
   "source": "https://www.soundonsound.com/techniques/more-frequency-modulation",
   "changes": "Synth Secrets: 1:3 is 'reminiscent of a 33 percent pulse wave'; modulator envelope as the filter envelope; PORTAMENTO on.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 1
  },
  {
   "name": "CLANK BASS",
@@ -831,7 +846,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth%20-programming/fm101-part-three-the-magic-of-modulation/",
   "changes": "FM101 part 3: a non-integer ratio (1.64) gives a percussive sound with many inharmonic overtones; the chip's nearest is MUL 1 + DT2 (1.414); fast modulator decay keeps the body tonal.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 1
  },
  {
   "name": "VOWEL BASS",
@@ -884,7 +900,8 @@
   ],
   "source": "https://attackmagazine.com/technique/tutorials/dirty-fm-bass/2",
   "changes": "Attack's dirty FM bass: a triangle modulator 'gives the timbre a more vocal quality' and a little self-modulation (18) makes it slippery; the chip has no triangle so half-sine stands in, feedback 3.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 1
  },
  {
   "name": "STAIR BASS",
@@ -937,7 +954,8 @@
   ],
   "source": "own design",
   "changes": "Own design: combines OPZ waveform 3 on both operators (docs/opu-model.md) with feedback and a decaying modulator as in the Attack intro to FM (percussive burst of harmonics).",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 1
  },
  {
   "name": "OPLL BASS",
@@ -990,7 +1008,8 @@
   ],
   "source": "https://github.com/digital-sound-antiques/emu2413/blob/master/emu2413.c (default_inst table), YM2413 ROM instrument D \"Synthesizer Bass\"",
   "license": "hardware ROM data",
-  "changes": "mod wave 0->1 (sine squared), mod TL 12->9, vibrato off"
+  "changes": "mod wave 0->1 (sine squared), mod TL 12->9, vibrato off",
+  "sub": 1
  },
  {
   "name": "FM BRASS HIT",
@@ -1041,7 +1060,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "CRUNCH STAB",
@@ -1094,7 +1114,8 @@
   ],
   "source": "https://www.alfonsemusic.com/synth-patches/ (PSS-780 patch zip, https://drive.google.com/file/d/1rPE4-ap7RqP8bn8HfoVdfhjL_J-neDna), file Crunchpiano.syx by Alfonse",
   "license": "user-shared voice, used with credit",
-  "changes": "none"
+  "changes": "none",
+  "sub": 0
  },
  {
   "name": "FIFTH STAB",
@@ -1145,7 +1166,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "RASP STAB",
@@ -1198,7 +1220,8 @@
   ],
   "source": "http://templarseries.atspace.com/pss.html via https://web.archive.org/web/20210608142534/http://templarseries.atspace.com/pss.html (PSS480.zip, https://www.mediafire.com/file/xtjnkkm5u4h/PSS480.zip), file pss480/voices/T1P03.syx, voice 1 of 5 by Lee Borell",
   "license": "user-shared voice, used with credit",
-  "changes": "sustain off, vibrato off, carrier D2R 15->24 to shorten"
+  "changes": "sustain off, vibrato off, carrier D2R 15->24 to shorten",
+  "sub": 0
  },
  {
   "name": "CLANG STAB",
@@ -1249,7 +1272,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "RAVE STAB",
@@ -1300,7 +1324,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "BUZZ BLIPP",
@@ -1353,7 +1378,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument BLIPP3",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 11 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 11 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SIX FIVE STAB",
@@ -1406,7 +1432,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument HAND1",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier D1R 48 to 28 and D2R 60 to 20, the original lasted under 50 ms; carrier TL 0 to 9 (level match to -13 dBFS chord peak)"
+  "changes": "carrier D1R 48 to 28 and D2R 60 to 20, the original lasted under 50 ms; carrier TL 0 to 9 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SYNBAL DRONE",
@@ -1459,7 +1486,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD2.IBK, instrument SYNBAL2",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 6 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 6 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SYN12 STAB",
@@ -1512,7 +1540,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD2.IBK, instrument SYN12M",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 11 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 11 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "NINE ONE STAB",
@@ -1565,7 +1594,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD3.IBK, instrument TESTINS",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 6 to 12 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 6 to 12 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "BRASSY DOODAD",
@@ -1618,7 +1648,8 @@
   ],
   "source": "https://github.com/tildearrow/furnace/blob/master/instruments/OPL/ultima like brassy doodad.fui",
   "license": "Furnace instrument library: README says instruments are free of restrictions and may be used in any project",
-  "changes": "carrier TL 0 to 14 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 14 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "DIVE STAB",
@@ -1671,7 +1702,8 @@
   ],
   "source": "https://www.alfonsemusic.com/synth-patches/ (PSS-780 patch zip, https://drive.google.com/file/d/1rPE4-ap7RqP8bn8HfoVdfhjL_J-neDna), file Brassy Sweepdown.syx by Alfonse",
   "license": "user-shared voice, used with credit",
-  "changes": "vibrato off; renamed from Brassy Sweepdown"
+  "changes": "vibrato off; renamed from Brassy Sweepdown",
+  "sub": 0
  },
  {
   "name": "INDUSTRIAL HIT",
@@ -1724,7 +1756,8 @@
   ],
   "source": "https://www.nailthemix.com/fm-synthesis",
   "changes": "Nail The Mix's industrial clang uses a 3.570 ratio and a fast attack, quick decay, no sustain; 7.07/2 = 3.54 is the nearest on this chip; half-sine-squared carrier for a harder edge.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "SCRAP METAL",
@@ -1777,7 +1810,8 @@
   ],
   "source": "https://www.nailthemix.com/fm-synthesis",
   "changes": "Nail The Mix's 7.120 clang ratio as MUL 5 + DT2 (7.07); half-sine modulator for extra sidebands; REVERB on for the tail; slower decay than INDUSTRIAL HIT.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "TREMOLO STAB",
@@ -1830,7 +1864,8 @@
   ],
   "source": "https://www.nailthemix.com/fm-synthesis",
   "changes": "Nail The Mix: 'an LFO on a key modulator's level for rhythmic pulsing'; AMS 3 with AM on both operators; the LFO rate is fixed by the chip.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "SWELL STAB",
@@ -1883,7 +1918,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis/",
   "changes": "Yamaha's 'Wave Example' square: 1:2 with a modulator envelope that rises then falls; here modulator AR 36 and D1R 30.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "HOLLOW STAB",
@@ -1936,7 +1972,8 @@
   ],
   "source": "https://www.soundonsound.com/techniques/more-frequency-modulation",
   "changes": "Synth Secrets: 1:4 gives a square-like spectrum; the half-sine carrier adds grit; short no-sustain envelope for stabs.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "TIN HIT",
@@ -1989,7 +2026,8 @@
   ],
   "source": "https://www.musicradar.com/how-to/how-to-use-digital-synthesis-techniques-to-create-metallic-sounds",
   "changes": "MusicRadar's Dexed metallic percussion: carrier f=2, a fed-back modulator at about f=13 (their fixed 1000 Hz middle operator dropped); feedback 5 and a half-sine-squared modulator for trash.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "FM PLUCK",
@@ -2040,7 +2078,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "TINE PLUCK",
@@ -2091,7 +2130,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "16BIT PLUCK",
@@ -2142,7 +2182,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "BITE PLUCK",
@@ -2195,7 +2236,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument BITEME1",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 14 to 8 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 14 to 8 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "FORMANT PLUCK",
@@ -2248,7 +2290,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument CHIFF2A",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 12 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 12 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SCI PING",
@@ -2301,7 +2344,8 @@
   ],
   "source": "https://www.elektronauts.com/t/sound-programming-tips-for-digitone/51236?page=2",
   "changes": "Blush Response sets the modulator 'super high' for pinging percussion; MUL 7 + DT2 (9.9x) to make it inharmonic (higher ratios vanish in the 7 kHz output filter), half-sine carrier, REVERB on.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "CHORUS PLUCK",
@@ -2354,7 +2398,8 @@
   ],
   "source": "https://battleofthebits.com/lyceum/View/I%20Am%20New%20To%20FM%20Synthesis",
   "changes": "Battle of the Bits FM primer: a different detune on each operator gives chorus; ratio 3:1 adds overtones (FM101 part 3); DT1 +4 on the half-sine modulator, -4 on the carrier.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "RING PLUCK",
@@ -2407,7 +2452,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis/",
   "changes": "Yamaha compares its 1:4.77 bell to ring modulation; at low index FM gives just the first sidebands (sum and difference); MUL 3 + DT2 = 4.24.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "DRIFT PLUCK",
@@ -2460,7 +2506,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth%20-programming/fm101-part-three-the-magic-of-modulation/",
   "changes": "FM101 part 3: 1.99:1 brings back beating near 2:1; here MUL 2 with DT1 -3.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "VRC7 BUZZ",
@@ -2513,7 +2560,8 @@
   ],
   "source": "https://github.com/digital-sound-antiques/emu2413/blob/master/emu2413.c (default_inst table), VRC7 ROM instrument 1",
   "license": "hardware ROM data",
-  "changes": "none"
+  "changes": "none",
+  "sub": 0
  },
  {
   "name": "FM BELL",
@@ -2564,7 +2612,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "TUBE BELL",
@@ -2615,7 +2664,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "CRYSTAL",
@@ -2666,7 +2716,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "CLANG BELL",
@@ -2717,7 +2768,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "BONG",
@@ -2770,7 +2822,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument BONG",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "REVERB on; carrier TL 0 to 13 (level match to -13 dBFS chord peak)"
+  "changes": "REVERB on; carrier TL 0 to 13 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "EXP CLANG",
@@ -2823,7 +2876,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument EXP2",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "REVERB on; carrier TL 0 to 13 (level match to -13 dBFS chord peak)"
+  "changes": "REVERB on; carrier TL 0 to 13 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "JAVA METAL",
@@ -2876,7 +2930,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument JAVAICA3",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "REVERB on; carrier TL 0 to 10 (level match to -13 dBFS chord peak)"
+  "changes": "REVERB on; carrier TL 0 to 10 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SEVEN TWO",
@@ -2929,7 +2984,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/wopl_files/fatman-2op.wopl, melodic program 113 (GM 114)",
   "license": "MIT (The Fat Man, K. Weston Phelan and George Sanger; fm_banks/LICENSE-TheFatMan.txt)",
-  "changes": "REVERB on; carrier TL 0 to 12 (level match to -13 dBFS chord peak)"
+  "changes": "REVERB on; carrier TL 0 to 12 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "DARK BELL",
@@ -2980,7 +3036,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "NOISE SNARE",
@@ -3031,7 +3088,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "FM COWBELL",
@@ -3082,7 +3140,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "SAW LEAD",
@@ -3133,7 +3192,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "SQUARE LEAD",
@@ -3184,7 +3244,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "SCREAM LEAD",
@@ -3235,7 +3296,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "BLURB",
@@ -3288,7 +3350,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument BLURB3",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "added delayed vibrato; carrier TL 0 to 12 (level match to -13 dBFS chord peak)"
+  "changes": "added delayed vibrato; carrier TL 0 to 12 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "CJC SCREAM",
@@ -3341,7 +3404,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument CJC",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "PORTAMENTO on, vibrato depth 2 to 3; carrier TL 0 to 4 (level match to -13 dBFS chord peak)"
+  "changes": "PORTAMENTO on, vibrato depth 2 to 3; carrier TL 0 to 4 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SUDSY LEAD",
@@ -3394,7 +3458,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD2.IBK, instrument SUDSY1B",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 12 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 12 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "WUZZLE LEAD",
@@ -3447,7 +3512,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD3.IBK, instrument WUZZLE3A",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "vibrato delay 40; carrier TL 0 to 13 (level match to -13 dBFS chord peak)"
+  "changes": "vibrato delay 40; carrier TL 0 to 13 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SQUARE BUZZ",
@@ -3500,7 +3566,8 @@
   ],
   "source": "https://github.com/tildearrow/furnace/blob/master/instruments/OPL/OPL_KoreanSquare.fui",
   "license": "Furnace instrument library: README says instruments are free of restrictions and may be used in any project",
-  "changes": "vibrato delay 20; carrier TL 0 to 14 (level match to -13 dBFS chord peak)"
+  "changes": "vibrato delay 20; carrier TL 0 to 14 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "OVERDRIVE LEAD",
@@ -3553,7 +3620,8 @@
   ],
   "source": "https://github.com/tildearrow/furnace/blob/master/instruments/OPL/Overdriven Guitar.fui",
   "license": "Furnace instrument library: README says instruments are free of restrictions and may be used in any project",
-  "changes": "carrier TL 0 to 11 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 11 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "HOOVA",
@@ -3606,7 +3674,8 @@
   ],
   "source": "https://github.com/tildearrow/furnace/blob/master/instruments/OPL/OPL3-easyhoova.fui",
   "license": "Furnace instrument library: README says instruments are free of restrictions and may be used in any project",
-  "changes": "mod: OPL3 wave 6 (square/log-saw) has no equivalent, wave 3 used; car: OPL3 wave 6 (square/log-saw) has no equivalent, wave 3 used; PORTAMENTO on, vibrato depth 2 to 3; carrier TL 0 to 7 (level match to -13 dBFS chord peak)"
+  "changes": "mod: OPL3 wave 6 (square/log-saw) has no equivalent, wave 3 used; car: OPL3 wave 6 (square/log-saw) has no equivalent, wave 3 used; PORTAMENTO on, vibrato depth 2 to 3; carrier TL 0 to 7 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "OVERMOD LEAD",
@@ -3659,7 +3728,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis-lesson-7/",
   "changes": "Yamaha's 'Key Scale Limiting' overmod trick: high modulator level and feedback with key scaling to limit the top; here modulator TL 6 with high-side LKS curve 10 (+10 TL steps at C4, more above), PORTAMENTO and delayed vibrato.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "6-1 LEAD",
@@ -3712,7 +3782,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth%20-programming/fm101-part-three-the-magic-of-modulation/",
   "changes": "FM101 part 3: ratio 6:1 at modulator level 77; held modulator, half-sine carrier for bite, PORTAMENTO on.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "HOOVER-ISH",
@@ -3765,7 +3836,8 @@
   ],
   "source": "https://www.elektronauts.com/t/hoover-sound-on-digitone/139021",
   "changes": "The thread builds hoovers from detune, portamento and pitch LFOs; one modulator at MUL 0 with DT1 -5 stands in for the detuned layers; no rising pitch is possible.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "RING LEAD",
@@ -3818,7 +3890,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis/",
   "changes": "Same ring-mod idea as RING PLUCK (Yamaha's ring-modulation comparison) but held; MUL 2 + DT2 = 2.83, VIBRATO on.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "ZAP LEAD",
@@ -3871,7 +3944,8 @@
   ],
   "source": "https://www.nailthemix.com/fm-synthesis",
   "changes": "Nail The Mix makes laser zaps with a fast modulator pitch envelope; the chip has none, so a fast collapse of a very high modulator level does the sweep; half-sine carrier keeps the held part gritty.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "MID HARSH LEAD",
@@ -3924,7 +3998,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis/",
   "changes": "Yamaha's 'Level vs Feedback' voice: level 95 with feedback 65 gives accentuated midrange that is especially harsh up high; here TL 10, feedback 3, delayed vibrato.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "DARK DRONE",
@@ -3975,7 +4050,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "METAL PAD",
@@ -4026,7 +4102,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "FANTA PAD",
@@ -4079,7 +4156,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument FANTAPAN",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "SUSTAIN on; carrier TL 0 to 8 (level match to -13 dBFS chord peak)"
+  "changes": "SUSTAIN on; carrier TL 0 to 8 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "LOW SWELL",
@@ -4132,7 +4210,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument LOWSYN3",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "attacks sped up (carrier AR 8 to 16, modulator 20 to 24), the first note was still silent after 0.35 s; carrier TL 0 to 13 (level match to -13 dBFS chord peak)"
+  "changes": "attacks sped up (carrier AR 8 to 16, modulator 20 to 24), the first note was still silent after 0.35 s; carrier TL 0 to 13 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SCIFI PAD",
@@ -4185,7 +4264,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/wopl_files/fatman-2op.wopl, melodic program 103 (GM 104)",
   "license": "MIT (The Fat Man, K. Weston Phelan and George Sanger; fm_banks/LICENSE-TheFatMan.txt)",
-  "changes": "SUSTAIN and REVERB on; carrier TL 0 to 13 (level match to -13 dBFS chord peak)"
+  "changes": "SUSTAIN and REVERB on; carrier TL 0 to 13 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SWEEP PAD",
@@ -4238,7 +4318,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis-lesson-7/",
   "changes": "Yamaha's 'Massive Sweep Pad': modulator held at full level and detuned by -1 gives phasing motion; feedback for buzz; slow carrier attack, SUSTAIN and REVERB.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "EERIE DRONE",
@@ -4291,7 +4372,8 @@
   ],
   "source": "https://www.nailthemix.com/fm-synthesis",
   "changes": "Nail The Mix's eerie drones: non-integer ratios, slow attacks of several seconds, slow LFOs on levels; MUL 3 + DT2, AMS 1 on the modulator, light vibrato, SUSTAIN and REVERB.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "STAIR DRONE",
@@ -4344,7 +4426,8 @@
   ],
   "source": "own design",
   "changes": "Own design: OPZ waveform 3 on both operators (as in STAIR BASS) plus the octave-down modulator from Blush Response and modulator detune for movement; slow attack, SUSTAIN and REVERB.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "PORTA SWELL",
@@ -4397,7 +4480,8 @@
   ],
   "source": "https://equipboard.com/items/yamaha-pss-480",
   "changes": "An owner tip quoted on Equipboard: a slow harmonic swell with slow portamento; modulator AR 20 against carrier AR 36, PORTAMENTO and SUSTAIN on.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "LUOLA",
@@ -4450,7 +4534,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument LUOLA",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "SUSTAIN on; carrier TL 0 to 9 (level match to -13 dBFS chord peak)"
+  "changes": "SUSTAIN on; carrier TL 0 to 9 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "ROBOT VOWEL",
@@ -4503,7 +4588,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument HUMAN5",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 13 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 13 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SHIMMER",
@@ -4556,7 +4642,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD2.IBK, instrument SHIMMER1",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 11 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 11 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SYNBAL",
@@ -4609,7 +4696,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD2.IBK, instrument SYNBAL1",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 9 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 9 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "NOISE RISER",
@@ -4660,7 +4748,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "ROBOT WARBLE",
@@ -4711,7 +4800,8 @@
   ],
   "source": "see report.md",
   "rev": 0,
-  "por": 0
+  "por": 0,
+  "sub": 0
  },
  {
   "name": "INDEX SWELL",
@@ -4764,7 +4854,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument MEOW1A",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 13 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 13 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "DISTORT SWELL",
@@ -4817,7 +4908,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument DISTORS1",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 9 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 9 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "LOOSE SPRING",
@@ -4870,7 +4962,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD.IBK, instrument LOOSPRNG",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 6 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 6 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "SPACE RING",
@@ -4923,7 +5016,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD2.IBK, instrument SPACE1B",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "MUL 10:15 scaled to 4:6 so it sounds an octave above the key instead of two octaves and a third; carrier TL 0 to 3 (level match to -13 dBFS chord peak)"
+  "changes": "MUL 10:15 scaled to 4:6 so it sounds an octave above the key instead of two octaves and a third; carrier TL 0 to 3 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "ZORF",
@@ -4976,7 +5070,8 @@
   ],
   "source": "https://github.com/Wohlstand/libADLMIDI/blob/master/fm_banks/ibk_files/ibk/SYNLEAD3.IBK, instrument ZORF1",
   "license": "MIT (Jamie O'Connell, SBTimbre 3.50 IBK files; fm_banks/ibk_files/ibk/IBK_License.txt)",
-  "changes": "carrier TL 0 to 10 (level match to -13 dBFS chord peak)"
+  "changes": "carrier TL 0 to 10 (level match to -13 dBFS chord peak)",
+  "sub": 0
  },
  {
   "name": "LASER ZAP",
@@ -5029,7 +5124,8 @@
   ],
   "source": "https://www.nailthemix.com/fm-synthesis",
   "changes": "Nail The Mix's laser zap uses a fast modulator pitch envelope; without one, a modulator at TL 0 with D1R 42 sweeps the spectrum down instead.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "STATIC STORM",
@@ -5082,7 +5178,8 @@
   ],
   "source": "https://www.soundonsound.com/techniques/more-frequency-modulation",
   "changes": "Synth Secrets: unrelated non-integer frequencies plus feedback 'deteriorates almost instantly into noise'; feedback 7, MUL 1 + DT2 on MUL 3, AMS 3 on the carrier, SUSTAIN and REVERB.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "RISING METAL",
@@ -5135,7 +5232,8 @@
   ],
   "source": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis/",
   "changes": "Yamaha's 1:4.77 metallic bell with a rising modulator envelope; MUL 10 + DT2 over carrier MUL 3 gives 4.71; modulator AR 24, REVERB on.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "GLITCH CHIRP",
@@ -5188,7 +5286,8 @@
   ],
   "source": "https://www.soundonsound.com/techniques/more-frequency-modulation",
   "changes": "Synth Secrets: non-integer ratios with feedback give noise for percussion; MUL 5 + DT2, feedback 7, rate key scaling 2 so higher notes are even shorter. Short on purpose.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  },
  {
   "name": "UFO",
@@ -5241,6 +5340,7 @@
   ],
   "source": "own design",
   "changes": "Own design: PMS 7 vibrato (no delay) plus the 1/sqrt(2) ratio (MUL 0 + DT2) for an inharmonic, unstable timbre, half-sine-squared carrier for buzz, REVERB on.",
-  "license": "own design from published recipes"
+  "license": "own design from published recipes",
+  "sub": 0
  }
 ]

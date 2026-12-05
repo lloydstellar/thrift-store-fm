@@ -353,6 +353,17 @@ void OpuChip::reset()
     setLfoRateHz(5.6);
 }
 
+OpuChip::VoiceState OpuChip::voiceState(int channel) const
+{
+    auto& regs = impl->fm.regs();
+    const uint32_t ch = uint32_t(channel);
+    // phase step at multiple 1 in 10.10 units, as compute_phase_step
+    const uint32_t step = (regs.ch_fnum(ch) << regs.ch_block(ch)) >> 3;
+    // envelope attenuation in 4.6 format: 64 steps per 6 dB
+    const uint32_t att = impl->fm.debug_operator(ch * 2 + 1)->debug_eg_attenuation();
+    return { double(step) * sampleRate() / double(1 << 20), std::exp2(-float(att) / 64.0f) };
+}
+
 double OpuChip::sampleRate() const
 {
     return kClockHz / double(ymfm::opu_registers::DEFAULT_PRESCALE * ymfm::opu_registers::OPERATORS);

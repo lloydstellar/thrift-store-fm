@@ -139,11 +139,12 @@ struct Model
             panel[size_t(k)] = bind(kPanelIds[k]);
         vib = bind("vibrato"); sus = bind("sustain"); rev = bind("reverb"); por = bind("portamento");
         tune = bind("tuning"); bend = bind("bendRange"); gain = bind("gain");
+        sub = bind("sub"); subLevel = bind("subLevel");
     }
 
     PluginProcessor& proc;
     std::function<void()> changed;
-    std::unique_ptr<Bound> voice, vib, sus, rev, por, tune, bend, gain;
+    std::unique_ptr<Bound> voice, vib, sus, rev, por, tune, bend, gain, sub, subLevel;
     std::array<std::unique_ptr<Bound>, 9> panel;
     int selected = 0;
     bool deep = false;
@@ -844,9 +845,14 @@ struct EffectsBar : juce::Component
 {
     explicit EffectsBar(Model& m) : model(m) {}
 
-    Bound* fx(int i) const { return i == 0 ? model.vib.get() : i == 1 ? model.sus.get() : i == 2 ? model.rev.get() : model.por.get(); }
-    juce::Rectangle<float> fxRect(int i) const { return { 16 + float(i) * 122, 14, 112, 52 }; }
-    juce::Rectangle<float> globRect(int i) const { return { 772 + float(i) * 62, 12, 56, 56 }; }
+    static constexpr int kFx = 5, kGlob = 4;
+    Bound* fx(int i) const
+    {
+        Bound* b[] = { model.vib.get(), model.sus.get(), model.rev.get(), model.por.get(), model.sub.get() };
+        return b[i];
+    }
+    juce::Rectangle<float> fxRect(int i) const { return { 16 + float(i) * 116, 14, 108, 52 }; }
+    juce::Rectangle<float> globRect(int i) const { return { 652 + float(i) * 74, 12, 68, 56 }; }
 
     void paint(juce::Graphics& g) override
     {
@@ -854,11 +860,13 @@ struct EffectsBar : juce::Component
         g.fillAll(ground);
         g.setColour(rule);
         g.fillRect(0.0f, 0.0f, 960.0f, 1.0f);
-        const char* names[] = { "VIBRATO", "SUSTAIN", "REVERB", "PORTAMENTO" };
-        for (int i = 0; i < 4; ++i)
+        const char* names[] = { "VIBRATO", "SUSTAIN", "REVERB", "PORTAMENTO", "SUB" };
+        for (int i = 0; i < kFx; ++i)
         {
             auto r = fxRect(i);
             const bool on = fx(i)->value > 0.5f;
+            // SUB has three states: OFF, -1 and -2 octaves
+            const juce::String label = i == 4 && on ? "SUB " + juce::String(-fx(i)->i()) : juce::String(names[i]);
             g.setColour(step3);
             g.fillRoundedRectangle(r, 3.0f);
             g.setColour(on ? blue : juce::Colour(0xff2d3242));
@@ -871,14 +879,16 @@ struct EffectsBar : juce::Component
             }
             g.setColour(on ? led : ledOff);
             g.fillRoundedRectangle(lamp, 1.0f);
-            drawLabel(g, names[i], r.withTrimmedTop(20), tracked(F.panel(14, true), 0.1f), text, juce::Justification::centred);
+            drawLabel(g, label, r.withTrimmedTop(20), tracked(F.panel(14, true), 0.1f), text, juce::Justification::centred);
         }
-        const juce::String labels[] = { "TUNE", "BEND", "VOLUME" };
+        const juce::String labels[] = { "SUB LEVEL", "TUNE", "BEND", "VOLUME" };
+        auto db = [](float x) { return (x >= 0 ? "+" : "") + juce::String(x, 1) + " dB"; };
         const int t = model.tune->i();
-        const juce::String values[] = { t > 0 ? "+" + juce::String(t) : juce::String(t),
+        const juce::String values[] = { db(model.subLevel->value),
+                                        t > 0 ? "+" + juce::String(t) : juce::String(t),
                                         juce::String::fromUTF8("\xc2\xb1") + juce::String(model.bend->i()),
-                                        (model.gain->value >= 0 ? "+" : "") + juce::String(model.gain->value, 1) + " dB" };
-        for (int i = 0; i < 3; ++i)
+                                        db(model.gain->value) };
+        for (int i = 0; i < kGlob; ++i)
         {
             auto r = globRect(i);
             if (i == hover)
@@ -891,26 +901,35 @@ struct EffectsBar : juce::Component
         }
     }
 
-    Bound* glob(int i) const { return i == 0 ? model.tune.get() : i == 1 ? model.bend.get() : model.gain.get(); }
+    Bound* glob(int i) const
+    {
+        Bound* b[] = { model.subLevel.get(), model.tune.get(), model.bend.get(), model.gain.get() };
+        return b[i];
+    }
 
     void mouseMove(const juce::MouseEvent& e) override
     {
         int h = -1;
-        for (int i = 0; i < 3; ++i)
+        for (int i = 0; i < kGlob; ++i)
             if (globRect(i).contains(e.position)) h = i;
         if (h != hover) { hover = h; setMouseCursor(h >= 0 ? juce::MouseCursor::UpDownResizeCursor : juce::MouseCursor::NormalCursor); repaint(); }
     }
     void mouseExit(const juce::MouseEvent&) override { hover = -1; repaint(); }
     void mouseDown(const juce::MouseEvent& e) override
     {
-        for (int i = 0; i < 4; ++i)
+        for (int i = 0; i < kFx; ++i)
             if (fxRect(i).contains(e.position))
-                fx(i)->set(fx(i)->value > 0.5f ? 0.0f : 1.0f);
-        for (int i = 0; i < 3; ++i)
+            {
+                if (i == 4)
+                    fx(i)->set(float((fx(i)->i() + 1) % 3));
+                else
+                    fx(i)->set(fx(i)->value > 0.5f ? 0.0f : 1.0f);
+            }
+        for (int i = 0; i < kGlob; ++i)
             if (globRect(i).contains(e.position))
             {
                 drag.horizontal = false;
-                drag.begin(*glob(i), i == 2 ? 3.0f : 6.0f);
+                drag.begin(*glob(i), i == 0 || i == 3 ? 3.0f : 6.0f);
             }
     }
     void mouseDrag(const juce::MouseEvent& e) override { drag.move(e); }
