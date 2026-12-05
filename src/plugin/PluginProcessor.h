@@ -47,6 +47,14 @@ public:
 
     juce::AudioProcessorValueTreeState params;
 
+    // Notes played on the editor's keyboard, and notes from the host shown on it.
+    juce::MidiKeyboardState keyboardState;
+
+    // Message thread: change one byte of the voice record (the deep edit page)
+    // and read the record as the audio thread last applied it.
+    void pushVoiceEdit(int index, uint8_t value);
+    pss::VoiceRecord currentVoice() const;
+
 private:
     enum PanelParam
     {
@@ -85,6 +93,11 @@ private:
     pss::VoiceRecord restoredEdit_ {};
 
     juce::SmoothedValue<float> gain_;
+
+    // voice record edits from the editor, applied on the audio thread
+    juce::AbstractFifo editFifo_ { 128 };
+    std::array<std::pair<uint8_t, uint8_t>, 128> editQueue_ {};
+    std::array<std::atomic<uint8_t>, 32> editMirror_ {};
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginProcessor)
 };

@@ -75,6 +75,7 @@ Nog open, voor fase 3: de schaal van de LFO-snelheid en -diepte, wat de reverb-v
 - Optioneel een luidsprekermodus.
 
 ### Fase 5: plugin af
+- Interface gebouwd in JUCE (december 2026): ontwerp B, met het in Blender gerenderde, vergeelde klavier. Nog te doen: de keuze tussen ontwerpen netjes vastleggen (DESIGN.md) en verfijnen na gebruik.
 - Echte interface. Uitgangspunt: de indeling van het Ctrlr-panel van Martin Tarenskeen (COMMON, MODULATOR, CARRIER, envelopegrafiek, presetlijst), zie `docs/reference-material.md`. Daarin zitten alle parameters van het sysex-formaat.
 - Randomknop zoals in dat panel: elke byte uit een willekeurige fabrieksklank.
 - Portamento (Legowelt noemt het polyfoon), zodra fase 2 laat zien hoe de firmware het doet.

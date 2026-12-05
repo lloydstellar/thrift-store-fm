@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 
+#include "PluginEditor.h"
 #include "Voice.h"
 
 namespace
@@ -42,6 +43,8 @@ PluginProcessor::PluginProcessor()
         pendingPanel_[size_t(p)] = -1;
     }
     lastPanel_.fill(-1);
+    for (size_t i = 0; i < sizeof(edit_.b); ++i)
+        editMirror_[i].store(pss::rom::kPresets[0].b[i]);
 }
 
 juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createLayout()
@@ -186,8 +189,20 @@ void PluginProcessor::syncParameters()
             dirty = true;
         }
     }
+    // byte edits from the deep edit page
+    editFifo_.read(editFifo_.getNumReady()).forEach([&](int i)
+    {
+        const auto [index, value] = editQueue_[size_t(i)];
+        if (index < sizeof(edit_.b))
+        {
+            edit_.b[index] = value;
+            dirty = true;
+        }
+    });
     if (dirty)
         engine_.firmware().setVoice(edit_);
+    for (size_t i = 0; i < sizeof(edit_.b); ++i)
+        editMirror_[i].store(edit_.b[i], std::memory_order_relaxed);
 
     auto& fw = engine_.firmware();
     if (const int x = paramInt(vibratoParam_); x != lastVibrato_)
@@ -214,6 +229,7 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
     syncParameters();
 
     const int n = buffer.getNumSamples();
+    keyboardState.processNextMidiBuffer(midi, 0, n, true);
     buffer.clear();
     float* out = buffer.getWritePointer(0);
 
@@ -306,11 +322,27 @@ void PluginProcessor::setStateInformation(const void* data, int sizeInBytes)
     const juce::SpinLock::ScopedLockType lock(stateLock_);
     restoredEdit_ = restored;
     stateRestored_ = true;
+    for (size_t i = 0; i < sizeof(restored.b); ++i)
+        editMirror_[i].store(restored.b[i]);
+}
+
+void PluginProcessor::pushVoiceEdit(int index, uint8_t value)
+{
+    editFifo_.write(1).forEach([&](int i) { editQueue_[size_t(i)] = { uint8_t(index), value }; });
+    editMirror_[size_t(index)].store(value, std::memory_order_relaxed); // show it right away
+}
+
+pss::VoiceRecord PluginProcessor::currentVoice() const
+{
+    pss::VoiceRecord v {};
+    for (size_t i = 0; i < sizeof(v.b); ++i)
+        v.b[i] = editMirror_[i].load(std::memory_order_relaxed);
+    return v;
 }
 
 juce::AudioProcessorEditor* PluginProcessor::createEditor()
 {
-    return new juce::GenericAudioProcessorEditor(*this);
+    return new PluginEditor(*this);
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()

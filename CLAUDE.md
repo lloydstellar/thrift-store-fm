@@ -18,7 +18,12 @@ Lees eerst:
   - `Resampler`: van de chip-samplerate (57.292 Hz) naar de host
   - `Engine`: alles aan elkaar
   - `RomData.cpp`: gegenereerd door `scripts/extract_rom_tables.py`, niet met de hand bewerken
-- `src/plugin/`: JUCE-wrapper. Voorlopig de generieke parametereditor; een echte interface komt aan het eind.
+- `src/plugin/`: JUCE-wrapper.
+  - `PluginEditor`: de interface, ontwerp B uit `docs/ui-studies/` ("Het paneel"), getekend op 960 × 763 en geschaald met vaste verhouding.
+  - `ui/Theme`: kleuren uit het logo en de lettertypen (Barlow, OFL, in `assets/fonts/`).
+  - Logo, klavier-renders en lettertypen zitten als binaire data in de plugin.
+- `scripts/blender/render_keyboard.py`: rendert het vergeelde klavier naar `assets/keyboard/` (zie `research/07-keys/`).
+- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [voice] [deep]` maakt een afbeelding van de editor zonder venster.
 - `src/tools/render.cpp`: rendert presets naar WAV, handig voor A/B-vergelijkingen
 - `tests/test_core.cpp`: kerntests (stemming, presets, sysex)
 
@@ -39,7 +44,7 @@ Windows: op Eriks eigen pc, zie `docs/BUILD_WINDOWS.md` (`scripts/build-windows.
 
 macOS: `.github/workflows/macos.yml`, alleen met de hand starten (workflow_dispatch). Niet automatisch bij push: macOS-minuten zijn duur op een privé-repo.
 
-Validatie: `pluginval --strictness-level 10 --skip-gui-tests <pad naar .vst3>`.
+Validatie: `xvfb-run -a pluginval --strictness-level 10 <pad naar .vst3>` (met editortests op een virtueel scherm).
 
 ## Regels
 

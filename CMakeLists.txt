@@ -85,7 +85,18 @@ if(PSS_BUILD_PLUGIN)
         FORMATS ${PSS_FORMATS})
 
     target_sources(ThriftStoreFM PRIVATE
-        src/plugin/PluginProcessor.cpp)
+        src/plugin/PluginProcessor.cpp
+        src/plugin/PluginEditor.cpp
+        src/plugin/ui/Theme.cpp)
+
+    # logo, rendered keyboard and fonts, baked into the plugin
+    file(GLOB PSS_KEY_IMAGES CONFIGURE_DEPENDS assets/keyboard/*.png)
+    file(GLOB PSS_FONTS CONFIGURE_DEPENDS assets/fonts/*.ttf)
+    juce_add_binary_data(ThriftStoreFMAssets SOURCES
+        assets/logo.png
+        assets/keyboard/keys.json
+        ${PSS_KEY_IMAGES}
+        ${PSS_FONTS})
 
     target_compile_definitions(ThriftStoreFM PUBLIC
         JUCE_WEB_BROWSER=0
@@ -96,9 +107,25 @@ if(PSS_BUILD_PLUGIN)
     target_link_libraries(ThriftStoreFM
         PRIVATE
             pss_core
+            ThriftStoreFMAssets
             juce::juce_audio_utils
         PUBLIC
             juce::juce_recommended_config_flags
             juce::juce_recommended_lto_flags
             juce::juce_recommended_warning_flags)
+
+    # headless screenshot of the editor, for reviewing the UI
+    juce_add_console_app(pss480-ui-snapshot PRODUCT_NAME "pss480-ui-snapshot")
+    target_sources(pss480-ui-snapshot PRIVATE
+        src/tools/ui_snapshot.cpp
+        src/plugin/PluginProcessor.cpp
+        src/plugin/PluginEditor.cpp
+        src/plugin/ui/Theme.cpp)
+    target_include_directories(pss480-ui-snapshot PRIVATE src/plugin)
+    target_compile_definitions(pss480-ui-snapshot PRIVATE
+        JucePlugin_Name="Thrift Store FM"
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_link_libraries(pss480-ui-snapshot PRIVATE
+        pss_core ThriftStoreFMAssets juce::juce_audio_utils juce::juce_gui_extra
+        juce::juce_recommended_config_flags)
 endif()

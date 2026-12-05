@@ -1,0 +1,44 @@
+// Renders the plugin editor to a PNG without opening a window, for reviewing
+// the UI from the command line: ui-snapshot out.png [voice] [deep] [scale]
+
+#include "PluginEditor.h"
+#include "PluginProcessor.h"
+
+#include <juce_gui_extra/juce_gui_extra.h>
+
+int main(int argc, char** argv)
+{
+    juce::ScopedJuceInitialiser_GUI gui;
+    const juce::String out = argc > 1 ? argv[1] : "ui.png";
+    PluginProcessor proc;
+    if (argc > 2)
+    {
+        auto* voice = proc.params.getParameter("voice");
+        voice->setValueNotifyingHost(voice->convertTo0to1(juce::String(argv[2]).getFloatValue()));
+    }
+    // run one block so the processor applies parameters and fills its voice mirror
+    proc.prepareToPlay(48000.0, 512);
+    juce::AudioBuffer<float> buffer(2, 512);
+    juce::MidiBuffer midi;
+    midi.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8) 100), 0);
+    midi.addEvent(juce::MidiMessage::noteOn(1, 64, (juce::uint8) 100), 0);
+    proc.processBlock(buffer, midi);
+
+    std::unique_ptr<juce::AudioProcessorEditor> editor(proc.createEditor());
+    if (argc > 3 && juce::String(argv[3]) == "deep")
+    {
+        // click the DEEP EDIT tab of the synth section
+        auto* content = editor->getChildComponent(0);
+        auto* synth = content->getChildComponent(2);
+        synth->mouseDown(juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(), { 280, 14 }, {}, 1.0f, 0, 0, 0, 0, synth, synth,
+                                          juce::Time::getCurrentTime(), { 280, 14 }, juce::Time::getCurrentTime(), 1, false));
+    }
+    const float scale = argc > 4 ? juce::String(argv[4]).getFloatValue() : 1.0f;
+    editor->setSize(juce::roundToInt(PluginEditor::kWidth * scale), juce::roundToInt(PluginEditor::kHeight * scale));
+    auto img = editor->createComponentSnapshot(editor->getLocalBounds(), true, 1.0f);
+    juce::FileOutputStream os { juce::File::getCurrentWorkingDirectory().getChildFile(out) };
+    os.setPosition(0);
+    os.truncate();
+    juce::PNGImageFormat().writeImageToStream(img, os);
+    return 0;
+}
