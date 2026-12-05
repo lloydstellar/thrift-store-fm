@@ -1,4 +1,4 @@
-# Build the PSS-480 FM plugin on Windows.
+# Build the Thrift Store FM plugin on Windows.
 # Requires: Visual Studio 2022 or newer with "Desktop development with C++",
 # CMake 3.25+, Git. Run from the repository root in PowerShell:
 #
@@ -23,7 +23,7 @@ if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 ctest --test-dir $build -C $Config --output-on-failure
 if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
 
-$vst3 = Join-Path $build "PSS480FM_artefacts\$Config\VST3\PSS-480 FM.vst3"
+$vst3 = Join-Path $build "ThriftStoreFM_artefacts\$Config\VST3\Thrift Store FM.vst3"
 Write-Host "VST3: $vst3"
 
 if ($Install) {

@@ -1,6 +1,8 @@
-# PSS-480 FM
+# Thrift Store FM
 
-Open-source plugin (VST3, AU, LV2, Standalone) die de FM-klankopwekking van de Yamaha PortaSound PSS-480 nabootst. Licentie AGPL-3.0 (vanwege JUCE). De drums (YM3419 "RYP7") vallen buiten het project.
+Open-source plugin (VST3, AU, LV2, Standalone) van Lloyd Stellar die de FM-klankopwekking van de Yamaha PortaSound PSS-480 nabootst. Licentie AGPL-3.0 (vanwege JUCE). De drums (YM3419 "RYP7") vallen buiten het project. Gebruik "PSS-480" en "PortaSound" niet in de productnaam: dat zijn namen van Yamaha.
+
+Referentiemateriaal staat lokaal in `reference/` (nooit in git): de Legowelt-demo's en het gedecodeerde Ctrlr-panel, zie `docs/reference-material.md`.
 
 Lees eerst:
 - `PLAN.md`: aanpak, fasen en beslissingen

@@ -1,4 +1,6 @@
-# Plan van aanpak: Yamaha PSS-480 als plugin
+# Plan van aanpak: Thrift Store FM
+
+Een plugin die de FM-klank van de Yamaha PSS-480 nabootst, van Lloyd Stellar.
 
 Bijgewerkt 5 december 2026. Gebaseerd op de zes onderzoeksrapporten in `research/`.
 
@@ -11,6 +13,7 @@ Bijgewerkt 5 december 2026. Gebaseerd op de zes onderzoeksrapporten in `research
 - **Framework:** JUCE 9 (AGPLv3). Formaten: VST3, AU (macOS), LV2 (Linux), Standalone.
 - **Builds:** Linux hier, Windows op Eriks pc (`scripts/build-windows.ps1`), macOS via een GitHub-workflow die alleen met de hand start.
 - **Interface:** voorlopig JUCE's generieke parameterweergave. De echte interface komt aan het eind.
+- **Naam:** Thrift Store FM, fabrikant Lloyd Stellar. Geen "PSS-480" of "PortaSound" in de productnaam.
 - **Fabriekspresets** worden meegeleverd (3,2 KB voicedata uit de ROM, zoals Dexed dat met de DX7-presets doet).
 
 ## Waar we staan
@@ -62,6 +65,7 @@ Gereedschap: de disassembler van agent 4 (`research/04-firmware/tools/dis65c02.p
 - Erik koopt de pack en zet hem in `reference/ps48/`.
 - Een script dat per preset en noot de opname naast onze render legt: toonhoogte, envelope-verloop, spectrum. Uitkomst: een foutmaat per preset.
 - Daarmee de onzekere parameters bijstellen: envelope-tijden (rate-schaal en klokdeler), golfvormen, LFO-snelheid en -diepte, DT1-stappen, de DAC en de clipping.
+- Eerste aanwijzing uit de Legowelt-demo's (`docs/reference-material.md`): boven 8 kHz heeft ons model 8 tot 16 dB meer hoog. Die demo's gingen wel door pedalen; eerst controleren met de PS-48 pack.
 - Voorbehoud: we weten niet hoe de pack is opgenomen (welke uitgang, welke bewerking). Absolute niveaus en het hoge frequentiegebied zijn daarom minder betrouwbaar dan toonhoogte en envelope-vormen.
 
 ### Fase 4: afwerking van het geluid
@@ -70,7 +74,9 @@ Gereedschap: de disassembler van agent 4 (`research/04-firmware/tools/dis65c02.p
 - Optioneel een luidsprekermodus.
 
 ### Fase 5: plugin af
-- Echte interface in de stijl van het paneel.
+- Echte interface. Uitgangspunt: de indeling van het Ctrlr-panel van Martin Tarenskeen (COMMON, MODULATOR, CARRIER, envelopegrafiek, presetlijst), zie `docs/reference-material.md`. Daarin zitten alle parameters van het sysex-formaat.
+- Randomknop zoals in dat panel: elke byte uit een willekeurige fabrieksklank.
+- Portamento (Legowelt noemt het polyfoon), zodra fase 2 laat zien hoe de firmware het doet.
 - Pagina met de "verborgen" parameters die het sysex-formaat wel heeft maar het paneel niet.
 - Sysex importeren en exporteren (de code staat al in `Voice.cpp`), zodat klanken uitwisselbaar zijn met een echte PSS-480.
 - Keuze tussen "Authentiek" (12 stemmen, gedrag van mode 99) en "Uitgebreid" (meer stemmen, velocity-curve).
@@ -81,5 +87,5 @@ Gereedschap: de disassembler van agent 4 (`research/04-firmware/tools/dis65c02.p
 - **Geen datasheet.** Het chipmodel blijft deels een benadering. De samplepack laat zien hoe groot de afwijking is, maar niet altijd waar die vandaan komt.
 - **Onbekende opnameketen van de PS-48 pack.** Zie fase 3.
 - **Firmwarerevisie.** De dump is XE418C0; er bestaan ook B0 en E0. De presets kunnen per revisie licht verschillen.
-- **Naam en merk.** "PSS-480" en "PortaSound" zijn namen van Yamaha. Voor de publieke versie overwegen we een eigen productnaam.
+- **Naam en merk.** "PSS-480" en "PortaSound" zijn namen van Yamaha. De productnaam is daarom Thrift Store FM; in teksten noemen we de PSS-480 alleen als inspiratie, met de vermelding dat we niets met Yamaha te maken hebben.
 - **Mac zonder ondertekening.** Zonder Apple Developer-account blokkeert macOS de plugin tot de gebruiker hem vrijgeeft. Dat moet in de installatie-instructies.

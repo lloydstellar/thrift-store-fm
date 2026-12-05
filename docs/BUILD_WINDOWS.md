@@ -20,15 +20,15 @@ In PowerShell, vanuit de root van de repo:
 De eerste keer haalt CMake JUCE 9.0.6 en ymfm op; dat duurt een paar minuten.
 
 Resultaat:
-- `build-windows\PSS480FM_artefacts\Release\VST3\PSS-480 FM.vst3`
-- `build-windows\PSS480FM_artefacts\Release\Standalone\PSS-480 FM.exe`
+- `build-windows\ThriftStoreFM_artefacts\Release\VST3\Thrift Store FM.vst3`
+- `build-windows\ThriftStoreFM_artefacts\Release\Standalone\Thrift Store FM.exe`
 
 ## Controleren
 
 Als pluginval geïnstalleerd is:
 
 ```powershell
-pluginval.exe --strictness-level 10 "build-windows\PSS480FM_artefacts\Release\VST3\PSS-480 FM.vst3"
+pluginval.exe --strictness-level 10 "build-windows\ThriftStoreFM_artefacts\Release\VST3\Thrift Store FM.vst3"
 ```
 
 Daarna de VST3 in een DAW laden en een paar presets spelen.

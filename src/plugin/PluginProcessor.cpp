@@ -31,7 +31,7 @@ const char* const kPanelIds[] = { "attack1", "attack2", "decay1", "decay2", "fre
 
 PluginProcessor::PluginProcessor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)),
-      params(*this, nullptr, "PSS480", createLayout())
+      params(*this, nullptr, "ThriftStoreFM", createLayout())
 {
     voiceParam_ = params.getParameter("voice");
     vibratoParam_ = params.getParameter("vibrato");

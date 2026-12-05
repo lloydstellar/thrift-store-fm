@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(PSS480FM VERSION 0.1.0 LANGUAGES C CXX)
+project(ThriftStoreFM VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -65,11 +65,11 @@ if(PSS_BUILD_PLUGIN)
         list(APPEND PSS_FORMATS LV2)
     endif()
 
-    juce_add_plugin(PSS480FM
-        COMPANY_NAME "Erik Griffioen"
-        PRODUCT_NAME "PSS-480 FM"
-        PLUGIN_MANUFACTURER_CODE Ergr
-        PLUGIN_CODE P480
+    juce_add_plugin(ThriftStoreFM
+        COMPANY_NAME "Lloyd Stellar"
+        PRODUCT_NAME "Thrift Store FM"
+        PLUGIN_MANUFACTURER_CODE Lstl
+        PLUGIN_CODE Tsfm
         IS_SYNTH TRUE
         NEEDS_MIDI_INPUT TRUE
         NEEDS_MIDI_OUTPUT FALSE
@@ -78,19 +78,19 @@ if(PSS_BUILD_PLUGIN)
         COPY_PLUGIN_AFTER_BUILD FALSE
         VST3_CATEGORIES Instrument Synth
         AU_MAIN_TYPE kAudioUnitType_MusicDevice
-        LV2URI "https://github.com/lloydstellar/pss480-fm"
+        LV2URI "https://github.com/lloydstellar/thrift-store-fm"
         FORMATS ${PSS_FORMATS})
 
-    target_sources(PSS480FM PRIVATE
+    target_sources(ThriftStoreFM PRIVATE
         src/plugin/PluginProcessor.cpp)
 
-    target_compile_definitions(PSS480FM PUBLIC
+    target_compile_definitions(ThriftStoreFM PUBLIC
         JUCE_WEB_BROWSER=0
         JUCE_USE_CURL=0
         JUCE_VST3_CAN_REPLACE_VST2=0
         JUCE_DISPLAY_SPLASH_SCREEN=0)
 
-    target_link_libraries(PSS480FM
+    target_link_libraries(ThriftStoreFM
         PRIVATE
             pss_core
             juce::juce_audio_utils

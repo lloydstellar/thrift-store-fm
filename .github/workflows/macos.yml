@@ -23,20 +23,20 @@ jobs:
       - name: Validate AU
         run: |
           mkdir -p ~/Library/Audio/Plug-Ins/Components
-          cp -R "build/PSS480FM_artefacts/Release/AU/PSS-480 FM.component" ~/Library/Audio/Plug-Ins/Components/
+          cp -R "build/ThriftStoreFM_artefacts/Release/AU/Thrift Store FM.component" ~/Library/Audio/Plug-Ins/Components/
           killall -9 AudioComponentRegistrar || true
-          auval -a | grep -i "Ergr" || true
-          auval -v aumu P480 Ergr
+          auval -a | grep -i "Lstl" || true
+          auval -v aumu Tsfm Lstl
 
       - name: Package
         run: |
-          cd build/PSS480FM_artefacts/Release
-          ditto -c -k --keepParent "VST3/PSS-480 FM.vst3" "$GITHUB_WORKSPACE/PSS-480-FM-VST3-macOS.zip"
-          ditto -c -k --keepParent "AU/PSS-480 FM.component" "$GITHUB_WORKSPACE/PSS-480-FM-AU-macOS.zip"
+          cd build/ThriftStoreFM_artefacts/Release
+          ditto -c -k --keepParent "VST3/Thrift Store FM.vst3" "$GITHUB_WORKSPACE/Thrift-Store-FM-VST3-macOS.zip"
+          ditto -c -k --keepParent "AU/Thrift Store FM.component" "$GITHUB_WORKSPACE/Thrift-Store-FM-AU-macOS.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pss480-fm-macos
+          name: thrift-store-fm-macos
           path: |
-            PSS-480-FM-VST3-macOS.zip
-            PSS-480-FM-AU-macOS.zip
+            Thrift-Store-FM-VST3-macOS.zip
+            Thrift-Store-FM-AU-macOS.zip
