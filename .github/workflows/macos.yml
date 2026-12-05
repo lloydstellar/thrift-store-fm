@@ -30,13 +30,13 @@ jobs:
 
       - name: Package
         run: |
-          cd build/ThriftStoreFM_artefacts/Release
-          ditto -c -k --keepParent "VST3/Thrift Store FM.vst3" "$GITHUB_WORKSPACE/Thrift-Store-FM-VST3-macOS.zip"
-          ditto -c -k --keepParent "AU/Thrift Store FM.component" "$GITHUB_WORKSPACE/Thrift-Store-FM-AU-macOS.zip"
+          VERSION=$(sed -n 's/^project(ThriftStoreFM VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          packaging/macos/make-pkg.sh build/ThriftStoreFM_artefacts/Release "$VERSION" dist
+          cp packaging/INSTALL.txt "docs/manual/Thrift Store FM Manual.pdf" dist/
+          cd dist
+          zip -r "$GITHUB_WORKSPACE/Thrift-Store-FM-$VERSION-macOS.zip" .
 
       - uses: actions/upload-artifact@v4
         with:
           name: thrift-store-fm-macos
-          path: |
-            Thrift-Store-FM-VST3-macOS.zip
-            Thrift-Store-FM-AU-macOS.zip
+          path: Thrift-Store-FM-*-macOS.zip

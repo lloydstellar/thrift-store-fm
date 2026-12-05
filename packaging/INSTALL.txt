@@ -1,0 +1,97 @@
+THRIFT STORE FM - INSTALLATION
+==============================
+
+Thrift Store FM is a free, open-source software synthesizer by Lloyd Stellar.
+It comes as a VST3 plug-in, an Audio Unit (macOS) and a standalone app.
+The full manual is in "Thrift Store FM Manual.pdf".
+
+
+macOS (12 or newer, Apple Silicon and Intel)
+--------------------------------------------
+
+The installer is Thrift-Store-FM-<version>-macOS.pkg.
+
+The package is not signed with an Apple Developer ID and not notarized
+by Apple. That costs money every year, and this is a free project. macOS
+therefore blocks the installer the first time. You can allow it once:
+
+  1. Double-click the .pkg file. macOS says it was not opened, because
+     Apple could not check it for malicious software. Click "Done"
+     (on older macOS versions: "OK"). Do not move it to the Bin.
+  2. Open the Apple menu > System Settings > Privacy & Security.
+  3. Scroll down to "Security". You will see a line saying that
+     "Thrift-Store-FM-<version>-macOS.pkg" was blocked. Click
+     "Open Anyway". This button stays there for about an hour after
+     step 1; if it is gone, do step 1 again.
+  4. Enter your login password and click "Open Anyway" once more.
+  5. The installer starts. Follow the steps. Under "Customise" you can
+     leave out the VST3, the Audio Unit or the standalone app.
+
+The right-click > Open trick from older macOS versions no longer works
+from macOS 15 (Sequoia) on. Use the steps above.
+
+Using Terminal instead: this removes the "downloaded from the internet"
+mark from the file, after which a double-click opens the installer
+without the warning. Change the path if the file is not in Downloads.
+
+  xattr -d com.apple.quarantine ~/Downloads/Thrift-Store-FM-*-macOS.pkg
+
+Only do this with a file you downloaded from the Thrift Store FM release
+page on GitHub.
+
+Where the files go:
+
+  VST3          /Library/Audio/Plug-Ins/VST3/Thrift Store FM.vst3
+  Audio Unit    /Library/Audio/Plug-Ins/Components/Thrift Store FM.component
+  Standalone    /Applications/Thrift Store FM.app
+
+After installing, let your DAW scan for new plug-ins:
+
+  Ableton Live  Settings > Plug-Ins: switch on "Use Audio Units v2" and/or
+                "Use VST3 Plug-in System Folders", then click "Rescan".
+  Logic Pro     Thrift Store FM appears under AU Instruments > Lloyd Stellar.
+                If it does not, restart your Mac once, or open the Plug-in
+                Manager (Logic Pro > Settings > Plug-in Manager) and click
+                "Reset & Rescan Selection".
+
+To uninstall, delete the three files listed above.
+
+
+Windows 10 and 11 (64-bit)
+--------------------------
+
+Copy the folder "Thrift Store FM.vst3" to:
+
+  C:\Program Files\Common Files\VST3
+
+Then rescan plug-ins in your DAW. Windows may warn about an unknown
+publisher when you start the standalone app ("Windows protected your PC").
+Click "More info" and then "Run anyway".
+
+
+Linux
+-----
+
+Copy "Thrift Store FM.vst3" to ~/.vst3 and "Thrift Store FM.lv2" to ~/.lv2.
+
+
+Your own sounds
+---------------
+
+Voices you save in the USER bank are kept in one file, shared by all your
+projects. Back it up together with your music:
+
+  macOS    ~/Library/Application Support/Lloyd Stellar/Thrift Store FM/User Bank.json
+  Windows  %APPDATA%\Lloyd Stellar\Thrift Store FM\User Bank.json
+  Linux    ~/.config/Lloyd Stellar/Thrift Store FM/User Bank.json
+
+Uninstalling the plug-in does not delete this file.
+
+
+License
+-------
+
+Thrift Store FM is free software under the GNU Affero General Public
+License v3. The source code is on GitHub. "Yamaha", "PortaSound" and
+"PSS-480" are trademarks of Yamaha Corporation. Thrift Store FM is not
+made, endorsed or supported by Yamaha.

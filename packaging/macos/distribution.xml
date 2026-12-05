@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Thrift Store FM @VERSION@</title>
+    <license file="LICENSE.txt"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+    <choices-outline>
+        <line choice="vst3"/>
+        <line choice="au"/>
+        <line choice="app"/>
+    </choices-outline>
+    <choice id="vst3" title="VST3 plug-in" description="Installs Thrift Store FM.vst3 in /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="com.lloydstellar.thriftstorefm.vst3"/>
+    </choice>
+    <choice id="au" title="Audio Unit plug-in" description="Installs Thrift Store FM.component in /Library/Audio/Plug-Ins/Components (Logic Pro, GarageBand, Ableton Live and others).">
+        <pkg-ref id="com.lloydstellar.thriftstorefm.au"/>
+    </choice>
+    <choice id="app" title="Standalone app" description="Installs Thrift Store FM.app in /Applications, to play without a DAW.">
+        <pkg-ref id="com.lloydstellar.thriftstorefm.app"/>
+    </choice>
+    <pkg-ref id="com.lloydstellar.thriftstorefm.vst3">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.lloydstellar.thriftstorefm.au">au.pkg</pkg-ref>
+    <pkg-ref id="com.lloydstellar.thriftstorefm.app">app.pkg</pkg-ref>
+</installer-gui-script>

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thrift Store FM Manual</title>
+<!-- Source of the manual. scripts/manual/build_manual.sh turns this into
+     manual.html and "Thrift Store FM Manual.pdf": it inlines the figures
+     (svg markers) and takes the screenshots. Edit this file, not manual.html. -->
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("../../assets/fonts/BarlowCondensed-Medium.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../../assets/fonts/BarlowCondensed-SemiBold.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("../../assets/fonts/BarlowCondensed-Bold.ttf"); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url("../../assets/fonts/Barlow-Regular.ttf"); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url("../../assets/fonts/Barlow-Medium.ttf"); }
+
+:root {
+  --ink: #1b1e29;
+  --dim: #5d6478;
+  --rule: #d9dce5;
+  --paper: #ffffff;
+  --panel: #08090e;
+  --blue: #0077f5;
+  --orange: #cf731f;
+  --tint: #f3f5f9;
+}
+@page { size: A4; margin: 18mm 18mm 20mm 18mm; }
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  font-family: "Barlow", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 174mm;
+  margin: 0 auto;
+}
+h1, h2, h3, .label, th {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.04em;
+}
+h2 {
+  font-size: 22pt;
+  font-weight: 700;
+  margin: 0 0 4mm;
+  padding-top: 2mm;
+  break-before: page;
+  break-after: avoid;
+}
+h2 .num { color: var(--orange); margin-right: 3mm; }
+h3 { font-size: 13pt; font-weight: 600; margin: 6mm 0 1.5mm; break-after: avoid; text-transform: uppercase; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+strong { font-weight: 500; }
+code, kbd {
+  font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  background: var(--tint);
+  padding: 0.3mm 1.2mm;
+  border-radius: 1mm;
+}
+pre {
+  font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+  font-size: 8.5pt;
+  background: var(--tint);
+  padding: 3mm 4mm;
+  border-radius: 1.5mm;
+  white-space: pre-wrap;
+  break-inside: avoid;
+}
+.ui { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: 0.05em; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: auto; }
+th { text-align: left; font-weight: 600; font-size: 9.5pt; color: var(--dim); text-transform: uppercase; border-bottom: 1.2pt solid var(--ink); padding: 1.5mm 2mm 1.5mm 0; }
+td { border-bottom: 0.6pt solid var(--rule); padding: 1.6mm 2mm 1.6mm 0; vertical-align: top; }
+tr { break-inside: avoid; }
+td:first-child { white-space: nowrap; }
+figure { margin: 4mm 0 5mm; break-inside: avoid; }
+figure img, figure svg { display: block; max-width: 100%; height: auto; }
+figure.shot img { border-radius: 2mm; box-shadow: 0 0 0 0.6pt #c9cdd8; }
+figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
+.note {
+  border-left: 2.5pt solid var(--orange);
+  background: #fbf5ef;
+  padding: 2.5mm 4mm;
+  margin: 3mm 0 4mm;
+  break-inside: avoid;
+}
+.note p:last-child { margin-bottom: 0; }
+.steps { counter-reset: step; list-style: none; padding-left: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 9mm; margin-bottom: 2mm; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.2mm;
+  width: 5.5mm; height: 5.5mm; border-radius: 50%;
+  background: var(--ink); color: white;
+  font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 9pt;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* cover */
+.cover {
+  height: 255mm;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--panel); color: #e8ebf3;
+  margin: 0 -18mm; padding: 30mm 18mm 18mm;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.cover img { width: 120mm; }
+.cover h1 { font-size: 40pt; font-weight: 700; margin: 10mm 0 2mm; letter-spacing: 0.06em; }
+.cover .sub { font-family: "Barlow Condensed", sans-serif; font-size: 15pt; color: #949bb0; letter-spacing: 0.08em; }
+.cover .foot { font-family: "Barlow Condensed", sans-serif; font-size: 11pt; color: #949bb0; letter-spacing: 0.06em; }
+.cover .foot b { color: #e8ebf3; font-weight: 600; }
+
+/* contents */
+.toc { list-style: none; padding: 0; columns: 1; }
+.toc li { font-family: "Barlow Condensed", sans-serif; font-size: 13pt; font-weight: 500; border-bottom: 0.6pt solid var(--rule); padding: 1.6mm 0; letter-spacing: 0.04em; }
+.toc li span { color: var(--orange); display: inline-block; width: 9mm; font-weight: 700; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* overview callouts */
+.tour { position: relative; }
+.tour .dot {
+  position: absolute;
+  width: 6.5mm; height: 6.5mm; margin: -3.25mm 0 0 -3.25mm;
+  border-radius: 50%;
+  background: var(--orange); color: white; border: 0.8pt solid white;
+  font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 10pt;
+  display: flex; align-items: center; justify-content: center;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 8mm; margin-top: 3mm; }
+.legend div { padding-left: 8mm; position: relative; }
+.legend b {
+  position: absolute; left: 0; top: 0.4mm;
+  width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--orange); color: white;
+  font-family: "Barlow Condensed", sans-serif; font-size: 9pt; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+
+@media screen {
+  body { padding: 10mm 0 30mm; }
+  .cover { margin: 0; border-radius: 3mm; }
+  h2 { margin-top: 18mm; border-top: 0.6pt solid var(--rule); padding-top: 8mm; }
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <img src="../../assets/logo.png" alt="Thrift Store FM by Lloyd Stellar">
+    <h1>USER MANUAL</h1>
+    <div class="sub">TWO-OPERATOR FM SYNTHESIZER &nbsp;·&nbsp; VST3 / AU / STANDALONE</div>
+  </div>
+  <div class="foot"><b>VERSION @VERSION@</b> &nbsp;·&nbsp; LLOYD STELLAR &nbsp;·&nbsp; FREE SOFTWARE, AGPL-3.0</div>
+</section>
+
+<h2 style="break-before: page">Contents</h2>
+<ol class="toc">
+  <li><a href="#welcome"><span>1</span>Welcome</a></li>
+  <li><a href="#install"><span>2</span>Installing</a></li>
+  <li><a href="#tour"><span>3</span>A quick tour</a></li>
+  <li><a href="#voices"><span>4</span>Choosing voices</a></li>
+  <li><a href="#saving"><span>5</span>Saving your own voices</a></li>
+  <li><a href="#fm"><span>6</span>How FM works on this synth</a></li>
+  <li><a href="#panel"><span>7</span>The panel</a></li>
+  <li><a href="#deep"><span>8</span>Deep Edit</a></li>
+  <li><a href="#switches"><span>9</span>Switches and settings</a></li>
+  <li><a href="#filter"><span>10</span>The filter module</a></li>
+  <li><a href="#midi"><span>11</span>MIDI</a></li>
+  <li><a href="#original"><span>12</span>Compared with the PSS-480</a></li>
+  <li><a href="#help"><span>13</span>Troubleshooting</a></li>
+  <li><a href="#credits"><span>14</span>Credits and license</a></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="welcome"><span class="num">1</span>Welcome</h2>
+
+<p>Thrift Store FM brings back the sound engine of the Yamaha PSS-480, a home keyboard from 1988 that you can still find in second-hand shops for the price of a pizza. Under its plastic case sits a small FM chip, the YM3420, with two operators per voice and twelve voices. It sounds raw, a bit metallic and very 8-bit. Legowelt liked it enough to give away a free sample pack of it.</p>
+
+<p>This plug-in recreates that chip and the keyboard's firmware. The firmware was taken apart instruction by instruction and checked against the original running in an emulator, so a factory voice played here sends the same values to the chip as the real keyboard does. The FM engine is built on <a href="https://github.com/aaronsgiles/ymfm">ymfm</a> by Aaron Giles, an open-source emulation of Yamaha's FM chips.</p>
+
+<p>On top of the original you get:</p>
+<ul>
+  <li>three banks: the 100 FACTORY voices of the keyboard, 100 raw TECHNO/ELECTRO voices and 100 slots for your own;</li>
+  <li>every voice parameter of the chip in DEEP EDIT, where the keyboard only shows nine;</li>
+  <li>a SUB oscillator and a vintage filter module, both off by default.</li>
+</ul>
+
+<p>The PSS-480 also has drums and an auto-accompaniment. The drums use another chip and are not part of Thrift Store FM: this is the FM synthesizer only.</p>
+
+<!-- ============================================================ -->
+<h2 id="install"><span class="num">2</span>Installing</h2>
+
+<h3>macOS</h3>
+<p>Download <code>Thrift-Store-FM-&lt;version&gt;-macOS.zip</code> from the release page and double-click it. You get the installer <code>Thrift-Store-FM-&lt;version&gt;-macOS.pkg</code>, a text file with these instructions and this manual.</p>
+
+<div class="note">
+<p><strong>The installer is not signed by Apple.</strong> Signing and notarizing costs a yearly fee, and Thrift Store FM is free. macOS blocks unsigned installers the first time you open them. You can allow it once, as described below. From macOS 15 (Sequoia) on, the old trick of right-clicking and choosing Open no longer works.</p>
+</div>
+
+<ol class="steps">
+  <li>Double-click the <code>.pkg</code> file. macOS says it was not opened because Apple could not check it for malicious software. Click <span class="ui">DONE</span>. Do not move the file to the Bin.</li>
+  <li>Open the Apple menu and choose <span class="ui">SYSTEM SETTINGS</span>, then <span class="ui">PRIVACY &amp; SECURITY</span> in the sidebar.</li>
+  <li>Scroll down to the <span class="ui">SECURITY</span> section. There is a line saying the installer was blocked. Click <span class="ui">OPEN ANYWAY</span>. The button stays there for about an hour after step 1. If you do not see it, do step 1 again.</li>
+  <li>Enter your login password and confirm with <span class="ui">OPEN ANYWAY</span>.</li>
+  <li>The installer starts. Click through it. Under <span class="ui">CUSTOMISE</span> you can leave out the VST3, the Audio Unit or the standalone app.</li>
+</ol>
+
+<p>If you prefer Terminal: the command below removes the "downloaded from the internet" mark from the installer. After that, a double-click opens it without a warning. Only do this with a file from the official release page.</p>
+<pre>xattr -d com.apple.quarantine ~/Downloads/Thrift-Store-FM-*-macOS.pkg</pre>
+
+<table>
+  <tr><th>Part</th><th>Installed in</th></tr>
+  <tr><td>VST3</td><td><code>/Library/Audio/Plug-Ins/VST3/Thrift Store FM.vst3</code></td></tr>
+  <tr><td>Audio Unit</td><td><code>/Library/Audio/Plug-Ins/Components/Thrift Store FM.component</code></td></tr>
+  <tr><td>Standalone</td><td><code>/Applications/Thrift Store FM.app</code></td></tr>
+</table>
+
+<p>Then let your DAW look for new plug-ins. In Ableton Live: <span class="ui">SETTINGS › PLUG-INS</span>, switch on <span class="ui">USE AUDIO UNITS</span> or <span class="ui">USE VST3 PLUG-IN SYSTEM FOLDERS</span> and click <span class="ui">RESCAN</span>. In Logic Pro the synth appears under <span class="ui">AU INSTRUMENTS › LLOYD STELLAR</span>; if it does not, restart the Mac once. To uninstall, delete the three files in the table.</p>
+
+<h3>Windows</h3>
+<p>Copy the folder <code>Thrift Store FM.vst3</code> to <code>C:\Program Files\Common Files\VST3</code> and rescan plug-ins in your DAW. If Windows warns about an unknown publisher when you start the standalone app, click <span class="ui">MORE INFO</span> and then <span class="ui">RUN ANYWAY</span>.</p>
+
+<h3>Linux</h3>
+<p>Copy <code>Thrift Store FM.vst3</code> to <code>~/.vst3</code> and <code>Thrift Store FM.lv2</code> to <code>~/.lv2</code>.</p>
+
+<!-- ============================================================ -->
+<h2 id="tour"><span class="num">3</span>A quick tour</h2>
+
+<p>Everything sits on one screen, laid out like the front panel of the keyboard. You can make the window bigger or smaller by dragging its bottom-right corner; it keeps its shape.</p>
+
+<!-- tour -->
+
+<!-- ============================================================ -->
+<h2 id="voices"><span class="num">4</span>Choosing voices</h2>
+
+<p>A voice is one complete sound. Thrift Store FM has three banks of 100 voices. The tabs above the voice list switch between them. The list shows one bank; the voice that plays is marked in orange.</p>
+
+<table>
+  <tr><th>Bank</th><th>What is in it</th></tr>
+  <tr><td><span class="ui">FACTORY</span></td><td>The 100 voices of the PSS-480, read from its ROM: pianos, organs, brass, bells, basses and the rest of the 1988 catalogue. They sound as on the keyboard.</td></tr>
+  <tr><td><span class="ui">TECHNO/ELECTRO</span></td><td>100 voices made for electronic music: acid and FM basses, stabs, plucks, metallic bells, leads, drones and effects. Sorted by kind: basses first (00-18), then stabs, plucks, bells, percussion, leads, pads and effects.</td></tr>
+  <tr><td><span class="ui">USER</span></td><td>Your own voices. All 100 slots start as INIT, a plain sine. See chapter 5.</td></tr>
+</table>
+
+<p>To pick a voice, click its name. You can also:</p>
+<ul>
+  <li>click <span class="ui">−</span> and <span class="ui">+</span> next to the <span class="ui">VOICE</span> display, which steps through the bank that is playing;</li>
+  <li>drag the <span class="ui">VOICE</span> display up or down;</li>
+  <li>send a MIDI program change: 0-99 picks a voice in the bank that is playing;</li>
+  <li>use your DAW's program list, which shows all 300 voices as "Factory 00 Synth Brass", "Techno/Electro 03 Acid FM" and so on.</li>
+</ul>
+
+<!-- shot:chart -->
+
+<p>Picking a voice loads it into the edit buffer, just like on the keyboard: every change you make on the panel or in DEEP EDIT changes that copy, not the voice in the bank. Click the voice again to get the original back. Your DAW project remembers the edited sound.</p>
+
+<p>Loading a voice also sets the switches. FACTORY voices bring their own VIBRATO and SUSTAIN settings and switch REVERB, PORTAMENTO and SUB off. TECHNO/ELECTRO and USER voices can switch all five on or off. The vintage filter, TUNE, BEND, SUB LEVEL and VOLUME are never changed by a voice.</p>
+
+<!-- ============================================================ -->
+<h2 id="saving"><span class="num">5</span>Saving your own voices</h2>
+
+<p>When you like what you hear, press <span class="ui">SAVE</span> at the top right of the voice list.</p>
+
+<!-- shot:save -->
+
+<ol class="steps">
+  <li>Type a name, up to 16 characters. It is shown in capitals, like the factory voices.</li>
+  <li>Pick a slot in the USER bank. Thrift Store FM suggests the USER voice you are editing, or else the first INIT slot.</li>
+  <li>Click <span class="ui">SAVE</span>. The voice is stored and selected, and the list jumps to the USER tab.</li>
+</ol>
+
+<p>Saved with the voice: every chip parameter, plus the VIBRATO, SUSTAIN, REVERB, PORTAMENTO and SUB settings. Not saved: the filter module, TUNE, BEND, SUB LEVEL and VOLUME, because those belong to your project, not to the sound.</p>
+
+<h3>Organising the USER bank</h3>
+<p>Under the USER tab four buttons work on the USER voice that is playing:</p>
+
+<!-- shot:user -->
+
+<table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td><span class="ui">RENAME</span></td><td>Gives the voice a new name.</td></tr>
+  <tr><td><span class="ui">DELETE</span></td><td>Asks first, then turns the slot back into INIT.</td></tr>
+  <tr><td><span class="ui">MOVE UP</span> / <span class="ui">MOVE DOWN</span></td><td>Swaps the voice with the one above or below it. What you hear does not change, so you can tidy up while playing.</td></tr>
+</table>
+
+<h3>Where the USER bank lives</h3>
+<p>All USER voices are kept in one file that every project and every copy of the plug-in shares. Back it up together with your music. Uninstalling the plug-in leaves it in place.</p>
+<table>
+  <tr><td>macOS</td><td><code>~/Library/Application Support/Lloyd Stellar/Thrift Store FM/User Bank.json</code></td></tr>
+  <tr><td>Windows</td><td><code>%APPDATA%\Lloyd Stellar\Thrift Store FM\User Bank.json</code></td></tr>
+  <tr><td>Linux</td><td><code>~/.config/Lloyd Stellar/Thrift Store FM/User Bank.json</code></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="fm"><span class="num">6</span>How FM works on this synth</h2>
+
+<p>Most analog synths start with a bright waveform and filter it down. FM works the other way round: it starts with plain sine waves and makes them brighter by bending one with the other. That is where the bell-like, glassy and buzzing sounds come from, and why FM can change its whole character with one knob.</p>
+
+<h3>Two operators</h3>
+<p>An <strong>operator</strong> is a sine wave oscillator with its own volume envelope. The PSS-480 chip has two per voice, always connected the same way:</p>
+
+<figure>
+<svg viewBox="0 0 720 210" width="720" height="210" xmlns="http://www.w3.org/2000/svg" font-family="Barlow Condensed, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b1e29"/></marker>
+  </defs>
+  <text x="0" y="112" font-size="15" font-weight="600" fill="#5d6478">KEY</text>
+  <line x1="34" y1="107" x2="104" y2="107" stroke="#1b1e29" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="38" y="98" font-size="12" fill="#5d6478">pitch</text>
+  <rect x="110" y="62" width="170" height="90" rx="6" fill="#fbf5ef" stroke="#cf731f" stroke-width="1.8"/>
+  <text x="195" y="92" font-size="17" font-weight="700" fill="#1b1e29" text-anchor="middle">OP1  MODULATOR</text>
+  <text x="195" y="114" font-size="13" fill="#5d6478" text-anchor="middle">sine × FREQUENCY 1</text>
+  <text x="195" y="134" font-size="13" fill="#5d6478" text-anchor="middle">envelope · MOD LEVEL</text>
+  <path d="M195,62 C195,20 290,20 290,62 L290,96 L282,96" fill="none" stroke="#cf731f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="243" y="22" font-size="13" font-weight="600" fill="#cf731f" text-anchor="middle">FEEDBACK</text>
+  <line x1="280" y1="122" x2="380" y2="122" stroke="#1b1e29" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="330" y="113" font-size="12" fill="#5d6478" text-anchor="middle">bends the pitch of</text>
+  <rect x="386" y="62" width="170" height="90" rx="6" fill="#eef5ff" stroke="#0077f5" stroke-width="1.8"/>
+  <text x="471" y="92" font-size="17" font-weight="700" fill="#1b1e29" text-anchor="middle">OP2  CARRIER</text>
+  <text x="471" y="114" font-size="13" fill="#5d6478" text-anchor="middle">sine × FREQUENCY 2</text>
+  <text x="471" y="134" font-size="13" fill="#5d6478" text-anchor="middle">envelope · TOTAL LEVEL</text>
+  <line x1="556" y1="107" x2="640" y2="107" stroke="#1b1e29" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="648" y="112" font-size="15" font-weight="600" fill="#5d6478">SOUND</text>
+  <line x1="34" y1="107" x2="70" y2="107" stroke="none"/>
+  <path d="M60,107 L60,186 L471,186 L471,158" fill="none" stroke="#1b1e29" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="265" y="202" font-size="12" fill="#5d6478" text-anchor="middle">the carrier plays the same note, times its own FREQUENCY</text>
+</svg>
+<figcaption>One voice. Twelve of these play at once, one per note.</figcaption>
+</figure>
+
+<p>You only ever hear the <strong>carrier</strong>. The <strong>modulator</strong> is never heard by itself: it wobbles the carrier's pitch thousands of times per second, so fast that you do not hear a wobble but a new tone colour. Three things decide that colour: how fast the modulator runs compared with the carrier (the ratio), how hard it pushes (the modulation level) and how much of its own output it feeds back into itself (feedback).</p>
+
+<h3>Modulation level: how bright</h3>
+<p><span class="ui">MOD LEVEL</span> sets the modulator's volume, which is how hard it bends the carrier. At 0 you hear a pure sine. Turning it up adds harmonics, one after the other. Because the modulator has its own envelope, MOD LEVEL plus a short modulator decay gives the typical FM "pluck": bright at the start, rounder as it fades. The figures in this chapter show real output of the chip model, playing a low C (131 Hz).</p>
+
+<figure><!-- svg:fm-index --><figcaption>Left: two periods of the waveform. Right: how strong each harmonic is.</figcaption></figure>
+
+<h3>Ratio: which harmonics</h3>
+<p>The two <span class="ui">FREQUENCY</span> settings multiply the note's pitch: 1 plays the note, 2 an octave higher, 3 an octave and a fifth, up to 15. Setting 0 means one half: an octave lower. The ratio between modulator and carrier decides which harmonics FM creates. Whole-number ratios sound in tune; DEEP EDIT's <span class="ui">COARSE +600c</span> multiplies by 1.41 and puts the partials between the harmonics, which gives the metallic, clangy FM sound of bells and gongs.</p>
+
+<figure><!-- svg:fm-ratio --><figcaption>Carrier at 1, modulator at 1, 2, 3 and 1.41, same MOD LEVEL.</figcaption></figure>
+
+<h3>Feedback: grit</h3>
+<p><span class="ui">FEEDBACK</span> sends part of the modulator's output back into itself. The modulator stops being a sine and turns into something like a sawtooth, and at the top setting it starts to break up. That gives the carrier many more harmonics: at 7, every harmonic is there and they fall away slowly, a sound close to a buzzing saw.</p>
+
+<figure><!-- svg:fm-feedback --><figcaption>Same voice with FEEDBACK 0, 4 and 7.</figcaption></figure>
+
+<h3>Waveforms</h3>
+<p>The chip can also use three distorted sine shapes per operator, chosen in DEEP EDIT. On the carrier you hear the shape directly; on the modulator it changes which harmonics appear.</p>
+<figure><!-- svg:waveforms --></figure>
+
+<h3>Envelopes</h3>
+<p>Each operator has its own envelope. The carrier's envelope is the volume you hear. The modulator's envelope is the brightness over time.</p>
+
+<figure>
+<svg viewBox="0 0 720 220" width="720" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Barlow Condensed, sans-serif">
+  <line x1="40" y1="180" x2="700" y2="180" stroke="#d9dce5"/>
+  <line x1="40" y1="30" x2="40" y2="180" stroke="#d9dce5"/>
+  <text x="34" y="36" font-size="12" fill="#5d6478" text-anchor="end">full</text>
+  <text x="34" y="184" font-size="12" fill="#5d6478" text-anchor="end">off</text>
+  <line x1="60" y1="20" x2="60" y2="196" stroke="#5d6478" stroke-dasharray="3 3"/>
+  <text x="60" y="212" font-size="13" font-weight="600" fill="#1b1e29" text-anchor="middle">KEY DOWN</text>
+  <line x1="500" y1="20" x2="500" y2="196" stroke="#5d6478" stroke-dasharray="3 3"/>
+  <text x="500" y="212" font-size="13" font-weight="600" fill="#1b1e29" text-anchor="middle">KEY UP</text>
+  <path d="M60,180 L110,32 L190,92 L500,128 L620,180" fill="none" stroke="#0077f5" stroke-width="2.4"/>
+  <path d="M500,128 L520,141 C560,150 610,165 690,176" fill="none" stroke="#cf731f" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="40" y1="92" x2="190" y2="92" stroke="#cf731f" stroke-dasharray="2 3"/>
+  <text x="85" y="78" font-size="14" font-weight="700" fill="#1b1e29" text-anchor="middle">ATTACK</text>
+  <text x="152" y="54" font-size="14" font-weight="700" fill="#1b1e29">DECAY 1</text>
+  <text x="46" y="88" font-size="12" font-weight="600" fill="#cf731f">SUSTAIN LEVEL</text>
+  <text x="345" y="102" font-size="14" font-weight="700" fill="#1b1e29" text-anchor="middle">DECAY 2</text>
+  <text x="345" y="118" font-size="12" fill="#5d6478" text-anchor="middle">while the key is held</text>
+  <text x="548" y="140" font-size="14" font-weight="700" fill="#1b1e29">RELEASE</text>
+  <text x="596" y="160" font-size="12" fill="#cf731f">SUSTAIN or REVERB: longer tail</text>
+</svg>
+<figcaption>The envelope of one operator. All rates run from 0 (slowest) to 63 (fastest); release from 0 to 15.</figcaption>
+</figure>
+
+<p>When you press a key the level rises at the <strong>attack</strong> rate, falls at the <strong>decay 1</strong> rate until it reaches the <strong>sustain level</strong>, then keeps falling at the slower <strong>decay 2</strong> rate for as long as you hold the key. Decay 2 at 0 means the note holds forever, like an organ. When you let go, the <strong>release</strong> rate fades it out. The SUSTAIN switch swaps in a second, slower release; REVERB adds a slow tail once the release has dropped about 18 dB.</p>
+
+<h3>The LFO</h3>
+<p>One low-frequency oscillator, at about 5.6 Hz, can wobble the pitch of both operators (vibrato) and the level of either operator (tremolo). The VIBRATO switch turns pitch modulation on; DEEP EDIT sets how deep it goes and how long it waits after each new note.</p>
+
+<!-- ============================================================ -->
+<h2 id="panel"><span class="num">7</span>The panel</h2>
+
+<p>The PSS-480 has a DIGITAL SYNTHESIZER section with nine numbered parameters, edited with two buttons and a display. Thrift Store FM has the same nine, in the same order.</p>
+
+<!-- shot:panel -->
+
+<p>Click a row to select it, then drag it up or down. The value also appears in the display at the top right, next to the voice number; drag that display or use its <span class="ui">−</span> and <span class="ui">+</span>. The two lines under the rows draw both envelopes: grey for the modulator, blue for the carrier.</p>
+
+<table>
+  <tr><th>No.</th><th>Parameter</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>0</td><td>ATTACK OP1</td><td>0-63</td><td>How fast the brightness comes in. Low values make sounds that swell.</td></tr>
+  <tr><td>1</td><td>ATTACK OP2</td><td>0-63</td><td>How fast the volume comes in. 63 is instant.</td></tr>
+  <tr><td>2</td><td>DECAY OP1</td><td>0-63</td><td>How fast the brightness fades while you hold the key (decay 2 of the modulator).</td></tr>
+  <tr><td>3</td><td>DECAY OP2</td><td>0-63</td><td>How fast the volume fades while you hold the key. 0 holds the note.</td></tr>
+  <tr><td>4</td><td>FREQUENCY OP1</td><td>0-15</td><td>Pitch of the modulator, as a multiple of the note. 0 is one half.</td></tr>
+  <tr><td>5</td><td>FREQUENCY OP2</td><td>0-15</td><td>Pitch of the carrier. Changing this moves the note you hear.</td></tr>
+  <tr><td>6</td><td>FEEDBACK</td><td>0-7</td><td>Grit, see chapter 6.</td></tr>
+  <tr><td>7</td><td>MOD LEVEL</td><td>0-99</td><td>Brightness: how hard the modulator bends the carrier.</td></tr>
+  <tr><td>8</td><td>TOTAL LEVEL</td><td>0-99</td><td>Volume of the voice.</td></tr>
+</table>
+
+<div class="note"><p>Turning TOTAL LEVEL above about 90 makes chords louder than the original could play them. Thrift Store FM rounds off peaks above −3 dBFS instead of clipping hard, but if chords start to distort, lower TOTAL LEVEL or VOLUME.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="deep"><span class="num">8</span>Deep Edit</h2>
+
+<p>The chip has many more parameters than the nine on the panel. On the real keyboard you could only reach them with a computer and system exclusive messages. Click <span class="ui">DEEP EDIT</span> above the panel to see them all.</p>
+
+<!-- shot:deep -->
+
+<p>The left column is the modulator (OP1), the right column the carrier (OP2), with the parameters both voices share below them. Drag a row left or right to change it. Rows that also appear on the panel (frequency, attack, decay 2 and feedback) are the same setting: change one and the other follows. Below each column, click one of the four little pictures to pick that operator's waveform.</p>
+
+<h3>Per operator</h3>
+<table>
+  <tr><th>Row</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Frequency</td><td>0-15</td><td>Multiple of the note's pitch; 0 is one half. Same as panel 4 and 5.</td></tr>
+  <tr><td>Fine detune</td><td>−7 to 7</td><td>Shifts the operator a few cents. Detune the modulator only and the sound slowly beats and moves, as two slightly out-of-tune oscillators would.</td></tr>
+  <tr><td>Coarse +600c</td><td>0 or 1</td><td>Multiplies the frequency by 1.41 (600 cents up). The quickest way to metallic, bell and gong sounds.</td></tr>
+  <tr><td>Attack</td><td>0-63</td><td>Attack rate. Same as panel 0 and 1.</td></tr>
+  <tr><td>Decay 1</td><td>0-63</td><td>How fast the level falls right after the attack.</td></tr>
+  <tr><td>Sustain level</td><td>0-15</td><td>Where decay 1 stops and decay 2 takes over. 15 is full level, so decay 1 has nothing to do; lower values make a fast drop to a quieter level.</td></tr>
+  <tr><td>Decay 2</td><td>0-63</td><td>Fade while the key is held. Same as panel 2 and 3.</td></tr>
+  <tr><td>Release</td><td>0-15</td><td>How fast the sound stops when you let go. 15 is instant.</td></tr>
+  <tr><td>Sustain rel.</td><td>0-15</td><td>The release used instead when SUSTAIN is on. Usually slower.</td></tr>
+  <tr><td>Rate scaling</td><td>0-3</td><td>Makes all envelope rates faster for higher notes, as on a real piano or bell. 0 is off.</td></tr>
+  <tr><td>Level scale lo / hi</td><td>0-15</td><td>Lowers the operator's level towards the low or the high end of the keyboard. On the modulator, this keeps high notes from getting too sharp, or low notes from getting too muddy.</td></tr>
+  <tr><td>AM enable</td><td>0 or 1</td><td>Lets the LFO move this operator's level (tremolo). On the modulator it moves the brightness instead: a wobble without a filter.</td></tr>
+  <tr><td>Waveform</td><td>4 shapes</td><td>Sine, sine squared, half sine, half sine squared (chapter 6).</td></tr>
+</table>
+
+<h3>Common</h3>
+<table>
+  <tr><th>Row</th><th>Range</th><th>What it does</th></tr>
+  <tr><td>Feedback</td><td>0-7</td><td>Same as panel 6.</td></tr>
+  <tr><td>PM sens</td><td>0-7</td><td>Vibrato depth when VIBRATO is on.</td></tr>
+  <tr><td>AM sens</td><td>0-3</td><td>Tremolo depth for operators with AM enable on.</td></tr>
+  <tr><td>Vib delay</td><td>0-127</td><td>How long the vibrato waits after each new note, from 0 (at once) to 127 (longest).</td></tr>
+</table>
+
+<h3>RANDOM</h3>
+<p>The <span class="ui">RANDOM</span> button builds a new voice from pieces of existing ones: each part of the voice comes from a different, randomly chosen FACTORY or TECHNO/ELECTRO voice. That gives far more usable results than random numbers, which mostly make silence or noise. The carrier always gets an audible attack and a sensible level. RANDOM only changes the edit buffer: click the voice in the list to go back. When you hear something you like, press SAVE.</p>
+
+<!-- ============================================================ -->
+<h2 id="switches"><span class="num">9</span>Switches and settings</h2>
+
+<!-- shot:bar -->
+
+<table>
+  <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td><span class="ui">VIBRATO</span></td><td>Pitch vibrato from the LFO, with the depth and delay of the voice. MIDI CC 1 (mod wheel) above the middle switches it on.</td></tr>
+  <tr><td><span class="ui">SUSTAIN</span></td><td>Uses the slower "sustain release" of each operator, so notes ring on after you let go. A sustain pedal (CC 64) does the same.</td></tr>
+  <tr><td><span class="ui">REVERB</span></td><td>The chip's own "reverb": not an echo, but a long, quiet tail added to the release. It works on all notes at once.</td></tr>
+  <tr><td><span class="ui">PORTAMENTO</span></td><td>Each new note glides from the last one played, even in chords. Great for acid lines: play legato.</td></tr>
+  <tr><td><span class="ui">SUB</span></td><td>Adds a sine one octave (<span class="ui">SUB −1</span>) or two octaves (<span class="ui">SUB −2</span>) below every note. Click to step through OFF, −1 and −2.</td></tr>
+  <tr><td><span class="ui">SUB LEVEL</span></td><td>How loud the SUB is, from −24 to +6 dB. 0 dB is about as loud as a typical voice.</td></tr>
+  <tr><td><span class="ui">TUNE</span></td><td>Fine tuning in 1/32 of a semitone, ±16 steps, as on the keyboard.</td></tr>
+  <tr><td><span class="ui">BEND</span></td><td>Pitch bend range in semitones, up to 12.</td></tr>
+  <tr><td><span class="ui">VOLUME</span></td><td>Output level, −24 to +12 dB.</td></tr>
+</table>
+
+<p>Drag TUNE, BEND, SUB LEVEL and VOLUME up or down to change them.</p>
+
+<h3>About SUB</h3>
+<p>The original PSS-480 has no sub oscillator. It is added because the keyboard's basses sound thin on a club system. The SUB follows each note exactly: its pitch, including PORTAMENTO and pitch bend, and the volume envelope of the carrier, so a short pluck gets a short sub and a long drone a long one. It is mixed in after the chip, clean and undistorted. SUB is on (one octave down) for all 19 basses in the TECHNO/ELECTRO bank and off everywhere else. Two octaves down only makes sense for higher notes: for anything below about 130 Hz (an octave under middle C), the sub ends up under 33 Hz, where most speakers stop.</p>
+
+<!-- ============================================================ -->
+<h2 id="filter"><span class="num">10</span>The filter module</h2>
+
+<!-- filter -->
+
+<!-- ============================================================ -->
+<h2 id="midi"><span class="num">11</span>MIDI</h2>
+
+<table>
+  <tr><th>Message</th><th>What it does</th></tr>
+  <tr><td>Notes</td><td>12 voices. MIDI notes 24 to 108 play, a little over seven octaves. When all 12 are busy, the oldest note makes room.</td></tr>
+  <tr><td>Velocity</td><td>Changes the volume, with the table the PSS-480 uses for notes that come in over MIDI. The keyboard's own keys were not velocity sensitive.</td></tr>
+  <tr><td>Pitch bend</td><td>Up to the BEND range.</td></tr>
+  <tr><td>CC 1</td><td>Mod wheel: VIBRATO on from 64 up, off below.</td></tr>
+  <tr><td>CC 64</td><td>Sustain pedal, same as the SUSTAIN switch.</td></tr>
+  <tr><td>CC 120, 123</td><td>All sound off, all notes off.</td></tr>
+  <tr><td>Program change</td><td>0-99: a voice in the bank that is playing.</td></tr>
+</table>
+
+<p>All parameters can be automated from your DAW, including the program number (0-299 over the three banks).</p>
+
+<!-- ============================================================ -->
+<h2 id="original"><span class="num">12</span>Compared with the PSS-480</h2>
+
+<p>What is the same: the chip's FM engine, the twelve voices, the 100 factory voices, the nine panel parameters, VIBRATO, SUSTAIN, REVERB and PORTAMENTO, and how the firmware turns notes into sound. The output stage after the chip (filtering and level) follows the keyboard's schematic.</p>
+
+<p>What is new:</p>
+<ul>
+  <li>the TECHNO/ELECTRO and USER banks, with saving, renaming and moving;</li>
+  <li>DEEP EDIT and RANDOM;</li>
+  <li>SUB and SUB LEVEL;</li>
+  <li>the vintage filter module;</li>
+  <li>a level boost of 13 dB and a soft limit at −3 dBFS, so the plug-in sits at the level of other instruments.</li>
+</ul>
+
+<p>What is left out: drums, rhythms, auto-accompaniment, the song memory and the built-in speakers.</p>
+
+<p>Some details of the chip are educated guesses, because no datasheet was ever published: the exact LFO rate, the speed of the REVERB tail and how the larger fine detune steps are built. They are documented in the source code.</p>
+
+<!-- ============================================================ -->
+<h2 id="help"><span class="num">13</span>Troubleshooting</h2>
+
+<h3>The plug-in does not show up in my DAW</h3>
+<p>Rescan plug-ins (chapter 2). On macOS, check that the files are in <code>/Library/Audio/Plug-Ins</code>, not in your user Library. In Logic, restart the Mac once after installing.</p>
+
+<h3>Chords distort</h3>
+<p>Twelve voices of a loud patch add up. Lower VOLUME or TOTAL LEVEL. High RESONANCE on the filter adds level too.</p>
+
+<h3>A voice sounds different after I picked another one and came back</h3>
+<p>The edit buffer was overwritten, which is how the keyboard works too. Save sounds you want to keep in the USER bank.</p>
+
+<h3>My USER voices are gone</h3>
+<p>They are in <code>User Bank.json</code> (chapter 5). If you moved to a new computer, copy that file to the same place.</p>
+
+<h3>The installer will not open on my Mac</h3>
+<p>Follow the steps in chapter 2. If <span class="ui">OPEN ANYWAY</span> is missing, open the installer once more and look again within the hour.</p>
+
+<!-- ============================================================ -->
+<h2 id="credits"><span class="num">14</span>Credits and license</h2>
+
+<p>Thrift Store FM is made by Lloyd Stellar and is free software under the GNU Affero General Public License, version 3. The source code is on GitHub. You may use the plug-in in any music, commercial or not.</p>
+
+<table>
+  <tr><th>Part</th><th>By</th><th>License</th></tr>
+  <tr><td>FM engine</td><td>ymfm, Aaron Giles</td><td>BSD-3-Clause</td></tr>
+  <tr><td>Plug-in framework</td><td>JUCE</td><td>AGPL-3.0</td></tr>
+  <tr><td>Typeface</td><td>Barlow, Jeremy Tribby</td><td>SIL Open Font License</td></tr>
+  <tr><td>TECHNO/ELECTRO voices</td><td>Designed for this project from published FM recipes; translated instruments from SBTimbre by Jamie O'Connell (MIT), The Fat Man bank by K. Weston Phelan and George Sanger (MIT), the Furnace instrument library, and the YM2413/VRC7 ROM tables via emu2413 (MIT); PSS-x80 voices shared by Alfonse and Lee Borell</td><td>see the source</td></tr>
+</table>
+
+<p>Thanks to Legowelt for the PSS-480 samples and for keeping these keyboards in the spotlight, to Martin Tarenskeen for his PSS-x80 editor, and to everyone who documented the PSS-x80 voice format.</p>
+
+<p class="note">Yamaha, PortaSound and PSS-480 are trademarks of Yamaha Corporation. Thrift Store FM is not made, endorsed or supported by Yamaha. The names are used only to describe what the plug-in recreates.</p>
+
+</body>
+</html>
