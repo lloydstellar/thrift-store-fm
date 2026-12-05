@@ -48,8 +48,8 @@ Erik heeft de eerste 40 beluisterd en tien afgekeurd: DETROIT BASS, SUB FM BASS,
 
 De 70 nieuwe klanken komen uit drie bronnen:
 
-- **36 uit OPL-banken.** De meeste komen uit de SBTimbre 3.50-banken van Jamie O'Connell (`SYNLEAD*.IBK` in de [libADLMIDI-verzameling](https://github.com/Wohlstand/libADLMIDI/tree/master/fm_banks), MIT). Twee komen uit de 2-op-bank van The Fat Man (MIT) en vijf uit de [instrumentenbibliotheek van Furnace](https://github.com/tildearrow/furnace/tree/master/instruments/OPL), die vrij te gebruiken is. Vertaald met de tabel hierboven. OPL3-golfvormen 4-7 bestaan op deze chip niet: HOOVA en SNAP BASS zijn daarom benaderingen.
-- **32 eigen ontwerpen** naar recepten met een bron. Gebruikt zijn Yamaha's FM-lessen (yamahasynth.com), Sound On Sound "Synth Secrets", Elektronauts (Digitone, hoover), Nail The Mix, MusicRadar, Attack Magazine, de M8-tutorial over dub techno en Battle of the Bits. Per klank staat de bron in `patches.json`.
+- **34 uit OPL-banken.** De meeste komen uit de SBTimbre 3.50-banken van Jamie O'Connell (`SYNLEAD*.IBK` in de [libADLMIDI-verzameling](https://github.com/Wohlstand/libADLMIDI/tree/master/fm_banks), MIT). Twee komen uit de 2-op-bank van The Fat Man (MIT) en vijf uit de [instrumentenbibliotheek van Furnace](https://github.com/tildearrow/furnace/tree/master/instruments/OPL), die vrij te gebruiken is. Vertaald met de tabel hierboven. OPL3-golfvormen 4-7 bestaan op deze chip niet: HOOVA en SNAP BASS zijn daarom benaderingen.
+- **34 eigen ontwerpen** naar recepten met een bron. Gebruikt zijn Yamaha's FM-lessen (yamahasynth.com), Sound On Sound "Synth Secrets", Elektronauts (Digitone, hoover), Nail The Mix, MusicRadar, Attack Magazine, de M8-tutorial over dub techno en Battle of the Bits. Per klank staat de bron in `patches.json`.
 - **2 uit de ROM van de YM2413/VRC7**: OPLL BASS en VRC7 BUZZ (tabel uit [emu2413](https://github.com/digital-sound-antiques/emu2413), MIT).
 
 Elke klank in `patches.json` heeft een veld `source` en, waar nodig, `license` en `changes`. Drie kandidaten zijn afgevallen omdat ze op een andere leken (GROWL PLUCK, WUZZLE BASS) of een sub-bas waren (QUARTER SUB).
