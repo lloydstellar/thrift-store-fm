@@ -473,12 +473,16 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 <h3>About SUB</h3>
 <p>The original PSS-480 has no sub oscillator. It is added because the keyboard's basses sound thin on a club system. The SUB follows each note exactly: its pitch, including PORTAMENTO and pitch bend, and the volume envelope of the carrier, so a short pluck gets a short sub and a long drone a long one. It is mixed in after the chip, clean and undistorted. SUB is on (one octave down) for all 19 basses in the TECHNO/ELECTRO bank and off everywhere else. Two octaves down only makes sense for higher notes: for anything below about 130 Hz (an octave under middle C), the sub ends up under 33 Hz, where most speakers stop.</p>
 
+<figure><!-- svg:sub --><figcaption>One voice on C3 (MOD LEVEL 59) with SUB OFF, &minus;1 and &minus;2, at the default SUB LEVEL of &minus;6 dB. The SUB adds one partial under the note and leaves the rest as it was.</figcaption></figure>
+
 <!-- ============================================================ -->
 <h2 id="filter"><span class="num">10</span>The filter module</h2>
 
 <p>The filter module is a separate unit after the synth, as if you plugged the keyboard into a hardware filter. The PSS-480 has no filter at all: FM makes its tone colour with MOD LEVEL and the envelopes. The module is here for the times you want the sweep and squelch of an analog synth on top of that.</p>
 
 <!-- shot:filter -->
+
+<!-- shot:filteroff -->
 
 <p>The module is off by default. Voices never change it: when you pick another voice, the filter stays as it is, and saving a voice does not store it. Your DAW project remembers its settings.</p>
 
@@ -499,6 +503,10 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
   <tr><td><span class="ui">WASP</span></td><td>EDP Wasp (1978): a two-pole filter built from cheap logic chips used as amplifiers</td><td>Gritty and nasal. Distorts when pushed.</td></tr>
   <tr><td><span class="ui">MS-20</span></td><td>Korg35 two-pole filter from the early Korg MS-20</td><td>Aggressive. Screams at high resonance.</td></tr>
 </table>
+
+<figure><!-- svg:filter-curves --><figcaption>Measured with sines through the module, CUTOFF at 1 kHz. The level is about that of one held note; the circuits react to level, so a loud chord gives slightly different curves.</figcaption></figure>
+
+<p>The curves show how different the five are with the same settings. The SH-101 and Wasp make a sharp peak at the cutoff; the Moog and TB-303 keep theirs small. The TB-303 at zero resonance starts to cut well below the cutoff and slopes off gently, which is part of its sound. Above the cutoff, the Wasp and MS-20 fall by about 12 dB per octave, the Moog and SH-101 by about 24 and the TB-303 in between, so the Wasp and MS-20 let more of the highs through.</p>
 
 <p>The originals of the Moog, TB-303 and SH-101 filters have no highpass. Here their HPF is made from the same circuit: the outputs of its four stages are mixed into a highpass, with the resonance working as usual. The Wasp and MS-20 have a highpass of their own.</p>
 

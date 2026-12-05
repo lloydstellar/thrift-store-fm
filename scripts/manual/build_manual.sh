@@ -42,6 +42,7 @@ crop() { # name x y w h (window units)
 }
 shot overview 0 panel
 cp "$WORK/overview.png" "$IMG/overview.png"
+crop overview 0 600 960 64 filteroff
 shot techno 103 panel && crop techno 16 108 588 400 chart
 shot save 3 save && crop save 300 290 360 242 save
 shot user 201 panel && crop user 16 108 588 400 user
@@ -49,7 +50,8 @@ shot panel 0 panel && crop panel 620 108 324 400 panel
 shot deep 103 deep && crop deep 620 108 324 400 deep
 shot bar 103 filteron && crop bar 0 520 960 80 bar && crop bar 0 600 960 64 filter
 
-python3 -I scripts/manual/make_figures.py build/pss480-render "$IMG" > /dev/null
+python3 -I scripts/manual/make_figures.py build/pss480-render "$IMG" \
+    build/pss480-filter-response_artefacts/Release/pss480-filter-response > /dev/null
 
 # assemble: figures inline (so they get the page's fonts), screenshots, version
 python3 -I - "$ROOT/docs/manual" "$VERSION" <<'EOF'
@@ -64,6 +66,7 @@ captions = {
     "deep": "DEEP EDIT: the modulator on the left, the carrier on the right, shared settings below.",
     "bar": "The switches, SUB LEVEL and the global settings.",
     "filter": "The vintage filter module, here on TB-303 with some resonance.",
+    "filteroff": "The same module with TYPE on OFF: the other controls are greyed out.",
 }
 def shot(m):
     name = m.group(1)

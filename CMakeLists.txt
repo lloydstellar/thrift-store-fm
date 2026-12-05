@@ -153,4 +153,15 @@ if(PSS_BUILD_PLUGIN)
     target_link_libraries(pss480-ui-snapshot PRIVATE
         pss_core pss_filters ThriftStoreFMAssets juce::juce_audio_utils juce::juce_gui_extra juce::juce_dsp
         juce::juce_recommended_config_flags)
+
+    # frequency response of the filter module, for the manual
+    juce_add_console_app(pss480-filter-response PRODUCT_NAME "pss480-filter-response")
+    target_sources(pss480-filter-response PRIVATE
+        src/tools/filter_response.cpp
+        src/plugin/VintageFilter.cpp)
+    target_include_directories(pss480-filter-response PRIVATE src/plugin)
+    target_compile_definitions(pss480-filter-response PRIVATE
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+    target_link_libraries(pss480-filter-response PRIVATE
+        pss_filters juce::juce_dsp juce::juce_recommended_config_flags)
 endif()

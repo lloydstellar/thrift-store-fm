@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Draw the FM figures for the manual as SVG, from real renders of the chip model.
 
-Usage: python3 -I scripts/manual/make_figures.py build/pss480-render docs/manual/img
+Usage: python3 -I scripts/manual/make_figures.py build/pss480-render docs/manual/img [pss480-filter-response]
 
-Each figure plays one held note (C3 = MIDI 48, 130.8 Hz) on a test voice
+Each FM figure plays one held note (C3 = MIDI 48, 130.8 Hz) on a test voice
 through pss480-render --raw (chip output, no analog stage), then plots two
-periods of the waveform and the strength of the partials.
+periods of the waveform and the strength of the partials. The SUB figure uses
+the full output, with the analog stage. With the third argument, the filter
+figure is measured with sines through the filter module.
 """
 import math
 import os
@@ -15,6 +17,7 @@ import tempfile
 import wave
 
 RENDER, OUT = sys.argv[1], sys.argv[2]
+FILTER_RESPONSE = sys.argv[3] if len(sys.argv) > 3 else None
 SR = 48000
 NOTE = 48
 F0 = 440 * 2 ** ((NOTE - 69) / 12)
@@ -42,10 +45,11 @@ def voice(mod_mul=1, mod_tl=127, car_mul=1, fb=0, mod_dt2=0, mod_wave=0, car_wav
     return "".join(f"{x:02X}" for x in b)
 
 
-def render(hexvoice):
+def render(hexvoice, sub=None):
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "v.wav")
-        subprocess.run([RENDER, "--hex", hexvoice, "--note", str(NOTE), "--raw", "--out", path], check=True)
+        args = ["--raw"] if sub is None else ["--sub", str(sub)]
+        subprocess.run([RENDER, "--hex", hexvoice, "--note", str(NOTE), *args, "--out", path], check=True)
         w = wave.open(path)
         raw = w.readframes(w.getnframes())
     out = []
@@ -172,6 +176,73 @@ def waveforms():
     return svg(720, 126, body)
 
 
+def sub_rows(rows):
+    """Four periods of the note (one period of SUB -2) and the partials from 1/4 to 4 x the note."""
+    # 0.2 s of the held note: a longer window than steady(), for the low partials
+    renders = [(label, desc, render(v, sub)[int(0.2 * SR):int(0.4 * SR)]) for label, desc, v, sub in rows]
+    peak = max(max(abs(s) for s in periods(seg, 4)) for _, _, seg in renders)
+    W, rowh, x0, unit = 720, 92, 400, 72
+    body = [text(0, 14, "FOUR PERIODS OF THE NOTE", 12, DIM, weight=600),
+            text(x0, 14, "PARTIALS, IN MULTIPLES OF THE NOTE", 12, DIM, weight=600)]
+    marks = [(0.25, "\u00bc"), (0.5, "\u00bd"), (1, "1"), (2, "2"), (3, "3"), (4, "4")]
+    for r, (label, desc, seg) in enumerate(renders):
+        y = 26 + r * rowh
+        body.append(text(0, y + 30, label, 17, INK, weight=600))
+        body.append(text(0, y + 50, desc, 13, DIM))
+        body.append(f'<line x1="150" y1="{y + 38}" x2="380" y2="{y + 38}" stroke="{RULE}"/>')
+        body.append(f'<path d="{wave_path(periods(seg, 4), 150, y + 6, 230, 64, peak)}" fill="none" stroke="{BLUE}" stroke-width="1.6"/>')
+        amps = [(f, partial(seg, f * F0)) for f in (0.25, 0.5, 1, 2, 3, 4)]
+        top = max(a for _, a in amps)
+        for f, a in amps:
+            bh = 60 * a / top
+            if bh >= 1:
+                body.append(f'<rect x="{x0 + f * unit - 8:.1f}" y="{y + 68 - bh:.1f}" width="16" height="{bh:.1f}" fill="{ORANGE}"/>')
+        body.append(f'<line x1="{x0}" y1="{y + 68}" x2="{x0 + 4 * unit + 20}" y2="{y + 68}" stroke="{RULE}"/>')
+        if r == len(renders) - 1:
+            for f, name in marks:
+                body.append(text(x0 + f * unit, y + 84, name, 11, DIM, "middle"))
+    return svg(W, 26 + len(rows) * rowh + 10, body)
+
+
+def filter_curves():
+    """The measured response of each type at CUTOFF 1 kHz, RESONANCE 0 and 80%."""
+    data = {}
+    for res in ("0", "0.8"):
+        out = subprocess.run([FILTER_RESPONSE, "1000", res], check=True, capture_output=True, text=True).stdout
+        for line in out.split("\n"):
+            if line:
+                t, mode, hz, db = line.split()
+                data.setdefault((int(t), mode, res), []).append((float(hz), float(db)))
+    names = ["MOOG", "TB-303", "SH-101", "WASP", "MS-20"]
+    cw, ch, top_db, bot_db = 220, 118, 18.0, -36.0
+    lf0, lf1 = math.log10(20), math.log10(20000)
+    body = []
+    for i, name in enumerate(names):
+        cx, cy = (i % 3) * 250, 6 + (i // 3) * 170
+        px = lambda hz: cx + cw * (math.log10(hz) - lf0) / (lf1 - lf0)
+        py = lambda db: cy + 20 + ch * (top_db - max(bot_db, min(top_db, db))) / (top_db - bot_db)
+        body.append(text(cx, cy + 12, name, 15, INK, weight=600))
+        for db in (12, 0, -12, -24, -36):
+            body.append(f'<line x1="{cx}" y1="{py(db):.1f}" x2="{cx + cw}" y2="{py(db):.1f}" stroke="{RULE}"/>')
+            body.append(text(cx + cw + 4, py(db) + 4, f"{db:+d}" if db else "0 dB", 10, DIM))
+        body.append(f'<line x1="{px(1000):.1f}" y1="{py(top_db):.1f}" x2="{px(1000):.1f}" y2="{py(bot_db):.1f}" stroke="{DIM}" stroke-dasharray="3 3"/>')
+        for hz, lab in ((100, "100"), (1000, "1k"), (10000, "10k")):
+            body.append(text(px(hz), py(bot_db) + 14, lab, 10, DIM, "middle"))
+        for mode, color in (("lp", BLUE), ("hp", ORANGE)):
+            for res, width, opacity in (("0", 1.2, 0.55), ("0.8", 2.2, 1)):
+                pts = " L".join(f"{px(hz):.1f},{py(db):.1f}" for hz, db in data[(i + 1, mode, res)])
+                body.append(f'<path d="M{pts}" fill="none" stroke="{color}" stroke-width="{width}" stroke-opacity="{opacity}"/>')
+    # legend in the sixth cell
+    lx, ly = 500, 196
+    for k, (label, color, width, opacity) in enumerate((("LPF", BLUE, 2.2, 1), ("HPF", ORANGE, 2.2, 1),
+                                                        ("RESONANCE 80%", INK, 2.2, 1), ("RESONANCE 0%", INK, 1.2, 0.55))):
+        y = ly + k * 22
+        body.append(f'<line x1="{lx}" y1="{y}" x2="{lx + 28}" y2="{y}" stroke="{color}" stroke-width="{width}" stroke-opacity="{opacity}"/>')
+        body.append(text(lx + 38, y + 5, label, 13, INK, weight=600))
+    body.append(text(lx, ly + 100, "CUTOFF 1 kHz (dashed line)", 12, DIM))
+    return svg(750, 346, body)
+
+
 os.makedirs(OUT, exist_ok=True)
 save("fm-index", wave_and_bars([
     ("MOD LEVEL 0", "no modulation: a sine", voice(mod_tl=127)),
@@ -191,3 +262,10 @@ save("fm-feedback", wave_and_bars([
     ("FEEDBACK 7", "a spiky buzz with some grit", voice(mod_tl=26, fb=7)),
 ], "MODULATOR 1 : CARRIER 1, MOD LEVEL 73"))
 save("waveforms", waveforms())
+save("sub", sub_rows([
+    ("SUB OFF", "the voice alone", voice(mod_tl=40), 0),
+    ("SUB \u22121", "a sine one octave down", voice(mod_tl=40), 1),
+    ("SUB \u22122", "a sine two octaves down", voice(mod_tl=40), 2),
+]))
+if FILTER_RESPONSE:
+    save("filter-curves", filter_curves())
