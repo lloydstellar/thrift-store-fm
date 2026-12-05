@@ -580,6 +580,7 @@ struct SynthPanel : juce::Component
     explicit SynthPanel(Model& m) : model(m), rows(deepRows()) {}
 
     const juce::Rectangle<float> tabPanel { 200, 4, 50, 20 }, tabDeep { 252, 4, 64, 20 };
+    const juce::Rectangle<float> randomRect { 246, 50 + 14 * 19, 68, 17 };
 
     juce::Rectangle<float> row(int k) const { return { 10, 30 + float(k) * 33, 304, 30 }; }
 
@@ -688,6 +689,14 @@ struct SynthPanel : juce::Component
             g.fillRect(x, 45.0f, 148.0f, 1.0f);
         }
         drawLabel(g, "COMMON", { 10, 50 + 14 * 19 + 4, 148, 14 }, tracked(F.panel(11, true), 0.14f), textDim);
+        {
+            const bool hot = randomRect.contains(mouse) && isMouseOver();
+            g.setColour(hot ? step3 : step1);
+            g.fillRoundedRectangle(randomRect, 3.0f);
+            g.setColour(hot ? blue : rule);
+            g.drawRoundedRectangle(randomRect.reduced(0.5f), 3.0f, 1.0f);
+            drawLabel(g, "RANDOM", randomRect, tracked(F.panelSemi(11.5f), 0.08f), text, juce::Justification::centred);
+        }
         g.setColour(rule);
         g.fillRect(10.0f, 50.0f + 14 * 19 + 19, 304.0f, 1.0f);
 
@@ -728,6 +737,9 @@ struct SynthPanel : juce::Component
 
     void mouseMove(const juce::MouseEvent& e) override
     {
+        if (model.deep && randomRect.contains(e.position) != randomRect.contains(mouse))
+            repaint();
+        mouse = e.position;
         int h = -1, dh = -1;
         if (!model.deep)
         {
@@ -741,12 +753,18 @@ struct SynthPanel : juce::Component
         }
         if (h != hover || dh != deepHover) { hover = h; deepHover = dh; repaint(); }
     }
-    void mouseExit(const juce::MouseEvent&) override { hover = deepHover = -1; repaint(); }
+    void mouseExit(const juce::MouseEvent&) override { hover = deepHover = -1; mouse = {}; repaint(); }
 
     void mouseDown(const juce::MouseEvent& e) override
     {
         if (tabPanel.contains(e.position)) { model.deep = false; repaint(); return; }
         if (tabDeep.contains(e.position)) { model.deep = true; repaint(); return; }
+        if (model.deep && randomRect.contains(e.position))
+        {
+            model.proc.randomize();
+            repaint();
+            return;
+        }
         if (!model.deep)
         {
             for (int k = 0; k < 9; ++k)
@@ -818,6 +836,7 @@ struct SynthPanel : juce::Component
     std::vector<DeepRow> rows;
     Drag drag;
     int hover = -1, deepHover = -1, deepDrag = -1, deepStart = 0;
+    juce::Point<float> mouse;
 };
 
 // ---------------------------------------------------------------- effects and globals

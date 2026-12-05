@@ -57,6 +57,7 @@ public:
     bool programExists(int program) const;
     pss::VoiceRecord programVoice(int program) const;
     juce::String programName(int program) const;
+    int programSwitches(int program) const; // bit 0 REVERB, bit 1 PORTAMENTO, set when the program loads
     int currentProgramIndex() const;
 
     // Message thread: store the voice as it is now (with the VIBRATO and
@@ -64,6 +65,12 @@ public:
     void saveToUser(int slot, const juce::String& name);
     void selectProgram(int program);
     void reloadCurrentProgram() { reloadVoice_ = true; }
+
+    // Message thread: replace the voice being edited, panel parameters included.
+    void applyVoice(const pss::VoiceRecord& v);
+    // DEEP EDIT's RANDOM: every byte from a random FACTORY or TECHNO/ELECTRO
+    // voice, with the carrier kept audible.
+    void randomize();
     // The playing USER voice moved to another slot: point the program there
     // without reloading the voice, so unsaved edits stay.
     void followMovedProgram(int program);
@@ -96,6 +103,8 @@ private:
     std::array<juce::RangedAudioParameter*, kNumPanel> panelParams_ {};
     juce::RangedAudioParameter* voiceParam_ = nullptr;
     juce::RangedAudioParameter* vibratoParam_ = nullptr;
+    juce::RangedAudioParameter* reverbParam_ = nullptr;
+    juce::RangedAudioParameter* portamentoParam_ = nullptr;
     juce::RangedAudioParameter* sustainParam_ = nullptr;
 
     // last parameter values the processor has acted on
@@ -109,6 +118,7 @@ private:
     std::atomic<int> pendingVoice_ { -1 };
     std::array<std::atomic<int>, kNumPanel> pendingPanel_ {};
     std::atomic<int> pendingVibrato_ { -1 }, pendingSustain_ { -1 };
+    std::atomic<int> pendingReverb_ { -1 }, pendingPortamento_ { -1 };
 
     // state restored by setStateInformation, applied on the audio thread
     juce::SpinLock stateLock_;

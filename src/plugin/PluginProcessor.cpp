@@ -35,6 +35,8 @@ PluginProcessor::PluginProcessor()
     voiceParam_ = params.getParameter("voice");
     vibratoParam_ = params.getParameter("vibrato");
     sustainParam_ = params.getParameter("sustain");
+    reverbParam_ = params.getParameter("reverb");
+    portamentoParam_ = params.getParameter("portamento");
     for (int p = 0; p < kNumPanel; ++p)
     {
         panelParams_[size_t(p)] = params.getParameter(kPanelIds[p]);
@@ -165,6 +167,16 @@ juce::String PluginProcessor::programName(int program) const
     return juce::String(banks[juce::jlimit(0, 2, bank)]) + " " + juce::String(slot).paddedLeft('0', 2) + " " + name;
 }
 
+int PluginProcessor::programSwitches(int program) const
+{
+    const int bank = program / kBankSize, slot = program % kBankSize;
+    if (!programExists(program) || bank == kFactoryBank)
+        return 0;
+    if (bank == kTechnoBank)
+        return pss::techno::kSwitches[slot];
+    return userBank.switches(slot);
+}
+
 int PluginProcessor::currentProgramIndex() const
 {
     return paramInt(voiceParam_);
@@ -187,7 +199,7 @@ void PluginProcessor::saveToUser(int slot, const juce::String& name)
     auto v = currentVoice();
     pss::voice::setField(v, pss::voice::kVibSus, 7, 1, paramInt(vibratoParam_));
     pss::voice::setField(v, pss::voice::kVibSus, 6, 1, paramInt(sustainParam_));
-    userBank.store(slot, name, v);
+    userBank.store(slot, name, v, paramInt(reverbParam_) | (paramInt(portamentoParam_) << 1));
     const int program = kUserBank * kBankSize + slot;
     if (currentProgramIndex() == program)
         reloadVoice_ = true; // same slot: reload it so the stored version is what plays
@@ -206,7 +218,42 @@ void PluginProcessor::loadVoice(int index)
     engine_.firmware().setSustain(sus);
     pendingVibrato_ = vib ? 1 : 0;
     pendingSustain_ = sus ? 1 : 0;
+
+    const int sw = programSwitches(index);
+    engine_.firmware().setReverb((sw & 1) != 0);
+    engine_.firmware().setPortamento((sw & 2) != 0);
+    pendingReverb_ = sw & 1;
+    pendingPortamento_ = (sw >> 1) & 1;
     triggerAsyncUpdate();
+}
+
+void PluginProcessor::applyVoice(const pss::VoiceRecord& v)
+{
+    const auto current = currentVoice();
+    for (int b = 0; b < int(sizeof(v.b)); ++b)
+        if (v.b[b] != current.b[b])
+            pushVoiceEdit(b, v.b[b]);
+    // the panel owns some fields; move its parameters along so they agree
+    for (int p = 0; p < kNumPanel; ++p)
+        panelParams_[size_t(p)]->setValueNotifyingHost(panelParams_[size_t(p)]->convertTo0to1(float(panelValue(v, p))));
+}
+
+void PluginProcessor::randomize()
+{
+    auto& rnd = juce::Random::getSystemRandom();
+    const int pool = pss::rom::kNumPresets + pss::techno::kCount;
+    auto v = currentVoice();
+    for (int b : { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 20, 21 })
+    {
+        const int pick = rnd.nextInt(pool);
+        const auto& src = pick < pss::rom::kNumPresets ? pss::rom::kPresets[pick] : pss::techno::kPresets[pick - pss::rom::kNumPresets];
+        v.b[b] = src.b[b];
+    }
+    // keep it audible and not much louder than the presets
+    using namespace pss::voice;
+    setField(v, kCarRksAr, 0, 6, juce::jmax(28, field(v, kCarRksAr, 0, 6)));
+    setField(v, kCarTl, 0, 7, juce::jlimit(8, 24, field(v, kCarTl, 0, 7)));
+    applyVoice(v);
 }
 
 void PluginProcessor::syncParameters()
@@ -246,6 +293,8 @@ void PluginProcessor::syncParameters()
             lastPanel_[size_t(p)] = paramInt(panelParams_[size_t(p)]);
         lastVibrato_ = paramInt(vibratoParam_);
         lastSustain_ = paramInt(sustainParam_);
+        lastReverb_ = paramInt(reverbParam_);
+        lastPortamento_ = paramInt(portamentoParam_);
     }
 
     bool dirty = false;
@@ -359,6 +408,8 @@ void PluginProcessor::handleAsyncUpdate()
         push(panelParams_[size_t(p)], pendingPanel_[size_t(p)].exchange(-1));
     push(vibratoParam_, pendingVibrato_.exchange(-1));
     push(sustainParam_, pendingSustain_.exchange(-1));
+    push(reverbParam_, pendingReverb_.exchange(-1));
+    push(portamentoParam_, pendingPortamento_.exchange(-1));
 }
 
 int PluginProcessor::getCurrentProgram()

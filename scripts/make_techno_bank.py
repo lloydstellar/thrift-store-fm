@@ -2,15 +2,19 @@
 """Build src/core/TechnoBank.cpp from research/08-techno-bank/patches.json.
 
 Usage: python3 -I scripts/make_techno_bank.py research/08-techno-bank/patches.json src/core/TechnoBank.cpp
+       python3 -I scripts/make_techno_bank.py --hex patches.json
+         prints "<index> <hex> <switches> <name>" per patch, for pss480-render --hex
 
 Each patch names the PSS-480 voice parameters directly:
   {"name": "DETROIT BASS", "category": "bass", "fb": 5, "pms": 0, "ams": 0,
-   "vdt": 0, "vib": 0, "sus": 0,
+   "vdt": 0, "vib": 0, "sus": 0, "rev": 0, "por": 0,
    "ops": [{"mul": 1, "dt1": 0, "dt2": 0, "tl": 30, "wave": 0, "ar": 63,
             "d1r": 20, "d1l": 6, "d2r": 4, "rr": 9, "srr": 4, "rks": 1,
             "lks_lo": 0, "lks_hi": 0, "am": 0},
            {... carrier ...}]}
-ops[0] is the modulator, ops[1] the carrier.
+ops[0] is the modulator, ops[1] the carrier. vib and sus are stored in the
+voice (byte 23, as on the instrument); rev and por are the REVERB and
+PORTAMENTO switches the plugin sets when the program is selected.
 """
 import json
 import sys
@@ -18,7 +22,8 @@ import sys
 RANGES = {"mul": (0, 15), "dt1": (-7, 7), "dt2": (0, 1), "tl": (0, 127), "wave": (0, 3), "ar": (0, 63),
           "d1r": (0, 63), "d1l": (0, 15), "d2r": (0, 63), "rr": (0, 15), "srr": (0, 15), "rks": (0, 3),
           "lks_lo": (0, 15), "lks_hi": (0, 15), "am": (0, 1)}
-VOICE_RANGES = {"fb": (0, 7), "pms": (0, 7), "ams": (0, 3), "vdt": (0, 127), "vib": (0, 1), "sus": (0, 1)}
+VOICE_RANGES = {"fb": (0, 7), "pms": (0, 7), "ams": (0, 3), "vdt": (0, 127), "vib": (0, 1), "sus": (0, 1),
+                "rev": (0, 1), "por": (0, 1)}
 
 
 def check(name, key, value, rng):
@@ -56,7 +61,15 @@ def encode(p):
     return b
 
 
+def switches(p):
+    return p.get("rev", 0) | (p.get("por", 0) << 1)
+
+
 def main():
+    if sys.argv[1] == "--hex":
+        for i, p in enumerate(json.load(open(sys.argv[2]))):
+            print(i, "".join(f"{x:02X}" for x in encode(p)), switches(p), p["name"].upper())
+        return
     patches = json.load(open(sys.argv[1]))
     if not 1 <= len(patches) <= 100:
         sys.exit("the bank holds 1 to 100 patches")
@@ -71,6 +84,8 @@ def main():
         out.append(f"    {{ {{ {data} }} }}, // {i:02d} {name}")
     out += ["};", "", "const char* const kNames[] = {"]
     out += [f'    "{p["name"].upper()}",' for p in patches]
+    out += ["};", "", "// bit 0 REVERB, bit 1 PORTAMENTO", "const uint8_t kSwitches[] = {"]
+    out += [f"    {switches(p)}, // {p['name'].upper()}" for p in patches]
     out += ["};", "} // namespace pss::techno", ""]
     open(sys.argv[2], "w").write("\n".join(out))
 

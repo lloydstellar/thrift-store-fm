@@ -1,5 +1,5 @@
 // Renders the plugin editor to a PNG without opening a window, for reviewing
-// the UI from the command line: ui-snapshot out.png [voice] [deep|save|banktest] [scale]
+// the UI from the command line: ui-snapshot out.png [voice] [deep|save|random|banktest] [scale]
 
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
@@ -40,8 +40,24 @@ int main(int argc, char** argv)
                     UserBank::file().getFullPathName().toRawUTF8());
     }
 
+    if (argc > 3 && juce::String(argv[3]) == "random")
+    {
+        // press RANDOM and let one audio block take the edits
+        proc.prepareToPlay(48000.0, 512);
+        juce::AudioBuffer<float> buffer(2, 512);
+        juce::MidiBuffer midi;
+        const auto before = proc.currentVoice();
+        proc.randomize();
+        proc.processBlock(buffer, midi);
+        const auto after = proc.currentVoice();
+        int changed = 0;
+        for (size_t i = 0; i < sizeof(after.b); ++i)
+            changed += before.b[i] != after.b[i];
+        std::printf("random: %d bytes changed\n", changed);
+    }
+
     std::unique_ptr<juce::AudioProcessorEditor> editor(proc.createEditor());
-    if (argc > 3 && juce::String(argv[3]) == "deep")
+    if (argc > 3 && (juce::String(argv[3]) == "deep" || juce::String(argv[3]) == "random"))
     {
         // click the DEEP EDIT tab of the synth section
         auto* content = editor->getChildComponent(0);

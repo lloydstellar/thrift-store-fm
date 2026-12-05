@@ -41,6 +41,12 @@ pss::VoiceRecord UserBank::voice(int slot) const
     return voices_[size_t(juce::jlimit(0, kSlots - 1, slot))];
 }
 
+int UserBank::switches(int slot) const
+{
+    const juce::SpinLock::ScopedLockType lock(lock_);
+    return switches_[size_t(juce::jlimit(0, kSlots - 1, slot))];
+}
+
 bool UserBank::isInit(int slot) const
 {
     return name(slot) == kInitName;
@@ -68,6 +74,7 @@ void UserBank::reload()
             if (bytes.getSize() != sizeof(pss::VoiceRecord::b))
                 continue;
             names_[size_t(i)] = cleanName(s["name"].toString());
+            switches_[size_t(i)] = (bool(s["reverb"]) ? 1 : 0) | (bool(s["portamento"]) ? 2 : 0);
             std::memcpy(voices_[size_t(i)].b, bytes.getData(), sizeof(pss::VoiceRecord::b));
         }
     }
@@ -84,6 +91,8 @@ void UserBank::save()
             auto* s = new juce::DynamicObject();
             s->setProperty("name", names_[size_t(i)]);
             s->setProperty("voice", juce::String::toHexString(voices_[size_t(i)].b, int(sizeof(pss::VoiceRecord::b)), 0));
+            s->setProperty("reverb", (switches_[size_t(i)] & 1) != 0);
+            s->setProperty("portamento", (switches_[size_t(i)] & 2) != 0);
             slots.add(juce::var(s));
         }
     }
@@ -97,13 +106,14 @@ void UserBank::save()
     ++version_;
 }
 
-void UserBank::store(int slot, const juce::String& name, const pss::VoiceRecord& v)
+void UserBank::store(int slot, const juce::String& name, const pss::VoiceRecord& v, int switches)
 {
     reload();
     {
         const juce::SpinLock::ScopedLockType lock(lock_);
         names_[size_t(slot)] = cleanName(name);
         voices_[size_t(slot)] = v;
+        switches_[size_t(slot)] = switches;
     }
     save();
 }
@@ -125,6 +135,7 @@ void UserBank::clear(int slot)
         const juce::SpinLock::ScopedLockType lock(lock_);
         names_[size_t(slot)] = kInitName;
         voices_[size_t(slot)] = pss::voice::initVoice();
+        switches_[size_t(slot)] = 0;
     }
     save();
 }
@@ -139,6 +150,7 @@ int UserBank::move(int slot, int delta)
         const juce::SpinLock::ScopedLockType lock(lock_);
         std::swap(names_[size_t(slot)], names_[size_t(to)]);
         std::swap(voices_[size_t(slot)], voices_[size_t(to)]);
+        std::swap(switches_[size_t(slot)], switches_[size_t(to)]);
     }
     save();
     return to;

@@ -21,12 +21,13 @@ public:
 
     juce::String name(int slot) const;
     pss::VoiceRecord voice(int slot) const;
+    int switches(int slot) const; // bit 0 REVERB, bit 1 PORTAMENTO
     bool isInit(int slot) const;
     int firstInit() const;
 
     // Each change reloads the file first, so two plugin instances do not
     // overwrite each other's work, and saves it afterwards.
-    void store(int slot, const juce::String& name, const pss::VoiceRecord& v);
+    void store(int slot, const juce::String& name, const pss::VoiceRecord& v, int switches);
     void rename(int slot, const juce::String& name);
     void clear(int slot);
     int move(int slot, int delta); // returns the slot the voice moved to
@@ -43,5 +44,6 @@ private:
     mutable juce::SpinLock lock_;
     std::array<juce::String, kSlots> names_;
     std::array<pss::VoiceRecord, kSlots> voices_ {};
+    std::array<int, kSlots> switches_ {};
     std::atomic<int> version_ { 0 };
 };

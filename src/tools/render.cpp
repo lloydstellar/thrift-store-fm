@@ -4,6 +4,8 @@
 //   pss480-render --voice 3 --out piano.wav
 //   pss480-render --all --out-dir renders/
 //   pss480-render --bank techno --all --out-dir renders/
+//   pss480-render --hex <64 hex digits> [--reverb] [--portamento] --out test.wav
+//     renders one voice record, e.g. from make_techno_bank.py --hex
 //   options: --rate 48000  --raw (no analog stage)  --note 60
 
 #include "Engine.h"
@@ -21,8 +23,16 @@
 namespace
 {
 bool techno = false; // --bank techno: render the TECHNO/ELECTRO bank instead of the factory voices
+bool reverb = false, portamento = false;
+pss::VoiceRecord hexVoice {};
+bool useHex = false;
 
-const pss::VoiceRecord& preset(int v) { return techno ? pss::techno::kPresets[v] : pss::rom::kPresets[v]; }
+const pss::VoiceRecord& preset(int v)
+{
+    if (useHex)
+        return hexVoice;
+    return techno ? pss::techno::kPresets[v] : pss::rom::kPresets[v];
+}
 const char* presetName(int v) { return techno ? pss::techno::kNames[v] : pss::rom::kPresetNames[v]; }
 int presetCount() { return techno ? pss::techno::kCount : pss::rom::kNumPresets; }
 
@@ -60,6 +70,9 @@ std::vector<float> renderVoice(int voiceIndex, double rate, bool raw, int root)
     engine.firmware().setVoice(v);
     engine.firmware().setVibrato(pss::voice::field(v, pss::voice::kVibSus, 7, 1) != 0);
     engine.firmware().setSustain(pss::voice::field(v, pss::voice::kVibSus, 6, 1) != 0);
+    const int sw = techno && !useHex ? pss::techno::kSwitches[voiceIndex] : 0;
+    engine.firmware().setReverb(reverb || (sw & 1));
+    engine.firmware().setPortamento(portamento || (sw & 2));
 
     std::vector<float> out;
     for (const auto& e : phrase(root))
@@ -107,9 +120,20 @@ int main(int argc, char** argv)
         else if (a == "--out") out = next();
         else if (a == "--out-dir") outDir = next();
         else if (a == "--bank") techno = next() == "techno";
+        else if (a == "--reverb") reverb = true;
+        else if (a == "--portamento") portamento = true;
+        else if (a == "--hex")
+        {
+            const std::string h = next();
+            if (h.size() != 64)
+                return 1;
+            for (int k = 0; k < 32; ++k)
+                hexVoice.b[k] = uint8_t(std::stoi(h.substr(size_t(k) * 2, 2), nullptr, 16));
+            useHex = true;
+        }
         else
         {
-            std::fprintf(stderr, "usage: %s [--bank factory|techno] [--voice N | --all] [--out file] [--out-dir dir] [--rate hz] [--note n] [--raw]\n", argv[0]);
+            std::fprintf(stderr, "usage: %s [--bank factory|techno] [--voice N | --all | --hex record] [--reverb] [--portamento] [--out file] [--out-dir dir] [--rate hz] [--note n] [--raw]\n", argv[0]);
             return 1;
         }
     }
@@ -125,6 +149,8 @@ int main(int argc, char** argv)
         }
         return 0;
     }
+    if (useHex)
+        return pss::writeWav(out, renderVoice(0, rate, raw, root), int(rate)) ? 0 : 1;
     if (voiceIndex < 0 || voiceIndex >= presetCount())
         return 1;
     return pss::writeWav(out, renderVoice(voiceIndex, rate, raw, root), int(rate)) ? 0 : 1;
