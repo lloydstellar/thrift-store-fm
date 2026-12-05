@@ -1,16 +1,14 @@
 #include "PluginProcessor.h"
 
 #include "PluginEditor.h"
+#include "TechnoBank.h"
 #include "Voice.h"
+
+#include <cmath>
 
 namespace
 {
 using pss::voice::Panel;
-
-juce::String presetLabel(int index)
-{
-    return juce::String(index).paddedLeft('0', 2) + " " + pss::rom::kPresetNames[index];
-}
 
 int paramInt(const juce::RangedAudioParameter* p)
 {
@@ -52,10 +50,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createLayou
     using namespace juce;
     AudioProcessorValueTreeState::ParameterLayout layout;
 
-    StringArray names;
-    for (int i = 0; i < pss::rom::kNumPresets; ++i)
-        names.add(presetLabel(i));
-    layout.add(std::make_unique<AudioParameterChoice>(ParameterID { "voice", 1 }, "Voice", names, 0));
+    layout.add(std::make_unique<AudioParameterInt>(ParameterID { "voice", 1 }, "Program", 0, kBankSize * kNumBanks - 1, 0,
+        AudioParameterIntAttributes().withStringFromValueFunction([this](int v, int) { return programName(v); })));
 
     const auto& init = pss::rom::kPresets[0];
     auto addInt = [&](const char* id, const char* name, int lo, int hi, int def)
@@ -78,7 +74,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createLayou
     addInt("tuning", "Tuning", -16, 16, 0);
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "analog", 1 }, "Analog Output Stage", true));
     layout.add(std::make_unique<AudioParameterFloat>(ParameterID { "gain", 1 }, "Output Gain",
-        NormalisableRange<float>(-24.0f, 18.0f, 0.1f), 6.0f, AudioParameterFloatAttributes().withLabel("dB")));
+        NormalisableRange<float>(-24.0f, 12.0f, 0.1f), 0.0f, AudioParameterFloatAttributes().withLabel("dB")));
     return layout;
 }
 
@@ -133,9 +129,74 @@ bool PluginProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const
 
 // Called on the audio thread: copy a preset into the edit buffer and queue
 // its panel values for the parameters.
+bool PluginProcessor::programExists(int program) const
+{
+    const int bank = program / kBankSize, slot = program % kBankSize;
+    if (program < 0 || bank >= kNumBanks)
+        return false;
+    return bank != kTechnoBank || slot < pss::techno::kCount;
+}
+
+pss::VoiceRecord PluginProcessor::programVoice(int program) const
+{
+    const int bank = program / kBankSize, slot = program % kBankSize;
+    if (!programExists(program))
+        return pss::voice::initVoice();
+    if (bank == kFactoryBank)
+        return pss::rom::kPresets[slot];
+    if (bank == kTechnoBank)
+        return pss::techno::kPresets[slot];
+    return userBank.voice(slot);
+}
+
+juce::String PluginProcessor::programName(int program) const
+{
+    const int bank = program / kBankSize, slot = program % kBankSize;
+    juce::String name;
+    if (!programExists(program))
+        name = "-";
+    else if (bank == kFactoryBank)
+        name = pss::rom::kPresetNames[slot];
+    else if (bank == kTechnoBank)
+        name = pss::techno::kNames[slot];
+    else
+        name = userBank.name(slot);
+    static const char* const banks[] = { "Factory", "Techno/Electro", "User" };
+    return juce::String(banks[juce::jlimit(0, 2, bank)]) + " " + juce::String(slot).paddedLeft('0', 2) + " " + name;
+}
+
+int PluginProcessor::currentProgramIndex() const
+{
+    return paramInt(voiceParam_);
+}
+
+void PluginProcessor::selectProgram(int program)
+{
+    if (programExists(program))
+        voiceParam_->setValueNotifyingHost(voiceParam_->convertTo0to1(float(program)));
+}
+
+void PluginProcessor::followMovedProgram(int program)
+{
+    followProgram_ = program;
+    selectProgram(program);
+}
+
+void PluginProcessor::saveToUser(int slot, const juce::String& name)
+{
+    auto v = currentVoice();
+    pss::voice::setField(v, pss::voice::kVibSus, 7, 1, paramInt(vibratoParam_));
+    pss::voice::setField(v, pss::voice::kVibSus, 6, 1, paramInt(sustainParam_));
+    userBank.store(slot, name, v);
+    const int program = kUserBank * kBankSize + slot;
+    if (currentProgramIndex() == program)
+        reloadVoice_ = true; // same slot: reload it so the stored version is what plays
+    selectProgram(program);
+}
+
 void PluginProcessor::loadVoice(int index)
 {
-    edit_ = pss::rom::kPresets[index];
+    edit_ = programVoice(index);
     engine_.firmware().setVoice(edit_);
     for (int p = 0; p < kNumPanel; ++p)
         pendingPanel_[size_t(p)] = panelValue(edit_, p);
@@ -166,7 +227,16 @@ void PluginProcessor::syncParameters()
     }
 
     const int v = paramInt(voiceParam_);
-    if (v != lastVoice_)
+    // after a MOVE UP/DOWN the parameter catches up with the moved voice; until
+    // then keep playing what we have
+    const int follow = followProgram_.load();
+    const bool holdVoice = follow >= 0 && v != follow;
+    if (follow >= 0 && v == follow)
+    {
+        lastVoice_ = v;
+        followProgram_ = -1;
+    }
+    if (!holdVoice && (v != lastVoice_ || reloadVoice_.exchange(false)))
     {
         lastVoice_ = v;
         loadVoice(v);
@@ -245,12 +315,13 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
         const auto msg = meta.getMessage();
         if (msg.isProgramChange())
         {
-            const int pc = msg.getProgramChangeNumber();
-            if (pc < pss::rom::kNumPresets)
+            // program change picks a slot in the bank that is playing now
+            const int program = (lastVoice_ / kBankSize) * kBankSize + msg.getProgramChangeNumber();
+            if (msg.getProgramChangeNumber() < kBankSize && programExists(program))
             {
-                loadVoice(pc);
-                lastVoice_ = pc;
-                pendingVoice_ = pc;
+                loadVoice(program);
+                lastVoice_ = program;
+                pendingVoice_ = program;
             }
         }
         else if (meta.numBytes <= 3 && meta.numBytes >= 2 && (meta.data[0] & 0xF0) >= 0x80 && (meta.data[0] & 0xF0) <= 0xE0)
@@ -261,8 +332,17 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
     if (pos < n)
         engine_.render(out + pos, n - pos);
 
+    // makeup gain, then a soft knee from -3 dBFS so big chords round off
+    // instead of clipping hard
+    const float makeup = juce::Decibels::decibelsToGain(float(kMakeupDb));
     for (int i = 0; i < n; ++i)
-        out[i] *= gain_.getNextValue();
+    {
+        float x = out[i] * makeup * gain_.getNextValue();
+        const float a = std::abs(x);
+        if (a > 0.7f)
+            x = std::copysign(0.7f + 0.3f * std::tanh((a - 0.7f) / 0.3f), x);
+        out[i] = x;
+    }
     for (int ch = 1; ch < buffer.getNumChannels(); ++ch)
         buffer.copyFrom(ch, 0, buffer, 0, 0, n);
 }
@@ -288,13 +368,12 @@ int PluginProcessor::getCurrentProgram()
 
 void PluginProcessor::setCurrentProgram(int index)
 {
-    if (index >= 0 && index < pss::rom::kNumPresets)
-        voiceParam_->setValueNotifyingHost(voiceParam_->convertTo0to1(float(index)));
+    selectProgram(index);
 }
 
 const juce::String PluginProcessor::getProgramName(int index)
 {
-    return (index >= 0 && index < pss::rom::kNumPresets) ? presetLabel(index) : juce::String();
+    return programName(index);
 }
 
 void PluginProcessor::getStateInformation(juce::MemoryBlock& destData)

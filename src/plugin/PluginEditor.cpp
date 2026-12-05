@@ -147,6 +147,26 @@ struct Model
     std::array<std::unique_ptr<Bound>, 9> panel;
     int selected = 0;
     bool deep = false;
+    int tab = 0; // bank shown in the voice chart
+
+    int program() const { return voice->i(); }
+    int bank() const { return program() / PluginProcessor::kBankSize; }
+    int slot() const { return program() % PluginProcessor::kBankSize; }
+
+    // previous or next voice in the bank that is playing, skipping empty slots
+    void step(int delta)
+    {
+        const int base = bank() * PluginProcessor::kBankSize;
+        for (int k = 1; k <= PluginProcessor::kBankSize; ++k)
+        {
+            const int s = (slot() + delta * k + PluginProcessor::kBankSize * 2) % PluginProcessor::kBankSize;
+            if (proc.programExists(base + s))
+            {
+                voice->set(float(base + s));
+                return;
+            }
+        }
+    }
 };
 
 // ---------------------------------------------------------------- top bar
@@ -178,7 +198,7 @@ struct TopBar : juce::Component
             g.setColour(rule);
             g.drawRoundedRectangle(win.reduced(0.5f), 3.0f, 1.0f);
         }
-        drawSeven(g, pad2(model.voice->i()), voiceWin.getX() + 8, voiceWin.getY() + 8, 40);
+        drawSeven(g, pad2(model.slot()), voiceWin.getX() + 8, voiceWin.getY() + 8, 40);
         drawSeven(g, juce::String(model.panel[size_t(sel)]->i()).paddedLeft(' ', 3), dataWin.getX() + 6, dataWin.getY() + 8, 40);
 
         for (auto [r, label] : { std::pair { vDown, "-" }, { vUp, "+" }, { dDown, "-" }, { dUp, "+" } })
@@ -190,25 +210,57 @@ struct TopBar : juce::Component
             g.drawRoundedRectangle(r.reduced(0.5f), 3.0f, 1.0f);
             drawLabel(g, label, r, F.panel(20, true), text, juce::Justification::centred);
         }
-        if (model.panel[8]->i() >= 90)
-        {
-            juce::Path tri;
-            tri.addTriangle(667, 87, 673, 77, 679, 87);
-            g.setColour(warn);
-            g.strokePath(tri, juce::PathStrokeType(1.2f));
-            drawLabel(g, "Total level boven 90: akkoorden kunnen vervormen", { 684, 74, 270, 16 }, F.body(11.5f), warn);
-        }
     }
 
-    void mouseMove(const juce::MouseEvent& e) override { mouse = e.position; repaint(); }
+    void mouseMove(const juce::MouseEvent& e) override
+    {
+        mouse = e.position;
+        const bool overDisplay = voiceWin.contains(mouse) || dataWin.contains(mouse);
+        setMouseCursor(overDisplay ? juce::MouseCursor::UpDownResizeCursor : juce::MouseCursor::NormalCursor);
+        repaint();
+    }
     void mouseExit(const juce::MouseEvent&) override { repaint(); }
-    void mouseUp(const juce::MouseEvent&) override { repaint(); }
+    void mouseUp(const juce::MouseEvent&) override
+    {
+        drag.end();
+        draggingVoice = false;
+        repaint();
+    }
+
+    // drag the displays up or down to change the voice or the parameter value
+    void mouseDrag(const juce::MouseEvent& e) override
+    {
+        if (draggingVoice)
+        {
+            const int steps = -e.getDistanceFromDragStartY() / 8;
+            if (steps != voiceSteps)
+            {
+                model.step(steps - voiceSteps);
+                voiceSteps = steps;
+            }
+            return;
+        }
+        drag.move(e);
+    }
+
     void mouseDown(const juce::MouseEvent& e) override
     {
         mouse = e.position;
+        if (voiceWin.contains(mouse))
+        {
+            draggingVoice = true;
+            voiceSteps = 0;
+            return;
+        }
+        if (dataWin.contains(mouse))
+        {
+            drag.horizontal = false;
+            drag.begin(*model.panel[size_t(model.selected)], 4.0f);
+            return;
+        }
         auto& p = *model.panel[size_t(model.selected)];
-        if (vDown.contains(mouse)) model.voice->set(float((model.voice->i() + 99) % 100));
-        if (vUp.contains(mouse)) model.voice->set(float((model.voice->i() + 1) % 100));
+        if (vDown.contains(mouse)) model.step(-1);
+        if (vUp.contains(mouse)) model.step(1);
         if (dDown.contains(mouse)) p.set(p.value - 1);
         if (dUp.contains(mouse)) p.set(p.value + 1);
         repaint();
@@ -217,6 +269,9 @@ struct TopBar : juce::Component
     Model& model;
     juce::Image logo;
     juce::Point<float> mouse;
+    Drag drag;
+    bool draggingVoice = false;
+    int voiceSteps = 0;
 };
 
 // ---------------------------------------------------------------- voice chart
@@ -224,10 +279,35 @@ struct VoiceChart : juce::Component
 {
     explicit VoiceChart(Model& m) : model(m) {}
 
+    static constexpr int kBank = PluginProcessor::kBankSize;
+    const char* const tabNames[3] = { "FACTORY", "TECHNO/ELECTRO", "USER" };
+
+    juce::Rectangle<float> tabRect(int i) const
+    {
+        const float x[] = { 62, 128, 236 }, w[] = { 62, 104, 46 };
+        return { x[i], 4, w[i], 20 };
+    }
+    const juce::Rectangle<float> saveRect { 514, 4, 64, 20 };
+    juce::Rectangle<float> actionRect(int i) const { return { 10 + float(i) * 84, 370, 78, 22 }; }
+
     juce::Rectangle<float> cell(int i) const
     {
-        const float x0 = 10, y0 = 26, colW = (588 - 20 - 4 * 4) / 5.0f, rowH = (400 - 26 - 8) / 20.0f;
+        const float x0 = 10, y0 = 30, colW = (588 - 20 - 4 * 4) / 5.0f, rowH = (364 - 30) / 20.0f;
         return { x0 + float(i / 20) * (colW + 4), y0 + float(i % 20) * rowH, colW, rowH };
+    }
+
+    // the USER slot the actions work on: the playing voice, when it is in the USER bank
+    int userSlot() const { return model.bank() == PluginProcessor::kUserBank ? model.slot() : -1; }
+
+    void button(juce::Graphics& g, juce::Rectangle<float> r, const juce::String& label, bool enabled, bool on = false)
+    {
+        auto& F = Fonts::get();
+        const bool hot = enabled && r.contains(mouse) && isMouseOver();
+        g.setColour(on ? blue.withAlpha(0.12f) : hot ? step3 : step2);
+        g.fillRoundedRectangle(r, 3.0f);
+        g.setColour(on || hot ? blue : rule);
+        g.drawRoundedRectangle(r.reduced(0.5f), 3.0f, 1.0f);
+        drawLabel(g, label, r, tracked(F.panelSemi(12), 0.08f), enabled ? text : textFaint, juce::Justification::centred);
     }
 
     void paint(juce::Graphics& g) override
@@ -237,43 +317,189 @@ struct VoiceChart : juce::Component
         g.fillRoundedRectangle(getLocalBounds().toFloat(), 4.0f);
         g.setColour(rule);
         g.drawRoundedRectangle(getLocalBounds().toFloat().reduced(0.5f), 4.0f, 1.0f);
-        drawLabel(g, "VOICE", { 12, 5, 100, 16 }, tracked(F.panel(12, true), 0.14f), textDim);
-        const int cur = model.voice->i();
-        for (int i = 0; i < pss::rom::kNumPresets; ++i)
+        drawLabel(g, "VOICE", { 12, 6, 50, 16 }, tracked(F.panel(12, true), 0.14f), textDim);
+        for (int i = 0; i < 3; ++i)
+        {
+            const bool on = model.tab == i;
+            if (on)
+            {
+                g.setColour(blue);
+                g.drawRoundedRectangle(tabRect(i).reduced(0.5f), 3.0f, 1.0f);
+            }
+            drawLabel(g, tabNames[i], tabRect(i), tracked(F.panelSemi(12), 0.08f),
+                      on || tabRect(i).contains(mouse) ? text : textDim, juce::Justification::centred);
+        }
+        button(g, saveRect, "SAVE", true);
+
+        const int base = model.tab * kBank;
+        const bool playingHere = model.bank() == model.tab;
+        for (int i = 0; i < kBank; ++i)
         {
             auto r = cell(i);
-            if (i == cur || i == hover)
+            const bool exists = model.proc.programExists(base + i);
+            const bool cur = playingHere && i == model.slot();
+            if (exists && (cur || i == hover))
             {
-                g.setColour(i == cur ? orange.withAlpha(0.16f) : step3);
+                g.setColour(cur ? orange.withAlpha(0.16f) : step3);
                 g.fillRoundedRectangle(r, 2.0f);
             }
-            drawLabel(g, pad2(i), r.withTrimmedLeft(3).withWidth(16), F.panelSemi(11.5f), i == cur ? orange : textFaint);
-            drawLabel(g, juce::String(pss::rom::kPresetNames[i]).toUpperCase(), r.withTrimmedLeft(22),
-                 F.panel(11.5f), i == cur || i == hover ? text : chartText);
+            drawLabel(g, pad2(i), r.withTrimmedLeft(3).withWidth(16), F.panelSemi(11.5f), cur ? orange : textFaint);
+            const auto name = exists ? model.proc.programName(base + i).fromFirstOccurrenceOf(pad2(i) + " ", false, false) : juce::String("-");
+            const bool init = model.tab == PluginProcessor::kUserBank && name == UserBank::kInitName;
+            drawLabel(g, name.toUpperCase(), r.withTrimmedLeft(22), F.panel(11.5f),
+                      cur || i == hover ? text : (init || !exists) ? textFaint : chartText);
+        }
+
+        if (model.tab == PluginProcessor::kUserBank)
+        {
+            const bool can = userSlot() >= 0;
+            button(g, actionRect(0), "RENAME", can);
+            button(g, actionRect(1), "DELETE", can && !model.proc.userBank.isInit(userSlot()));
+            button(g, actionRect(2), "MOVE UP", can && userSlot() > 0);
+            button(g, actionRect(3), "MOVE DOWN", can && userSlot() < kBank - 1);
+            if (!can)
+                drawLabel(g, "Pick a USER voice to rename, delete or move it.", { 350, 370, 230, 22 }, F.body(11.5f), textFaint);
+        }
+        else
+        {
+            drawLabel(g, "Edit a voice and press SAVE to keep it in the USER bank.", { 10, 370, 560, 22 }, F.body(11.5f), textFaint);
         }
     }
 
     int indexAt(juce::Point<float> p) const
     {
-        for (int i = 0; i < pss::rom::kNumPresets; ++i)
+        for (int i = 0; i < kBank; ++i)
             if (cell(i).contains(p))
                 return i;
         return -1;
     }
     void mouseMove(const juce::MouseEvent& e) override
     {
+        mouse = e.position;
         const int h = indexAt(e.position);
-        if (h != hover) { hover = h; repaint(); }
+        hover = model.proc.programExists(model.tab * kBank + h) ? h : -1;
+        repaint();
     }
-    void mouseExit(const juce::MouseEvent&) override { hover = -1; repaint(); }
+    void mouseExit(const juce::MouseEvent&) override { hover = -1; mouse = {}; repaint(); }
+
     void mouseDown(const juce::MouseEvent& e) override
     {
-        if (const int i = indexAt(e.position); i >= 0)
-            model.voice->set(float(i));
+        for (int i = 0; i < 3; ++i)
+            if (tabRect(i).contains(e.position))
+            {
+                model.tab = i;
+                repaint();
+                return;
+            }
+        if (saveRect.contains(e.position)) { openSave(); return; }
+        if (const int i = indexAt(e.position); i >= 0 && model.proc.programExists(model.tab * kBank + i))
+        {
+            model.voice->set(float(model.tab * kBank + i));
+            return;
+        }
+        const int slot = userSlot();
+        if (model.tab != PluginProcessor::kUserBank || slot < 0)
+            return;
+        if (actionRect(0).contains(e.position)) openRename(slot);
+        if (actionRect(1).contains(e.position) && !model.proc.userBank.isInit(slot)) openDelete(slot);
+        if (actionRect(2).contains(e.position)) move(slot, -1);
+        if (actionRect(3).contains(e.position)) move(slot, 1);
+    }
+
+    // ---- actions
+    juce::AlertWindow* dialog(const juce::String& title, const juce::String& message)
+    {
+        auto* w = new juce::AlertWindow(title, message, juce::MessageBoxIconType::NoIcon);
+        auto* content = getParentComponent();
+        content->addAndMakeVisible(w);
+        return w;
+    }
+
+    void show(juce::AlertWindow* w, std::function<void(int)> done)
+    {
+        w->setSize(juce::jmax(w->getWidth(), 360), w->getHeight());
+        w->setCentrePosition(getParentComponent()->getLocalBounds().getCentre());
+        w->enterModalState(true, juce::ModalCallbackFunction::create(std::move(done)), true);
+    }
+
+    static void nameField(juce::AlertWindow* w, const juce::String& initial)
+    {
+        w->addTextEditor("name", initial, "Name");
+        auto* ed = w->getTextEditor("name");
+        ed->setInputRestrictions(16);
+        ed->selectAll();
+    }
+
+    void openSave()
+    {
+        auto* w = dialog("Save to USER bank", "Name the voice and pick a slot.");
+        const auto current = model.proc.programName(model.program()).fromFirstOccurrenceOf(pad2(model.slot()) + " ", false, false);
+        nameField(w, current == UserBank::kInitName ? juce::String() : current);
+        juce::StringArray slots;
+        for (int i = 0; i < kBank; ++i)
+            slots.add(pad2(i) + "  " + model.proc.userBank.name(i));
+        w->addComboBox("slot", slots, "Slot");
+        const int preferred = userSlot() >= 0 ? userSlot() : juce::jmax(0, model.proc.userBank.firstInit());
+        w->getComboBoxComponent("slot")->setSelectedItemIndex(preferred, juce::dontSendNotification);
+        w->addButton("SAVE", 1, juce::KeyPress(juce::KeyPress::returnKey));
+        w->addButton("CANCEL", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+        juce::Component::SafePointer<VoiceChart> self(this);
+        show(w, [self, w](int result)
+        {
+            if (result != 1 || self == nullptr)
+                return;
+            const int slot = w->getComboBoxComponent("slot")->getSelectedItemIndex();
+            self->model.proc.saveToUser(juce::jmax(0, slot), w->getTextEditorContents("name"));
+            self->model.tab = PluginProcessor::kUserBank;
+            self->repaint();
+        });
+    }
+
+    void openRename(int slot)
+    {
+        auto* w = dialog("Rename", "New name for USER " + pad2(slot) + ".");
+        nameField(w, model.proc.userBank.name(slot));
+        w->addButton("RENAME", 1, juce::KeyPress(juce::KeyPress::returnKey));
+        w->addButton("CANCEL", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+        juce::Component::SafePointer<VoiceChart> self(this);
+        show(w, [self, w, slot](int result)
+        {
+            if (result == 1 && self != nullptr)
+            {
+                self->model.proc.userBank.rename(slot, w->getTextEditorContents("name"));
+                self->repaint();
+            }
+        });
+    }
+
+    void openDelete(int slot)
+    {
+        auto* w = dialog("Delete", "Delete USER " + pad2(slot) + " " + model.proc.userBank.name(slot) + "? The slot goes back to INIT.");
+        w->addButton("DELETE", 1, juce::KeyPress(juce::KeyPress::returnKey));
+        w->addButton("CANCEL", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+        juce::Component::SafePointer<VoiceChart> self(this);
+        show(w, [self, slot](int result)
+        {
+            if (result == 1 && self != nullptr)
+            {
+                self->model.proc.userBank.clear(slot);
+                self->model.proc.reloadCurrentProgram();
+                self->repaint();
+            }
+        });
+    }
+
+    void move(int slot, int delta)
+    {
+        const int to = model.proc.userBank.move(slot, delta);
+        if (to != slot)
+            model.proc.followMovedProgram(PluginProcessor::kUserBank * kBank + to);
+        repaint();
     }
 
     Model& model;
     int hover = -1;
+    juce::Point<float> mouse;
 };
 
 // ---------------------------------------------------------------- synth section
@@ -767,6 +993,12 @@ struct PluginEditor::Content : juce::Component
     explicit Content(PluginProcessor& p) : model(p), top(model), chart(model), synth(model), effects(model), keyboard(model)
     {
         model.changed = [this] { top.repaint(); chart.repaint(); synth.repaint(); effects.repaint(); };
+        model.tab = juce::jlimit(0, PluginProcessor::kNumBanks - 1, model.bank());
+        model.proc.userBank.reload();
+        // dialogs (save, rename, delete) in the panel's colours and type
+        lookAndFeel.setColourScheme({ step2, ground, step1, rule, text, blue, juce::Colours::white, blue, text });
+        lookAndFeel.setDefaultSansSerifTypeface(Fonts::get().panelTypeface());
+        setLookAndFeel(&lookAndFeel);
         for (juce::Component* c : { (juce::Component*) &top, (juce::Component*) &chart, (juce::Component*) &synth,
                                     (juce::Component*) &effects, (juce::Component*) &keyboard })
             addAndMakeVisible(c);
@@ -778,8 +1010,11 @@ struct PluginEditor::Content : juce::Component
         setSize(kWidth, kHeight);
     }
 
+    ~Content() override { setLookAndFeel(nullptr); }
+
     void paint(juce::Graphics& g) override { g.fillAll(step1); }
 
+    juce::LookAndFeel_V4 lookAndFeel;
     Model model;
     TopBar top;
     VoiceChart chart;
@@ -787,6 +1022,7 @@ struct PluginEditor::Content : juce::Component
     EffectsBar effects;
     KeyboardView keyboard;
     pss::VoiceRecord lastVoice {};
+    int lastBankVersion = -1;
 };
 
 PluginEditor::PluginEditor(PluginProcessor& p)
@@ -815,6 +1051,11 @@ void PluginEditor::resized()
 void PluginEditor::timerCallback()
 {
     content_->keyboard.refresh();
+    if (const int version = content_->model.proc.userBank.version(); version != content_->lastBankVersion)
+    {
+        content_->lastBankVersion = version;
+        content_->chart.repaint();
+    }
     // repaint the synth section when the voice record changed (deep edit, envelopes)
     const auto v = content_->model.proc.currentVoice();
     if (std::memcmp(v.b, content_->lastVoice.b, sizeof(v.b)) != 0)

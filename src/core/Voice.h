@@ -66,6 +66,10 @@ struct Panel
     static void setTotalLevel(VoiceRecord& v, int x) { setField(v, kCarTl, 0, 7, 99 - x); }
 };
 
+// The INIT voice: a plain sine on the carrier, modulator present but silent,
+// so turning up MOD LEVEL brings in FM from a clean start.
+VoiceRecord initVoice();
+
 // Sysex voice dump as sent by the PSS-480 (format 00):
 // F0 43 76 00 <33 bytes as 66 nibbles, high first> <checksum> F7
 std::vector<uint8_t> toSysex(const VoiceRecord& v, int bank);

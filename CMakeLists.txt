@@ -30,6 +30,7 @@ add_library(pss_core STATIC
     src/core/OpuChip.cpp
     src/core/Resampler.cpp
     src/core/RomData.cpp
+    src/core/TechnoBank.cpp
     src/core/Voice.cpp)
 target_include_directories(pss_core
     PUBLIC src/core
@@ -87,6 +88,7 @@ if(PSS_BUILD_PLUGIN)
     target_sources(ThriftStoreFM PRIVATE
         src/plugin/PluginProcessor.cpp
         src/plugin/PluginEditor.cpp
+        src/plugin/UserBank.cpp
         src/plugin/ui/Theme.cpp)
 
     # logo, rendered keyboard and fonts, baked into the plugin
@@ -120,6 +122,7 @@ if(PSS_BUILD_PLUGIN)
         src/tools/ui_snapshot.cpp
         src/plugin/PluginProcessor.cpp
         src/plugin/PluginEditor.cpp
+        src/plugin/UserBank.cpp
         src/plugin/ui/Theme.cpp)
     target_include_directories(pss480-ui-snapshot PRIVATE src/plugin)
     target_compile_definitions(pss480-ui-snapshot PRIVATE

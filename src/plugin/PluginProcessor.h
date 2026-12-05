@@ -2,6 +2,7 @@
 
 #include "Engine.h"
 #include "RomData.h"
+#include "UserBank.h"
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_audio_utils/juce_audio_utils.h>
@@ -9,10 +10,10 @@
 #include <array>
 #include <atomic>
 
-// Plugin wrapper around pss::Engine. The UI is JUCE's generic parameter editor
-// for now.
+// Plugin wrapper around pss::Engine.
 //
-// The voice works like on the keyboard: selecting a voice copies the preset
+// Programs: 0-99 FACTORY (the instrument's own voices), 100-199 TECHNO/ELECTRO,
+// 200-299 USER. The voice works like on the keyboard: selecting a voice copies the preset
 // into an edit buffer, and the DIGITAL SYNTHESIZER parameters edit that buffer.
 // The processor only reacts to parameter *changes*, so pushing a new voice's
 // values back into the panel parameters (on the message thread) does not
@@ -36,7 +37,11 @@ public:
     bool isMidiEffect() const override { return false; }
     double getTailLengthSeconds() const override { return 2.0; }
 
-    int getNumPrograms() override { return pss::rom::kNumPresets; }
+    static constexpr int kBankSize = 100;
+    enum Bank { kFactoryBank, kTechnoBank, kUserBank, kNumBanks };
+    static constexpr int kMakeupDb = 13; // brings the chip's level up to that of other instruments; chords stay below 0 dBFS
+
+    int getNumPrograms() override { return kBankSize * kNumBanks; }
     int getCurrentProgram() override;
     void setCurrentProgram(int index) override;
     const juce::String getProgramName(int index) override;
@@ -45,7 +50,23 @@ public:
     void getStateInformation(juce::MemoryBlock& destData) override;
     void setStateInformation(const void* data, int sizeInBytes) override;
 
+    UserBank userBank;
     juce::AudioProcessorValueTreeState params;
+
+    // Programs across the three banks
+    bool programExists(int program) const;
+    pss::VoiceRecord programVoice(int program) const;
+    juce::String programName(int program) const;
+    int currentProgramIndex() const;
+
+    // Message thread: store the voice as it is now (with the VIBRATO and
+    // SUSTAIN switches as its defaults) in a USER slot and select it.
+    void saveToUser(int slot, const juce::String& name);
+    void selectProgram(int program);
+    void reloadCurrentProgram() { reloadVoice_ = true; }
+    // The playing USER voice moved to another slot: point the program there
+    // without reloading the voice, so unsaved edits stay.
+    void followMovedProgram(int program);
 
     // Notes played on the editor's keyboard, and notes from the host shown on it.
     juce::MidiKeyboardState keyboardState;
@@ -62,7 +83,7 @@ private:
         kNumPanel
     };
 
-    static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
+    juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     void syncParameters();
     void loadVoice(int index);
     void handleAsyncUpdate() override;
@@ -79,6 +100,8 @@ private:
 
     // last parameter values the processor has acted on
     int lastVoice_ = -1;
+    std::atomic<bool> reloadVoice_ { false }; // set by the editor after saving over the playing slot
+    std::atomic<int> followProgram_ { -1 };
     std::array<int, kNumPanel> lastPanel_ {};
     int lastVibrato_ = -1, lastSustain_ = -1, lastReverb_ = -1, lastPortamento_ = -1, lastBend_ = -1, lastTuning_ = 999, lastAnalog_ = -1;
 

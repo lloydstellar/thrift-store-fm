@@ -1,0 +1,5 @@
+[
+ {"name": "PLACEHOLDER", "category": "bass", "fb": 4, "ops": [
+   {"mul": 1, "tl": 30, "ar": 63, "d1r": 20, "d1l": 6, "d2r": 4, "rr": 9, "srr": 4},
+   {"mul": 1, "tl": 4, "ar": 63, "d1r": 10, "d1l": 3, "d2r": 2, "rr": 9, "srr": 4}]}
+]

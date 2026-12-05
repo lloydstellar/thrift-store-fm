@@ -6,6 +6,8 @@
 
 #include <juce_gui_extra/juce_gui_extra.h>
 
+#include <cstdio>
+
 int main(int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI gui;
@@ -23,6 +25,20 @@ int main(int argc, char** argv)
     midi.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8) 100), 0);
     midi.addEvent(juce::MidiMessage::noteOn(1, 64, (juce::uint8) 100), 0);
     proc.processBlock(buffer, midi);
+
+    if (argc > 3 && juce::String(argv[3]) == "banktest")
+    {
+        // exercise the USER bank file: save, rename, move, delete, reload
+        proc.saveToUser(5, "my test bass");
+        proc.userBank.rename(5, "fm bass 2");
+        const int to = proc.userBank.move(5, -1);
+        proc.saveToUser(9, "to delete");
+        proc.userBank.clear(9);
+        UserBank reloaded;
+        std::printf("moved to %d, slot 4 = %s, slot 5 = %s, slot 9 = %s, file %s\n", to,
+                    reloaded.name(4).toRawUTF8(), reloaded.name(5).toRawUTF8(), reloaded.name(9).toRawUTF8(),
+                    UserBank::file().getFullPathName().toRawUTF8());
+    }
 
     std::unique_ptr<juce::AudioProcessorEditor> editor(proc.createEditor());
     if (argc > 3 && juce::String(argv[3]) == "deep")

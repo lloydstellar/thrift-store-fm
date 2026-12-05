@@ -2,6 +2,27 @@
 
 namespace pss::voice
 {
+VoiceRecord initVoice()
+{
+    VoiceRecord v {};
+    v.b[kModDtMul] = 0x01;        // MUL 1
+    v.b[kCarDtMul] = 0x01;
+    v.b[kModTl] = 127;            // no modulation
+    v.b[kCarTl] = 0;              // full level
+    v.b[kModRksAr] = 63;          // instant attack
+    v.b[kCarRksAr] = 63;
+    v.b[kModD1lRr] = 0x07;        // D1L 0, RR 7
+    v.b[kCarD1lRr] = 0x07;
+    v.b[kFeedback] = 0x40;
+    v.b[kPmsAms] = 0x20;          // PMS 2, used when VIBRATO is on
+    v.b[16] = 0x9F;               // the unused bytes as in the factory voices
+    v.b[17] = 0x0B;
+    v.b[18] = 0x2E;
+    v.b[kModSrr] = 0x04;
+    v.b[kCarSrr] = 0x04;
+    return v;
+}
+
 std::vector<uint8_t> toSysex(const VoiceRecord& v, int bank)
 {
     std::vector<uint8_t> out { 0xF0, 0x43, 0x76, 0x00 };
