@@ -1,11 +1,12 @@
 // Renders the plugin editor to a PNG without opening a window, for reviewing
-// the UI from the command line: ui-snapshot out.png [voice] [deep|save|random|banktest] [scale]
+// the UI from the command line: ui-snapshot out.png [voice] [deep|save|random|filteron|banktest|filtertest] [scale]
 
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
 
 #include <juce_gui_extra/juce_gui_extra.h>
 
+#include <cmath>
 #include <cstdio>
 
 int main(int argc, char** argv)
@@ -39,6 +40,61 @@ int main(int argc, char** argv)
         std::printf("moved to %d, slot 4 = %s, slot 5 = %s, slot 9 = %s, file %s\n", to,
                     reloaded.name(4).toRawUTF8(), reloaded.name(5).toRawUTF8(), reloaded.name(9).toRawUTF8(),
                     UserBank::file().getFullPathName().toRawUTF8());
+    }
+
+    if (argc > 3 && juce::String(argv[3]) == "filtertest")
+    {
+        // every filter type and mode on a held chord: level, peak, finite, CPU
+        auto set = [&](const char* id, float v) { auto* p = proc.params.getParameter(id); p->setValueNotifyingHost(p->convertTo0to1(v)); };
+        for (int type = 0; type < 6; ++type)
+            for (int hp = 0; hp < 2; ++hp)
+                for (float res : { 0.0f, 0.6f, 1.0f })
+                {
+                    set("filterType", float(type));
+                    set("filterMode", float(hp));
+                    set("filterCutoff", hp ? 300.0f : 1500.0f);
+                    set("filterResonance", res);
+                    proc.prepareToPlay(48000.0, 512);
+                    juce::MidiBuffer notes;
+                    for (int nn : { 48, 55, 60, 64 })
+                        notes.addEvent(juce::MidiMessage::noteOn(1, nn, (juce::uint8) 100), 0);
+                    double sum = 0, peak = 0;
+                    bool finite = true;
+                    long count = 0;
+                    const auto t0 = juce::Time::getMillisecondCounterHiRes();
+                    for (int b = 0; b < 48000 * 2 / 512; ++b)
+                    {
+                        juce::MidiBuffer m;
+                        if (b == 0) m = notes;
+                        buffer.clear();
+                        proc.processBlock(buffer, m);
+                        if (b < 20) continue;
+                        for (int i = 0; i < 512; ++i)
+                        {
+                            const float s = buffer.getSample(0, i);
+                            finite = finite && std::isfinite(s);
+                            sum += double(s) * s;
+                            peak = std::max(peak, double(std::abs(s)));
+                            ++count;
+                        }
+                    }
+                    const double ms = juce::Time::getMillisecondCounterHiRes() - t0;
+                    std::printf("type %d %s res %.1f: rms %6.1f dB peak %6.1f dB finite %d  %.0f%% of realtime\n", type, hp ? "HPF" : "LPF", res,
+                                juce::Decibels::gainToDecibels(std::sqrt(sum / double(count))), juce::Decibels::gainToDecibels(peak), finite, ms / 20.0);
+                    juce::MidiBuffer off;
+                    off.addEvent(juce::MidiMessage::allNotesOff(1), 0);
+                    proc.processBlock(buffer, off);
+                }
+        return 0;
+    }
+
+    if (argc > 3 && juce::String(argv[3]) == "filteron")
+    {
+        // the filter module switched on, for screenshots
+        auto set = [&](const char* id, float v) { auto* p = proc.params.getParameter(id); p->setValueNotifyingHost(p->convertTo0to1(v)); };
+        set("filterType", 2.0f);
+        set("filterCutoff", 820.0f);
+        set("filterResonance", 0.62f);
     }
 
     if (argc > 3 && juce::String(argv[3]) == "random")

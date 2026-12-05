@@ -140,11 +140,13 @@ struct Model
         vib = bind("vibrato"); sus = bind("sustain"); rev = bind("reverb"); por = bind("portamento");
         tune = bind("tuning"); bend = bind("bendRange"); gain = bind("gain");
         sub = bind("sub"); subLevel = bind("subLevel");
+        fType = bind("filterType"); fMode = bind("filterMode"); fCut = bind("filterCutoff"); fRes = bind("filterResonance");
     }
 
     PluginProcessor& proc;
     std::function<void()> changed;
     std::unique_ptr<Bound> voice, vib, sus, rev, por, tune, bend, gain, sub, subLevel;
+    std::unique_ptr<Bound> fType, fMode, fCut, fRes;
     std::array<std::unique_ptr<Bound>, 9> panel;
     int selected = 0;
     bool deep = false;
@@ -840,6 +842,191 @@ struct SynthPanel : juce::Component
     juce::Point<float> mouse;
 };
 
+// ---------------------------------------------------------------- vintage filter module
+// A separate unit after the synth, drawn as its own rack strip. Everything but
+// TYPE is greyed out and locked while TYPE is OFF.
+struct FilterStrip : juce::Component
+{
+    explicit FilterStrip(Model& m) : model(m) {}
+
+    static constexpr const char* kTypes[] = { "OFF", "MOOG", "TB-303", "SH-101", "WASP", "MS-20" };
+    const juce::Rectangle<float> unit { 16, 8, 928, 48 };
+    const juce::Rectangle<float> typeRect { 196, 16, 132, 32 };
+    juce::Rectangle<float> modeRect(int i) const { return { 348 + float(i) * 56, 16, 54, 32 }; }
+    juce::Rectangle<float> knobRect(int i) const { return { 486 + float(i) * 228, 14, 212, 36 }; }
+
+    bool on() const { return model.fType->i() > 0; }
+    Bound* knob(int i) const { return i == 0 ? model.fCut.get() : model.fRes.get(); }
+
+    juce::String knobText(int i) const
+    {
+        return knob(i)->param.getText(knob(i)->param.convertTo0to1(knob(i)->value), 12);
+    }
+
+    void paint(juce::Graphics& g) override
+    {
+        auto& F = Fonts::get();
+        g.fillAll(ground);
+        // the unit: its own faceplate with two screws, like a rack module
+        g.setColour(step1);
+        g.fillRoundedRectangle(unit, 4.0f);
+        g.setColour(rule);
+        g.drawRoundedRectangle(unit.reduced(0.5f), 4.0f, 1.0f);
+        for (float x : { unit.getX() + 9, unit.getRight() - 9 })
+        {
+            g.setColour(juce::Colour(0xff2a2f3d));
+            g.fillEllipse(x - 3, unit.getCentreY() - 3, 6, 6);
+            g.setColour(step1);
+            g.drawLine(x - 2, unit.getCentreY(), x + 2, unit.getCentreY(), 1.0f);
+        }
+
+        // power lamp and name
+        juce::Rectangle<float> lamp { 34, 29, 8, 8 };
+        if (on())
+        {
+            g.setColour(led.withAlpha(0.35f));
+            g.fillEllipse(lamp.expanded(3));
+        }
+        g.setColour(on() ? led : ledOff);
+        g.fillEllipse(lamp);
+        drawLabel(g, "VINTAGE FILTER", { 52, 14, 140, 18 }, tracked(F.panel(14, true), 0.12f), text);
+        drawLabel(g, "AFTER THE SYNTH", { 52, 32, 140, 14 }, tracked(F.panelSemi(10.5f), 0.12f), textFaint);
+
+        // TYPE: a drop-down
+        {
+            const bool hot = typeRect.contains(mouse) && isMouseOver();
+            g.setColour(hot ? step3 : step2);
+            g.fillRoundedRectangle(typeRect, 3.0f);
+            g.setColour(on() ? blue : (hot ? blue : rule));
+            g.drawRoundedRectangle(typeRect.reduced(0.5f), 3.0f, 1.0f);
+            drawLabel(g, "TYPE", typeRect.withTrimmedLeft(10).withWidth(34), tracked(F.panelSemi(10.5f), 0.12f), textDim);
+            drawLabel(g, kTypes[juce::jlimit(0, 5, model.fType->i())], typeRect.withTrimmedLeft(44).withTrimmedRight(22),
+                      tracked(F.panel(15, true), 0.06f), text);
+            juce::Path arrow;
+            const float ax = typeRect.getRight() - 15, ay = typeRect.getCentreY();
+            arrow.addTriangle(ax - 4, ay - 2, ax + 4, ay - 2, ax, ay + 3);
+            g.setColour(textDim);
+            g.fillPath(arrow);
+        }
+
+        // LPF / HPF
+        for (int i = 0; i < 2; ++i)
+        {
+            auto r = modeRect(i);
+            const bool sel = model.fMode->i() == i;
+            g.setColour(on() && sel ? blue.withAlpha(0.18f) : step2);
+            g.fillRoundedRectangle(r, 3.0f);
+            g.setColour(on() && sel ? blue : rule);
+            g.drawRoundedRectangle(r.reduced(0.5f), 3.0f, 1.0f);
+            drawLabel(g, i == 0 ? "LPF" : "HPF", r, tracked(F.panel(14, true), 0.08f),
+                      !on() ? textFaint.withAlpha(0.6f) : sel ? text : textDim, juce::Justification::centred);
+        }
+
+        // CUTOFF and RESONANCE: value plus a bar showing where in the range
+        const char* names[] = { "CUTOFF", "RESONANCE" };
+        for (int i = 0; i < 2; ++i)
+        {
+            auto r = knobRect(i);
+            const bool hot = on() && (r.contains(mouse) && isMouseOver() || dragging == i);
+            if (hot)
+            {
+                g.setColour(step2);
+                g.fillRoundedRectangle(r, 3.0f);
+            }
+            const auto dim = on() ? textDim : textFaint.withAlpha(0.6f);
+            drawLabel(g, names[i], r.withTrimmedLeft(8).withHeight(18), tracked(F.panelSemi(11), 0.12f), dim);
+            drawLabel(g, knobText(i), r.withTrimmedRight(8).withHeight(18), F.panelSemi(15), on() ? text : dim,
+                      juce::Justification::centredRight);
+            juce::Rectangle<float> bar { r.getX() + 8, r.getBottom() - 10, r.getWidth() - 16, 4 };
+            g.setColour(step3);
+            g.fillRoundedRectangle(bar, 2.0f);
+            const float pos = knob(i)->param.convertTo0to1(knob(i)->value);
+            g.setColour(on() ? blue : juce::Colour(0xff2d3242));
+            g.fillRoundedRectangle(bar.withWidth(juce::jmax(4.0f, bar.getWidth() * pos)), 2.0f);
+        }
+    }
+
+    void mouseMove(const juce::MouseEvent& e) override
+    {
+        mouse = e.position;
+        const bool overKnob = on() && (knobRect(0).contains(mouse) || knobRect(1).contains(mouse));
+        setMouseCursor(overKnob ? juce::MouseCursor::LeftRightResizeCursor
+                                : typeRect.contains(mouse) || (on() && (modeRect(0).contains(mouse) || modeRect(1).contains(mouse)))
+                                    ? juce::MouseCursor::PointingHandCursor : juce::MouseCursor::NormalCursor);
+        repaint();
+    }
+    void mouseExit(const juce::MouseEvent&) override { mouse = {}; repaint(); }
+
+    void mouseDown(const juce::MouseEvent& e) override
+    {
+        if (typeRect.contains(e.position))
+        {
+            juce::PopupMenu menu;
+            for (int i = 0; i < 6; ++i)
+                menu.addItem(i + 1, kTypes[i], true, model.fType->i() == i);
+            juce::Component::SafePointer<FilterStrip> self(this);
+            menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(this).withTargetScreenArea(
+                                   localAreaToGlobal(typeRect.toNearestInt())),
+                               [self](int result)
+                               {
+                                   if (self != nullptr && result > 0)
+                                   {
+                                       self->model.fType->set(float(result - 1));
+                                       self->repaint();
+                                   }
+                               });
+            return;
+        }
+        if (!on())
+            return;
+        for (int i = 0; i < 2; ++i)
+            if (modeRect(i).contains(e.position))
+            {
+                model.fMode->set(float(i));
+                repaint();
+                return;
+            }
+        for (int i = 0; i < 2; ++i)
+            if (knobRect(i).contains(e.position))
+            {
+                dragging = i;
+                dragStart = knob(i)->param.convertTo0to1(knob(i)->value);
+                knob(i)->att.beginGesture();
+                return;
+            }
+    }
+
+    // drag left/right (or up/down): 200 px is the whole range, Shift for fine steps
+    void mouseDrag(const juce::MouseEvent& e) override
+    {
+        if (dragging < 0)
+            return;
+        const float px = float(e.getDistanceFromDragStartX() - e.getDistanceFromDragStartY());
+        const float v = juce::jlimit(0.0f, 1.0f, dragStart + px / (e.mods.isShiftDown() ? 1000.0f : 200.0f));
+        auto& b = *knob(dragging);
+        b.att.setValueAsPartOfGesture(b.param.convertFrom0to1(v));
+        repaint();
+    }
+    void mouseUp(const juce::MouseEvent&) override
+    {
+        if (dragging >= 0)
+            knob(dragging)->att.endGesture();
+        dragging = -1;
+        repaint();
+    }
+    void mouseDoubleClick(const juce::MouseEvent& e) override
+    {
+        for (int i = 0; on() && i < 2; ++i)
+            if (knobRect(i).contains(e.position))
+                knob(i)->set(knob(i)->param.convertFrom0to1(knob(i)->param.getDefaultValue()));
+    }
+
+    Model& model;
+    juce::Point<float> mouse;
+    int dragging = -1;
+    float dragStart = 0.0f;
+};
+
 // ---------------------------------------------------------------- effects and globals
 struct EffectsBar : juce::Component
 {
@@ -1041,22 +1228,23 @@ struct DialogLook : juce::LookAndFeel_V4
 // ---------------------------------------------------------------- the whole window
 struct PluginEditor::Content : juce::Component
 {
-    explicit Content(PluginProcessor& p) : model(p), top(model), chart(model), synth(model), effects(model), keyboard(model)
+    explicit Content(PluginProcessor& p) : model(p), top(model), chart(model), synth(model), effects(model), filter(model), keyboard(model)
     {
-        model.changed = [this] { top.repaint(); chart.repaint(); synth.repaint(); effects.repaint(); };
+        model.changed = [this] { top.repaint(); chart.repaint(); synth.repaint(); effects.repaint(); filter.repaint(); };
         model.tab = juce::jlimit(0, PluginProcessor::kNumBanks - 1, model.bank());
         model.proc.userBank.reload();
         // dialogs (save, rename, delete) in the panel's colours and type
         lookAndFeel.setColourScheme({ step2, ground, step1, rule, text, blue, juce::Colours::white, blue, text });
         setLookAndFeel(&lookAndFeel);
         for (juce::Component* c : { (juce::Component*) &top, (juce::Component*) &chart, (juce::Component*) &synth,
-                                    (juce::Component*) &effects, (juce::Component*) &keyboard })
+                                    (juce::Component*) &effects, (juce::Component*) &filter, (juce::Component*) &keyboard })
             addAndMakeVisible(c);
         top.setBounds(0, 0, 960, 92);
         chart.setBounds(16, 108, 588, 400);
         synth.setBounds(620, 108, 324, 400);
         effects.setBounds(0, 520, 960, 80);
-        keyboard.setBounds(0, 600, 960, 163);
+        filter.setBounds(0, 600, 960, 64);
+        keyboard.setBounds(0, 664, 960, 163);
         setSize(kWidth, kHeight);
     }
 
@@ -1070,6 +1258,7 @@ struct PluginEditor::Content : juce::Component
     VoiceChart chart;
     SynthPanel synth;
     EffectsBar effects;
+    FilterStrip filter;
     KeyboardView keyboard;
     pss::VoiceRecord lastVoice {};
     int lastBankVersion = -1;

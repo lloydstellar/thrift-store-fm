@@ -75,6 +75,23 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createLayou
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "portamento", 1 }, "Portamento", false));
     // SUB is not on the PSS-480: a sine one or two octaves under each note
     layout.add(std::make_unique<AudioParameterChoice>(ParameterID { "sub", 1 }, "Sub", StringArray { "Off", "-1 oct", "-2 oct" }, 0));
+    // the vintage filter module: after the synth, never set by a voice
+    layout.add(std::make_unique<AudioParameterChoice>(ParameterID { "filterType", 1 }, "Filter Type",
+        StringArray { "Off", "Moog", "TB-303", "SH-101", "Wasp", "MS-20" }, 0));
+    layout.add(std::make_unique<AudioParameterChoice>(ParameterID { "filterMode", 1 }, "Filter Mode", StringArray { "LPF", "HPF" }, 0));
+    {
+        // cutoff on a log scale, 20 Hz to 20 kHz
+        NormalisableRange<float> range(20.0f, 20000.0f,
+            [](float lo, float hi, float x) { return lo * std::pow(hi / lo, x); },
+            [](float lo, float hi, float v) { return std::log(v / lo) / std::log(hi / lo); },
+            [](float lo, float hi, float v) { return juce::jlimit(lo, hi, v); });
+        layout.add(std::make_unique<AudioParameterFloat>(ParameterID { "filterCutoff", 1 }, "Filter Cutoff", range, 2000.0f,
+            AudioParameterFloatAttributes().withLabel("Hz").withStringFromValueFunction([](float v, int)
+            { return v < 1000.0f ? String(juce::roundToInt(v)) + " Hz" : String(v / 1000.0f, v < 10000.0f ? 2 : 1) + " kHz"; })));
+    }
+    layout.add(std::make_unique<AudioParameterFloat>(ParameterID { "filterResonance", 1 }, "Filter Resonance",
+        NormalisableRange<float>(0.0f, 1.0f, 0.001f), 0.0f,
+        AudioParameterFloatAttributes().withStringFromValueFunction([](float v, int) { return String(juce::roundToInt(v * 100.0f)) + "%"; })));
     layout.add(std::make_unique<AudioParameterFloat>(ParameterID { "subLevel", 1 }, "Sub Level",
         NormalisableRange<float>(-24.0f, 6.0f, 0.1f), -6.0f, AudioParameterFloatAttributes().withLabel("dB")));
     addInt("bendRange", "Pitch Bend Range", 0, 12, 12);
@@ -119,11 +136,12 @@ void PluginProcessor::setPanelValue(pss::VoiceRecord& v, int p, int x)
     }
 }
 
-void PluginProcessor::prepareToPlay(double sampleRate, int)
+void PluginProcessor::prepareToPlay(double sampleRate, int samplesPerBlock)
 {
     engine_.prepare(sampleRate);
     engine_.reset();
-    setLatencySamples(engine_.latencySamples());
+    filter_.prepare(sampleRate, samplesPerBlock);
+    setLatencySamples(engine_.latencySamples() + filter_.latencySamples());
     gain_.reset(sampleRate, 0.02);
     gain_.setCurrentAndTargetValue(juce::Decibels::decibelsToGain(params.getRawParameterValue("gain")->load()));
 }
@@ -392,12 +410,17 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
     if (pos < n)
         engine_.render(out + pos, n - pos);
 
-    // makeup gain, then a soft knee from -3 dBFS so big chords round off
-    // instead of clipping hard
+    // makeup gain, the vintage filter module, VOLUME, then a soft knee from
+    // -3 dBFS so big chords round off instead of clipping hard
     const float makeup = juce::Decibels::decibelsToGain(float(kMakeupDb));
     for (int i = 0; i < n; ++i)
+        out[i] *= makeup;
+    filter_.setParameters(paramInt(params.getParameter("filterType")), paramInt(params.getParameter("filterMode")) == 1,
+                          params.getRawParameterValue("filterCutoff")->load(), params.getRawParameterValue("filterResonance")->load());
+    filter_.process(out, n);
+    for (int i = 0; i < n; ++i)
     {
-        float x = out[i] * makeup * gain_.getNextValue();
+        float x = out[i] * gain_.getNextValue();
         const float a = std::abs(x);
         if (a > 0.7f)
             x = std::copysign(0.7f + 0.3f * std::tanh((a - 0.7f) / 0.3f), x);

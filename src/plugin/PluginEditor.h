@@ -9,7 +9,7 @@ class PluginEditor final : public juce::AudioProcessorEditor, private juce::Time
 {
 public:
     static constexpr int kWidth = 960;
-    static constexpr int kHeight = 763;
+    static constexpr int kHeight = 827;
 
     explicit PluginEditor(PluginProcessor&);
     ~PluginEditor() override;

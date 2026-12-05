@@ -71,6 +71,7 @@ if(PSS_BUILD_PLUGIN)
 
     juce_add_plugin(ThriftStoreFM
         COMPANY_NAME "Lloyd Stellar"
+        BUNDLE_ID com.lloydstellar.thriftstorefm
         PRODUCT_NAME "Thrift Store FM"
         PLUGIN_MANUFACTURER_CODE Lstl
         PLUGIN_CODE Tsfm
@@ -85,10 +86,23 @@ if(PSS_BUILD_PLUGIN)
         LV2URI "https://github.com/lloydstellar/thrift-store-fm"
         FORMATS ${PSS_FORMATS})
 
+    # circuit models for the vintage filter module (third_party/README.md)
+    add_library(pss_filters STATIC
+        third_party/jc303/dfl_DiodeLadderFilter.cpp
+        third_party/jc303/dfl_MS20Filter.cpp
+        third_party/jc303/dfl_WaspFilter.cpp
+        third_party/jc303/GlobalFunctions.cpp
+        third_party/jc303/rosic_RealFunctions.cpp
+        third_party/jc303/rosic_NumberManipulations.cpp)
+    target_include_directories(pss_filters SYSTEM PUBLIC
+        third_party/jc303 third_party/mz101 third_party/moogladders)
+    set_target_properties(pss_filters PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
     target_sources(ThriftStoreFM PRIVATE
         src/plugin/PluginProcessor.cpp
         src/plugin/PluginEditor.cpp
         src/plugin/UserBank.cpp
+        src/plugin/VintageFilter.cpp
         src/plugin/ui/Theme.cpp)
 
     # logo, rendered keyboard and fonts, baked into the plugin
@@ -109,8 +123,10 @@ if(PSS_BUILD_PLUGIN)
     target_link_libraries(ThriftStoreFM
         PRIVATE
             pss_core
+            pss_filters
             ThriftStoreFMAssets
             juce::juce_audio_utils
+            juce::juce_dsp
         PUBLIC
             juce::juce_recommended_config_flags
             juce::juce_recommended_lto_flags
@@ -123,12 +139,13 @@ if(PSS_BUILD_PLUGIN)
         src/plugin/PluginProcessor.cpp
         src/plugin/PluginEditor.cpp
         src/plugin/UserBank.cpp
+        src/plugin/VintageFilter.cpp
         src/plugin/ui/Theme.cpp)
     target_include_directories(pss480-ui-snapshot PRIVATE src/plugin)
     target_compile_definitions(pss480-ui-snapshot PRIVATE
         JucePlugin_Name="Thrift Store FM"
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(pss480-ui-snapshot PRIVATE
-        pss_core ThriftStoreFMAssets juce::juce_audio_utils juce::juce_gui_extra
+        pss_core pss_filters ThriftStoreFMAssets juce::juce_audio_utils juce::juce_gui_extra juce::juce_dsp
         juce::juce_recommended_config_flags)
 endif()

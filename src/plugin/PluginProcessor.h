@@ -3,6 +3,7 @@
 #include "Engine.h"
 #include "RomData.h"
 #include "UserBank.h"
+#include "VintageFilter.h"
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_audio_utils/juce_audio_utils.h>
@@ -129,6 +130,7 @@ private:
     pss::VoiceRecord restoredEdit_ {};
 
     juce::SmoothedValue<float> gain_;
+    VintageFilter filter_; // after the synth, not part of any voice
 
     // voice record edits from the editor, applied on the audio thread
     juce::AbstractFifo editFifo_ { 128 };
