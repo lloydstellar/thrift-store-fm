@@ -69,7 +69,10 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 .warnline[hidden] { display: none !important; }
 
 /* ================= B: Het paneel ================= */
-.p-b { background: var(--step-1); }
+.p-b { background: var(--step-1); height: 763px !important; }
+.frame[data-stage="b"] { aspect-ratio: 960 / 763; }
+.p-b .kbd { position: absolute; left: 0; top: 600px; width: 960px; height: 163px; cursor: pointer; touch-action: none; }
+.p-b .kbd img { position: absolute; display: block; pointer-events: none; }
 .p-b .top { position: absolute; left: 0; top: 0; width: 960px; height: 92px; background: var(--ground); border-bottom: 1px solid var(--rule); }
 .p-b .top .logo-wrap { position: absolute; left: 18px; top: 14px; height: 64px; }
 .p-b .disp { position: absolute; top: 12px; display: grid; gap: 4px; justify-items: start; }
@@ -245,10 +248,10 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
     <div class="study-head">
       <span class="tag"><i></i>Voorbeeld B</span>
       <h2>Het paneel</h2>
-      <p>Zo dicht mogelijk bij het keyboard zelf. De 100 voices staan op het paneel zoals ze op de PSS-480 gedrukt staan, en je kiest door erop te klikken. Rechts zit de DIGITAL SYNTHESIZER met de negen parameters, genummerd 0 tot 8 zoals op het echte display. Onderaan de vier effectknoppen met hun rode lampje.</p>
+      <p>Zo dicht mogelijk bij het keyboard zelf. De 100 voices staan op het paneel zoals ze op de PSS-480 gedrukt staan, en je kiest door erop te klikken. Rechts zit de DIGITAL SYNTHESIZER met de negen parameters, genummerd 0 tot 8 zoals op het echte display. Onderaan de vier effectknoppen met hun rode lampje, en daaronder het klavier met 49 minitoetsen: in Blender gerenderd naar de echte toetsen van de PSS-480, vergeeld zoals na bijna 40 jaar, met een afgebroken hoekje aan de E3.</p>
     </div>
     <div class="frame" data-stage="b"><div class="stage p-b" id="stage-b"></div></div>
-    <p class="hint">Probeer: klik een voice in het overzicht, kies een parameterregel en sleep omhoog of omlaag, of gebruik de knoppen min en plus. Zet Total Level boven 90 om de waarschuwing te zien.</p>
+    <p class="hint">Probeer: klik een voice in het overzicht, kies een parameterregel en sleep omhoog of omlaag, of gebruik de knoppen min en plus. Zet Total Level boven 90 om de waarschuwing te zien. Druk op de toetsen of sleep eroverheen; elke ingedrukte toets is een eigen render.</p>
     <dl class="notes">
       <div><dt>Wat het eigen maakt</dt><dd>Het gedrukte voiceoverzicht is de presetbrowser. Je ziet alle 100 klanken tegelijk, net als op het keyboard, zonder menu of lijst om door te scrollen.</dd></div>
       <div><dt>Wat staat waar</dt><dd>Boven: logo, het voicenummer in rode LED-cijfers met min en plus, en de waarde van de gekozen parameter. Midden: voiceoverzicht en synthsectie, met een tab naar alle verborgen parameters. Onder: effecten, tuning, pitch bend en volume.</dd></div>
@@ -517,7 +520,8 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
           <div class="glob"><label>BEND</label><output>&plusmn;12</output></div>
           <div class="glob"><label>VOLUME</label><output>+6 dB</output></div>
         </div>
-      </div>`;
+      </div>
+      <div class="kbd" id="b-kbd"><img src="keyboard/keyboard.png" alt="" style="left:0;top:0;width:960px;height:163px"></div>`;
     const chart = root.querySelector(".chart");
     VOICES.forEach(([name], i) => {
       const b = el("button", { class: "v", "data-i": i, title: name }, `<b>${pad2(i)}</b><span>${name}</span>`);
@@ -531,6 +535,37 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: 
       dragValue(r, () => p.get(st.v), (x) => { p.set(st.v, x); st.sel = k; paint(); }, 0, p.max, "y", 4);
       rows.appendChild(r);
     });
+    // rendered keyboard: pressed keys are separate renders laid over the strip
+    const KEYS = {"0":[8,46,75,235,0],"1":[50,31,46,158,1],"2":[74,46,74,236,0],"3":[126,31,46,158,1],"4":[139,46,74,236,0],"5":[204,46,75,236,0],"6":[243,31,46,159,1],"7":[269,46,75,236,0],"8":[316,31,47,158,1],"9":[335,47,74,235,0],"10":[389,31,47,158,1],"11":[400,46,75,236,0],"12":[465,46,75,236,0],"13":[507,31,46,159,1],"14":[531,47,74,235,0],"15":[583,31,46,158,1],"16":[596,46,74,236,0],"17":[661,46,75,235,0],"18":[700,31,46,158,1],"19":[726,46,75,236,0],"20":[773,31,46,159,1],"21":[792,46,74,236,0],"22":[846,31,47,158,1],"23":[857,46,75,236,0],"24":[922,46,75,236,0],"25":[964,31,46,158,1],"26":[987,46,75,236,0],"27":[1039,30,47,159,1],"28":[1053,47,74,235,0],"29":[1118,46,75,236,0],"30":[1157,30,46,159,1],"31":[1183,46,75,235,0],"32":[1230,31,46,158,1],"33":[1249,46,74,236,0],"34":[1303,30,46,159,1],"35":[1314,46,74,235,0],"36":[1379,46,75,236,0],"37":[1421,31,46,158,1],"38":[1444,46,75,236,0],"39":[1496,31,47,158,1],"40":[1510,46,74,236,0],"41":[1575,46,75,236,0],"42":[1614,30,46,159,1],"43":[1640,46,75,236,0],"44":[1687,31,46,158,1],"45":[1706,46,74,236,0],"46":[1760,30,46,159,1],"47":[1771,47,74,235,0],"48":[1836,46,75,236,0]};
+    const kbd = root.querySelector("#b-kbd");
+    let down = null, overlay = null;
+    const hit = (ev) => {
+      const r = kbd.getBoundingClientRect(), s = r.width / 960;
+      const x = (ev.clientX - r.left) / s * 2, y = (ev.clientY - r.top) / s * 2;
+      let found = null;
+      for (const [i, [kx, ky, kw, kh, black]] of Object.entries(KEYS)) {
+        if (x < kx + 6 || x > kx + kw - 6 || y < ky + 6 || y > ky + kh - 6) continue;
+        if (black) return +i;
+        found = +i;
+      }
+      return found;
+    };
+    const show = (i) => {
+      if (i === down) return;
+      if (overlay) { overlay.remove(); overlay = null; }
+      down = i;
+      if (i == null) return;
+      const [kx, ky, kw, kh] = KEYS[i];
+      overlay = el("img", { src: `keyboard/key_${pad2(i)}.png`, alt: "" });
+      Object.assign(overlay.style, { left: kx / 2 + "px", top: ky / 2 + "px", width: kw / 2 + "px", height: kh / 2 + "px" });
+      kbd.appendChild(overlay);
+    };
+    kbd.addEventListener("pointerdown", (e) => { kbd.setPointerCapture(e.pointerId); show(hit(e)); });
+    kbd.addEventListener("pointermove", (e) => { if (down != null) show(hit(e)); });
+    ["pointerup", "pointercancel"].forEach((ev) => kbd.addEventListener(ev, () => show(null)));
+    // preload the pressed renders so the first press does not flicker
+    Object.keys(KEYS).forEach((i) => { const im = new Image(); im.src = `keyboard/key_${pad2(+i)}.png`; });
+
     const fx = root.querySelector("#b-fx");
     [["VIBRATO", "vib"], ["SUSTAIN", "sus"], ["REVERB", "rev"], ["PORTAMENTO", "por"]].forEach(([label, key]) => {
       const b = el("button", { class: "fxb", "data-k": key }, `<i></i>${label}`);
