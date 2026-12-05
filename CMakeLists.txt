@@ -97,6 +97,11 @@ if(PSS_BUILD_PLUGIN)
     target_include_directories(pss_filters SYSTEM PUBLIC
         third_party/jc303 third_party/mz101 third_party/moogladders)
     set_target_properties(pss_filters PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    # MSVC only defines M_PI and M_PI_2 in <cmath> when _USE_MATH_DEFINES is set.
+    # PUBLIC, because the plugin includes these filter headers too.
+    if(MSVC)
+        target_compile_definitions(pss_filters PUBLIC _USE_MATH_DEFINES)
+    endif()
 
     target_sources(ThriftStoreFM PRIVATE
         src/plugin/PluginProcessor.cpp
