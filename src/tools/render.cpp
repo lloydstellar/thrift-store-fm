@@ -3,9 +3,11 @@
 //
 //   pss480-render --voice 3 --out piano.wav
 //   pss480-render --all --out-dir renders/
+//   pss480-render --bank techno --all --out-dir renders/
 //   options: --rate 48000  --raw (no analog stage)  --note 60
 
 #include "Engine.h"
+#include "TechnoBank.h"
 #include "Voice.h"
 #include "WavWriter.h"
 
@@ -18,6 +20,12 @@
 
 namespace
 {
+bool techno = false; // --bank techno: render the TECHNO/ELECTRO bank instead of the factory voices
+
+const pss::VoiceRecord& preset(int v) { return techno ? pss::techno::kPresets[v] : pss::rom::kPresets[v]; }
+const char* presetName(int v) { return techno ? pss::techno::kNames[v] : pss::rom::kPresetNames[v]; }
+int presetCount() { return techno ? pss::techno::kCount : pss::rom::kNumPresets; }
+
 struct Event
 {
     double time;
@@ -48,7 +56,7 @@ std::vector<float> renderVoice(int voiceIndex, double rate, bool raw, int root)
     pss::Engine engine;
     engine.prepare(rate);
     engine.setAnalogStage(!raw);
-    const auto& v = pss::rom::kPresets[voiceIndex];
+    const auto& v = preset(voiceIndex);
     engine.firmware().setVoice(v);
     engine.firmware().setVibrato(pss::voice::field(v, pss::voice::kVibSus, 7, 1) != 0);
     engine.firmware().setSustain(pss::voice::field(v, pss::voice::kVibSus, 6, 1) != 0);
@@ -71,7 +79,7 @@ std::vector<float> renderVoice(int voiceIndex, double rate, bool raw, int root)
 
 std::string fileName(int v)
 {
-    std::string name = pss::rom::kPresetNames[v];
+    std::string name = presetName(v);
     for (char& c : name)
         if (c == ' ' || c == '/')
             c = '_';
@@ -98,16 +106,17 @@ int main(int argc, char** argv)
         else if (a == "--note") root = std::atoi(next().c_str());
         else if (a == "--out") out = next();
         else if (a == "--out-dir") outDir = next();
+        else if (a == "--bank") techno = next() == "techno";
         else
         {
-            std::fprintf(stderr, "usage: %s [--voice N | --all] [--out file] [--out-dir dir] [--rate hz] [--note n] [--raw]\n", argv[0]);
+            std::fprintf(stderr, "usage: %s [--bank factory|techno] [--voice N | --all] [--out file] [--out-dir dir] [--rate hz] [--note n] [--raw]\n", argv[0]);
             return 1;
         }
     }
 
     if (all)
     {
-        for (int v = 0; v < pss::rom::kNumPresets; ++v)
+        for (int v = 0; v < presetCount(); ++v)
         {
             const std::string path = outDir + "/" + fileName(v);
             if (!pss::writeWav(path, renderVoice(v, rate, raw, root), int(rate)))
@@ -116,7 +125,7 @@ int main(int argc, char** argv)
         }
         return 0;
     }
-    if (voiceIndex < 0 || voiceIndex >= pss::rom::kNumPresets)
+    if (voiceIndex < 0 || voiceIndex >= presetCount())
         return 1;
     return pss::writeWav(out, renderVoice(voiceIndex, rate, raw, root), int(rate)) ? 0 : 1;
 }

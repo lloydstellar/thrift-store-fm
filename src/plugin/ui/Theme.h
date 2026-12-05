@@ -31,7 +31,6 @@ struct Fonts
     juce::Font panel(float height, bool bold = false) const;
     juce::Font panelSemi(float height) const;
     juce::Font body(float height) const;
-    juce::Typeface::Ptr panelTypeface() const { return condensedMedium; }
 
 private:
     Fonts();

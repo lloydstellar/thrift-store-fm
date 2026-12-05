@@ -18,13 +18,15 @@ Lees eerst:
   - `Resampler`: van de chip-samplerate (57.292 Hz) naar de host
   - `Engine`: alles aan elkaar
   - `RomData.cpp`: gegenereerd door `scripts/extract_rom_tables.py`, niet met de hand bewerken
-- `src/plugin/`: JUCE-wrapper.
+  - `TechnoBank.cpp`: de TECHNO/ELECTRO-bank, gegenereerd door `scripts/make_techno_bank.py` uit `research/08-techno-bank/patches.json`, niet met de hand bewerken. Na een wijziging: renderen (`pss480-render --bank techno`) en het niveau controleren, zie het rapport daar.
+- `src/plugin/`: JUCE-wrapper. Programma's 0-299 over drie banks (FACTORY, TECHNO/ELECTRO, USER).
+  - `UserBank`: de USER-bank, 100 plekken als JSON in de map met programmagegevens van de gebruiker.
   - `PluginEditor`: de interface, ontwerp B uit `docs/ui-studies/` ("Het paneel"), getekend op 960 × 763 en geschaald met vaste verhouding.
   - `ui/Theme`: kleuren uit het logo en de lettertypen (Barlow, OFL, in `assets/fonts/`).
   - Logo, klavier-renders en lettertypen zitten als binaire data in de plugin.
 - `scripts/blender/render_keyboard.py`: rendert het vergeelde klavier naar `assets/keyboard/` (zie `research/07-keys/`).
-- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [voice] [deep]` maakt een afbeelding van de editor zonder venster.
-- `src/tools/render.cpp`: rendert presets naar WAV, handig voor A/B-vergelijkingen
+- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [program] [deep|save|banktest]` maakt een afbeelding van de editor zonder venster. `banktest` schrijft in de echte USER-bank: draai het met een tijdelijke `HOME`.
+- `src/tools/render.cpp`: rendert presets naar WAV (`--bank techno` voor de tweede bank), handig voor A/B-vergelijkingen
 - `tests/test_core.cpp`: kerntests (stemming, presets, sysex)
 
 ## Bouwen
@@ -51,3 +53,4 @@ Validatie: `xvfb-run -a pluginval --strictness-level 10 <pad naar .vst3>` (met e
 - De firmware-ROM, samplepacks en alles in `research/**/downloads/` gaan nooit in git (zie `.gitignore`).
 - Elke aanname over de chip komt in `docs/opu-model.md`, met de reden.
 - Teksten voor gebruikers (README, release notes): geen em dashes, geen AI-taal; zie Eriks globale instructies.
+- Alles in de plugin zelf (interface, code, commentaar, presetdata) is Engels. Documentatie en onderzoek mogen Nederlands zijn.

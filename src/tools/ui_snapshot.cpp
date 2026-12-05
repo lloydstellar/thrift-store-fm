@@ -1,5 +1,5 @@
 // Renders the plugin editor to a PNG without opening a window, for reviewing
-// the UI from the command line: ui-snapshot out.png [voice] [deep] [scale]
+// the UI from the command line: ui-snapshot out.png [voice] [deep|save|banktest] [scale]
 
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
@@ -48,6 +48,14 @@ int main(int argc, char** argv)
         auto* synth = content->getChildComponent(2);
         synth->mouseDown(juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(), { 280, 14 }, {}, 1.0f, 0, 0, 0, 0, synth, synth,
                                           juce::Time::getCurrentTime(), { 280, 14 }, juce::Time::getCurrentTime(), 1, false));
+    }
+    if (argc > 3 && juce::String(argv[3]) == "save")
+    {
+        // click SAVE in the voice chart, which opens the save dialog
+        auto* content = editor->getChildComponent(0);
+        auto* chart = content->getChildComponent(1);
+        chart->mouseDown(juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(), { 546, 14 }, {}, 1.0f, 0, 0, 0, 0, chart, chart,
+                                          juce::Time::getCurrentTime(), { 546, 14 }, juce::Time::getCurrentTime(), 1, false));
     }
     const float scale = argc > 4 ? juce::String(argv[4]).getFloatValue() : 1.0f;
     editor->setSize(juce::roundToInt(PluginEditor::kWidth * scale), juce::roundToInt(PluginEditor::kHeight * scale));

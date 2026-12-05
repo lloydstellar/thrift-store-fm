@@ -434,7 +434,7 @@ struct VoiceChart : juce::Component
     {
         auto* w = dialog("Save to USER bank", "Name the voice and pick a slot.");
         const auto current = model.proc.programName(model.program()).fromFirstOccurrenceOf(pad2(model.slot()) + " ", false, false);
-        nameField(w, current == UserBank::kInitName ? juce::String() : current);
+        nameField(w, current == UserBank::kInitName ? juce::String() : current.toUpperCase());
         juce::StringArray slots;
         for (int i = 0; i < kBank; ++i)
             slots.add(pad2(i) + "  " + model.proc.userBank.name(i));
@@ -985,6 +985,19 @@ struct KeyboardView : juce::Component
     std::bitset<49> down;
     int playing = -1;
 };
+
+// ---------------------------------------------------------------- dialogs
+// Save, rename and delete in the panel's type
+struct DialogLook : juce::LookAndFeel_V4
+{
+    juce::Font getAlertWindowTitleFont() override { return tracked(Fonts::get().panel(18, true), 0.08f); }
+    juce::Font getAlertWindowMessageFont() override { return Fonts::get().body(14); }
+    juce::Font getAlertWindowFont() override { return Fonts::get().panelSemi(13); }
+    juce::Font getTextButtonFont(juce::TextButton&, int) override { return tracked(Fonts::get().panelSemi(14), 0.08f); }
+    juce::Font getComboBoxFont(juce::ComboBox&) override { return Fonts::get().panel(15); }
+    juce::Font getPopupMenuFont() override { return Fonts::get().panel(15); }
+    juce::Font getLabelFont(juce::Label&) override { return Fonts::get().panelSemi(13); }
+};
 } // namespace
 
 // ---------------------------------------------------------------- the whole window
@@ -997,7 +1010,6 @@ struct PluginEditor::Content : juce::Component
         model.proc.userBank.reload();
         // dialogs (save, rename, delete) in the panel's colours and type
         lookAndFeel.setColourScheme({ step2, ground, step1, rule, text, blue, juce::Colours::white, blue, text });
-        lookAndFeel.setDefaultSansSerifTypeface(Fonts::get().panelTypeface());
         setLookAndFeel(&lookAndFeel);
         for (juce::Component* c : { (juce::Component*) &top, (juce::Component*) &chart, (juce::Component*) &synth,
                                     (juce::Component*) &effects, (juce::Component*) &keyboard })
@@ -1014,7 +1026,7 @@ struct PluginEditor::Content : juce::Component
 
     void paint(juce::Graphics& g) override { g.fillAll(step1); }
 
-    juce::LookAndFeel_V4 lookAndFeel;
+    DialogLook lookAndFeel;
     Model model;
     TopBar top;
     VoiceChart chart;
