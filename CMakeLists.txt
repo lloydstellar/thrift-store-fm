@@ -1,0 +1,101 @@
+cmake_minimum_required(VERSION 3.25)
+
+project(PSS480FM VERSION 0.1.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+if(APPLE)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
+endif()
+
+option(PSS_BUILD_PLUGIN "Build the JUCE plugin" ON)
+option(PSS_BUILD_TESTS "Build tests and the render tool" ON)
+
+include(FetchContent)
+
+# ymfm: only the FM engine headers are used. SOURCE_SUBDIR points nowhere so
+# its own CMake project is not added.
+FetchContent_Declare(ymfm
+    GIT_REPOSITORY https://github.com/aaronsgiles/ymfm.git
+    GIT_TAG 81aec25ccbb98f4873a255f7551ac4dadac59b4a
+    SOURCE_SUBDIR do-not-add)
+FetchContent_MakeAvailable(ymfm)
+
+add_library(pss_core STATIC
+    src/core/AnalogStage.cpp
+    src/core/Engine.cpp
+    src/core/Firmware.cpp
+    src/core/OpuChip.cpp
+    src/core/Resampler.cpp
+    src/core/RomData.cpp
+    src/core/Voice.cpp)
+target_include_directories(pss_core
+    PUBLIC src/core
+    PRIVATE ${ymfm_SOURCE_DIR}/src)
+if(MSVC)
+    target_compile_options(pss_core PRIVATE /W3)
+else()
+    target_compile_options(pss_core PRIVATE -Wall -Wextra)
+endif()
+
+if(PSS_BUILD_TESTS)
+    enable_testing()
+
+    add_executable(pss480-render src/tools/render.cpp src/tools/WavWriter.cpp)
+    target_link_libraries(pss480-render PRIVATE pss_core)
+
+    add_executable(pss_tests tests/test_core.cpp)
+    target_link_libraries(pss_tests PRIVATE pss_core)
+    add_test(NAME core COMMAND pss_tests)
+endif()
+
+if(PSS_BUILD_PLUGIN)
+    FetchContent_Declare(juce
+        GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+        GIT_TAG 9.0.6
+        GIT_SHALLOW ON)
+    FetchContent_MakeAvailable(juce)
+
+    set(PSS_FORMATS VST3 Standalone)
+    if(APPLE)
+        list(APPEND PSS_FORMATS AU)
+    elseif(UNIX)
+        list(APPEND PSS_FORMATS LV2)
+    endif()
+
+    juce_add_plugin(PSS480FM
+        COMPANY_NAME "Erik Griffioen"
+        PRODUCT_NAME "PSS-480 FM"
+        PLUGIN_MANUFACTURER_CODE Ergr
+        PLUGIN_CODE P480
+        IS_SYNTH TRUE
+        NEEDS_MIDI_INPUT TRUE
+        NEEDS_MIDI_OUTPUT FALSE
+        IS_MIDI_EFFECT FALSE
+        EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+        COPY_PLUGIN_AFTER_BUILD FALSE
+        VST3_CATEGORIES Instrument Synth
+        AU_MAIN_TYPE kAudioUnitType_MusicDevice
+        LV2URI "https://github.com/lloydstellar/pss480-fm"
+        FORMATS ${PSS_FORMATS})
+
+    target_sources(PSS480FM PRIVATE
+        src/plugin/PluginProcessor.cpp)
+
+    target_compile_definitions(PSS480FM PUBLIC
+        JUCE_WEB_BROWSER=0
+        JUCE_USE_CURL=0
+        JUCE_VST3_CAN_REPLACE_VST2=0
+        JUCE_DISPLAY_SPLASH_SCREEN=0)
+
+    target_link_libraries(PSS480FM
+        PRIVATE
+            pss_core
+            juce::juce_audio_utils
+        PUBLIC
+            juce::juce_recommended_config_flags
+            juce::juce_recommended_lto_flags
+            juce::juce_recommended_warning_flags)
+endif()

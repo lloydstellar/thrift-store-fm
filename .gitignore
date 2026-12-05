@@ -1,0 +1,27 @@
+# Build output
+/build*/
+/out/
+CMakeUserPresets.json
+
+# Research downloads: third-party PDFs, ROM dumps, cloned repos and crops from
+# Yamaha documents. These stay local; only our own reports go into git.
+/research/**/downloads/
+/research/**/img/
+/research/**/figures/
+
+# Firmware dumps and reference recordings never go into git
+*.bin
+/reference/
+
+# Rendered audio
+*.wav
+
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+compile_commands.json
+
+# Derived from Yamaha's firmware and manuals: kept local, regenerate from the ROM
+/research/04-firmware/analysis/*.lst
+/research/05-features-midi/manual-pages/

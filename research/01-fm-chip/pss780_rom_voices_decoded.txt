@@ -1,0 +1,400 @@
+00 piano 1                   ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 36, 'LKS': (15, 5), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 3, 'D2R': 12, 'D1L': 0, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 11, 'LKS': (5, 6), 'RKS': 2, 'AR': 58, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 1, 'D2R': 12, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 15, 'b21hi': 15}
+01 piano 2                   ck=ok FB=3 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 27, 'LKS': (14, 6), 'RKS': 2, 'AR': 43, 'AM': 0, 'DT2': 0, 'D1R': 13, 'WS': 3, 'D2R': 12, 'D1L': 0, 'RR': 4, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 13, 'LKS': (6, 0), 'RKS': 2, 'AR': 58, 'AM': 0, 'DT2': 0, 'D1R': 10, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+02 electric piano 1          ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 3, 'MUL': 10, 'TL': 61, 'LKS': (5, 0), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 26, 'WS': 0, 'D2R': 6, 'D1L': 3, 'RR': 9, 'SRR': 5}
+   C {'DT1': 0, 'MUL': 1, 'TL': 10, 'LKS': (6, 6), 'RKS': 1, 'AR': 59, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 8, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+03 electric piano 2          ck=ok FB=7 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 40, 'LKS': (8, 0), 'RKS': 2, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 13, 'WS': 0, 'D2R': 13, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 11, 'LKS': (5, 9), 'RKS': 2, 'AR': 58, 'AM': 0, 'DT2': 0, 'D1R': 7, 'WS': 0, 'D2R': 9, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 174, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+04 honky-tonk piano          ck=ok FB=0 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 4, 'MUL': 3, 'TL': 39, 'LKS': (15, 5), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 1, 'D2R': 8, 'D1L': 2, 'RR': 6, 'SRR': 4}
+   C {'DT1': 9, 'MUL': 1, 'TL': 12, 'LKS': (4, 0), 'RKS': 2, 'AR': 58, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 1, 'D2R': 12, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+05 toy piano                 ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 4, 'MUL': 9, 'TL': 47, 'LKS': (0, 10), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 2, 'D2R': 18, 'D1L': 0, 'RR': 3, 'SRR': 2}
+   C {'DT1': 8, 'MUL': 2, 'TL': 19, 'LKS': (11, 0), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 0, 'D2R': 24, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+06 reed organ                ck=ok FB=5 PMS=3 AMS=0 VDT=5 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 54, 'LKS': (0, 0), 'RKS': 1, 'AR': 41, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 4, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 1, 'TL': 7, 'LKS': (12, 0), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 4, 'b21hi': 5}
+07 pipe organ 1              ck=ok FB=6 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 42, 'LKS': (5, 0), 'RKS': 0, 'AR': 49, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 12, 'SRR': 7}
+   C {'DT1': 0, 'MUL': 1, 'TL': 7, 'LKS': (11, 0), 'RKS': 1, 'AR': 39, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 15, 'b21hi': 15}
+08 pipe organ 2              ck=ok FB=7 PMS=2 AMS=0 VDT=5 V=0 S=0
+   M {'DT1': 1, 'MUL': 8, 'TL': 75, 'LKS': (1, 10), 'RKS': 1, 'AR': 41, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 3, 'D2R': 0, 'D1L': 1, 'RR': 6, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 7, 'LKS': (12, 9), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+09 small church organ        ck=ok FB=0 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 12, 'TL': 61, 'LKS': (4, 0), 'RKS': 0, 'AR': 49, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 4, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 7, 'LKS': (11, 8), 'RKS': 1, 'AR': 39, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46} {'b15': 64, 'b16': 8, 'b21hi': 15}
+10 electronic organ          ck=ok FB=1 PMS=3 AMS=0 VDT=0 V=1 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 63, 'LKS': (6, 6), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 11, 'LKS': (11, 9), 'RKS': 0, 'AR': 49, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 9, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+11 transistor organ          ck=ok FB=0 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 53, 'LKS': (6, 6), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 7, 'LKS': (11, 9), 'RKS': 0, 'AR': 57, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 9, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+12 tremolo organ             ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 5, 'MUL': 1, 'TL': 24, 'LKS': (7, 5), 'RKS': 1, 'AR': 60, 'AM': 0, 'DT2': 0, 'D1R': 31, 'WS': 1, 'D2R': 0, 'D1L': 2, 'RR': 8, 'SRR': 2}
+   C {'DT1': 11, 'MUL': 1, 'TL': 16, 'LKS': (5, 9), 'RKS': 0, 'AR': 60, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 11, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46, 23: 1} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+13 jazz organ                ck=ok FB=0 PMS=3 AMS=0 VDT=20 V=0 S=0
+   M {'DT1': 9, 'MUL': 1, 'TL': 27, 'LKS': (6, 5), 'RKS': 1, 'AR': 60, 'AM': 0, 'DT2': 0, 'D1R': 29, 'WS': 1, 'D2R': 0, 'D1L': 3, 'RR': 8, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 16, 'LKS': (5, 0), 'RKS': 0, 'AR': 60, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 11, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 110, 23: 5} {'b15': 64, 'b16': 8, 'b20hi': 15, 'b21hi': 15}
+14 street organ              ck=ok FB=1 PMS=2 AMS=0 VDT=34 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 41, 'LKS': (8, 0), 'RKS': 1, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 5, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 9, 'LKS': (12, 0), 'RKS': 0, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46, 23: 3} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+15 harpsichord 1             ck=ok FB=4 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 7, 'TL': 51, 'LKS': (2, 5), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 14, 'WS': 3, 'D2R': 7, 'D1L': 1, 'RR': 6, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 6, 'LKS': (11, 0), 'RKS': 1, 'AR': 60, 'AM': 0, 'DT2': 0, 'D1R': 26, 'WS': 2, 'D2R': 15, 'D1L': 1, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 15, 'b21hi': 15}
+16 harpsichord 2             ck=ok FB=7 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 6, 'TL': 18, 'LKS': (8, 12), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 26, 'WS': 3, 'D2R': 13, 'D1L': 1, 'RR': 2, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 1, 'TL': 8, 'LKS': (4, 0), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 26, 'WS': 3, 'D2R': 12, 'D1L': 1, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 6, 'b21hi': 6}
+17 funky clavi               ck=ok FB=4 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 25, 'LKS': (7, 0), 'RKS': 1, 'AR': 55, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 3, 'D2R': 3, 'D1L': 2, 'RR': 8, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 3, 'TL': 19, 'LKS': (4, 0), 'RKS': 1, 'AR': 52, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 1, 'D2R': 21, 'D1L': 0, 'RR': 10, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+18 celesta                   ck=ok FB=3 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 11, 'MUL': 8, 'TL': 70, 'LKS': (0, 0), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 0, 'D2R': 6, 'D1L': 5, 'RR': 4, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 8, 'LKS': (11, 0), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 6, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 4}
+19 glass celesta             ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 62, 'LKS': (5, 3), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 1, 'D1R': 25, 'WS': 1, 'D2R': 23, 'D1L': 0, 'RR': 2, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 1, 'TL': 10, 'LKS': (6, 0), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 17, 'WS': 0, 'D2R': 17, 'D1L': 0, 'RR': 7, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 6}
+20 accordion                 ck=ok FB=0 PMS=2 AMS=0 VDT=25 V=0 S=0
+   M {'DT1': 0, 'MUL': 2, 'TL': 35, 'LKS': (4, 1), 'RKS': 1, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 5, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 12, 'LKS': (11, 9), 'RKS': 0, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46, 23: 3} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+21 bandoneon                 ck=ok FB=7 PMS=2 AMS=0 VDT=34 V=0 S=0
+   M {'DT1': 0, 'MUL': 4, 'TL': 38, 'LKS': (7, 5), 'RKS': 1, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 11, 'LKS': (11, 0), 'RKS': 0, 'AR': 38, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46, 23: 3} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+22 trumpet                   ck=ok FB=3 PMS=2 AMS=0 VDT=41 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 23, 'LKS': (7, 5), 'RKS': 1, 'AR': 34, 'AM': 0, 'DT2': 0, 'D1R': 11, 'WS': 3, 'D2R': 0, 'D1L': 2, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 12, 'LKS': (4, 0), 'RKS': 1, 'AR': 45, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46, 23: 7} {'b15': 64, 'b16': 8, 'b21hi': 15}
+23 mute trumpet              ck=ok FB=7 PMS=1 AMS=0 VDT=39 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 25, 'LKS': (6, 0), 'RKS': 0, 'AR': 33, 'AM': 0, 'DT2': 0, 'D1R': 27, 'WS': 1, 'D2R': 0, 'D1L': 3, 'RR': 3, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 3, 'TL': 23, 'LKS': (0, 0), 'RKS': 0, 'AR': 43, 'AM': 0, 'DT2': 0, 'D1R': 29, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 9, 'SRR': 6}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+24 wow trumpet               ck=ok FB=3 PMS=1 AMS=2 VDT=39 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 23, 'LKS': (7, 5), 'RKS': 1, 'AR': 34, 'AM': 1, 'DT2': 0, 'D1R': 11, 'WS': 3, 'D2R': 0, 'D1L': 2, 'RR': 4, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 1, 'TL': 15, 'LKS': (4, 0), 'RKS': 0, 'AR': 45, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 238} {'b15': 64, 'b16': 8, 'b21hi': 15}
+25 electric trumpet          ck=ok FB=7 PMS=2 AMS=0 VDT=41 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 26, 'LKS': (6, 8), 'RKS': 1, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 1, 'D2R': 0, 'D1L': 2, 'RR': 4, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 9, 'LKS': (4, 0), 'RKS': 0, 'AR': 46, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b21hi': 15}
+26 horn                      ck=ok FB=7 PMS=2 AMS=0 VDT=37 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 37, 'LKS': (4, 6), 'RKS': 1, 'AR': 29, 'AM': 0, 'DT2': 0, 'D1R': 20, 'WS': 0, 'D2R': 0, 'D1L': 4, 'RR': 4, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 15, 'LKS': (4, 8), 'RKS': 0, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 11, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b21hi': 15}
+27 alpenhorn                 ck=ok FB=5 PMS=2 AMS=0 VDT=39 V=1 S=0
+   M {'DT1': 2, 'MUL': 1, 'TL': 35, 'LKS': (5, 4), 'RKS': 1, 'AR': 27, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 5, 'D1L': 2, 'RR': 4, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 13, 'LKS': (4, 8), 'RKS': 0, 'AR': 43, 'AM': 0, 'DT2': 0, 'D1R': 19, 'WS': 0, 'D2R': 11, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+28 trombone                  ck=ok FB=7 PMS=2 AMS=0 VDT=41 V=1 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 32, 'LKS': (4, 6), 'RKS': 1, 'AR': 34, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 4, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 0, 'TL': 11, 'LKS': (4, 8), 'RKS': 0, 'AR': 45, 'AM': 0, 'DT2': 0, 'D1R': 11, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b21hi': 15}
+29 tuba                      ck=ok FB=7 PMS=2 AMS=0 VDT=39 V=1 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 32, 'LKS': (4, 7), 'RKS': 1, 'AR': 35, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 4, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 0, 'TL': 11, 'LKS': (4, 8), 'RKS': 0, 'AR': 45, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b21hi': 15}
+30 Brass ensemble            ck=ok FB=7 PMS=2 AMS=0 VDT=24 V=1 S=0
+   M {'DT1': 8, 'MUL': 1, 'TL': 31, 'LKS': (5, 8), 'RKS': 1, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 13, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 4, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 17, 'LKS': (4, 8), 'RKS': 0, 'AR': 45, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b21hi': 15}
+31 soprano sax               ck=ok FB=5 PMS=2 AMS=0 VDT=33 V=1 S=0
+   M {'DT1': 1, 'MUL': 1, 'TL': 21, 'LKS': (4, 8), 'RKS': 1, 'AR': 39, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 3, 'D2R': 0, 'D1L': 2, 'RR': 3, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 3, 'TL': 22, 'LKS': (13, 0), 'RKS': 0, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+32 alto sax                  ck=ok FB=3 PMS=2 AMS=0 VDT=50 V=1 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 22, 'LKS': (0, 3), 'RKS': 1, 'AR': 35, 'AM': 0, 'DT2': 0, 'D1R': 38, 'WS': 1, 'D2R': 0, 'D1L': 1, 'RR': 3, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 1, 'TL': 9, 'LKS': (0, 9), 'RKS': 0, 'AR': 35, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+33 tenor sax                 ck=ok FB=5 PMS=2 AMS=0 VDT=50 V=1 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 18, 'LKS': (3, 0), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 36, 'WS': 1, 'D2R': 0, 'D1L': 1, 'RR': 3, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 2, 'TL': 15, 'LKS': (0, 0), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+34 clarinet                  ck=ok FB=7 PMS=1 AMS=0 VDT=43 V=1 S=0
+   M {'DT1': 0, 'MUL': 4, 'TL': 44, 'LKS': (8, 7), 'RKS': 1, 'AR': 31, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 3, 'D2R': 3, 'D1L': 1, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 17, 'LKS': (0, 5), 'RKS': 0, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46, 23: 11} {'b15': 64, 'b16': 8, 'b21hi': 15}
+35 bass clarinet             ck=ok FB=7 PMS=2 AMS=0 VDT=39 V=1 S=0
+   M {'DT1': 0, 'MUL': 2, 'TL': 41, 'LKS': (9, 6), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 3, 'D2R': 0, 'D1L': 1, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 0, 'TL': 10, 'LKS': (0, 9), 'RKS': 0, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+36 oboe                      ck=ok FB=4 PMS=2 AMS=0 VDT=36 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 26, 'LKS': (0, 7), 'RKS': 0, 'AR': 41, 'AM': 0, 'DT2': 0, 'D1R': 19, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 4, 'TL': 21, 'LKS': (5, 0), 'RKS': 0, 'AR': 38, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b21hi': 15}
+37 basson                    ck=ok FB=4 PMS=2 AMS=0 VDT=39 V=1 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 31, 'LKS': (5, 12), 'RKS': 0, 'AR': 40, 'AM': 0, 'DT2': 0, 'D1R': 28, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 6, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 3, 'TL': 19, 'LKS': (5, 0), 'RKS': 0, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 22, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 9, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b21hi': 15}
+38 piccolo                   ck=ok FB=1 PMS=2 AMS=0 VDT=31 V=1 S=0
+   M {'DT1': 0, 'MUL': 4, 'TL': 42, 'LKS': (9, 6), 'RKS': 0, 'AR': 38, 'AM': 0, 'DT2': 0, 'D1R': 29, 'WS': 0, 'D2R': 0, 'D1L': 2, 'RR': 7, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 4, 'TL': 21, 'LKS': (5, 0), 'RKS': 0, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 22, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+39 flute                     ck=ok FB=0 PMS=2 AMS=0 VDT=37 V=1 S=0
+   M {'DT1': 5, 'MUL': 2, 'TL': 37, 'LKS': (8, 1), 'RKS': 1, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 0, 'D2R': 0, 'D1L': 3, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 2, 'TL': 21, 'LKS': (4, 0), 'RKS': 0, 'AR': 37, 'AM': 1, 'DT2': 0, 'D1R': 16, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46, 23: 11} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+40 panflute                  ck=ok FB=4 PMS=3 AMS=0 VDT=43 V=0 S=0
+   M {'DT1': 15, 'MUL': 3, 'TL': 48, 'LKS': (0, 0), 'RKS': 3, 'AR': 29, 'AM': 0, 'DT2': 1, 'D1R': 18, 'WS': 0, 'D2R': 0, 'D1L': 5, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 12, 'LKS': (4, 0), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+41 recorder                  ck=ok FB=4 PMS=2 AMS=0 VDT=27 V=0 S=0
+   M {'DT1': 0, 'MUL': 2, 'TL': 36, 'LKS': (9, 6), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 6, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 2, 'TL': 21, 'LKS': (0, 0), 'RKS': 0, 'AR': 39, 'AM': 0, 'DT2': 0, 'D1R': 22, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 9, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+42 ocarina                   ck=ok FB=0 PMS=2 AMS=0 VDT=27 V=0 S=0
+   M {'DT1': 0, 'MUL': 2, 'TL': 57, 'LKS': (9, 6), 'RKS': 0, 'AR': 43, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 6, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 2, 'TL': 21, 'LKS': (0, 0), 'RKS': 0, 'AR': 37, 'AM': 0, 'DT2': 0, 'D1R': 22, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 9, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+43 woodwind ensemble         ck=ok FB=4 PMS=2 AMS=0 VDT=37 V=1 S=0
+   M {'DT1': 8, 'MUL': 0, 'TL': 40, 'LKS': (5, 1), 'RKS': 0, 'AR': 38, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 2, 'D2R': 0, 'D1L': 1, 'RR': 8, 'SRR': 5}
+   C {'DT1': 0, 'MUL': 2, 'TL': 15, 'LKS': (11, 0), 'RKS': 0, 'AR': 42, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b21hi': 15}
+44 bagpipe                   ck=ok FB=4 PMS=2 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 26, 'LKS': (7, 4), 'RKS': 0, 'AR': 42, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 4, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 3, 'TL': 17, 'LKS': (4, 9), 'RKS': 0, 'AR': 39, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 9, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+45 harmonica                 ck=ok FB=5 PMS=1 AMS=0 VDT=34 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 32, 'LKS': (0, 3), 'RKS': 0, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 32, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 4, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 2, 'TL': 16, 'LKS': (5, 0), 'RKS': 0, 'AR': 35, 'AM': 1, 'DT2': 0, 'D1R': 13, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46, 23: 3} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+46 jug                       ck=ok FB=3 PMS=4 AMS=0 VDT=29 V=0 S=0
+   M {'DT1': 1, 'MUL': 2, 'TL': 56, 'LKS': (0, 0), 'RKS': 3, 'AR': 25, 'AM': 0, 'DT2': 1, 'D1R': 12, 'WS': 3, 'D2R': 0, 'D1L': 6, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 0, 'TL': 10, 'LKS': (4, 0), 'RKS': 0, 'AR': 35, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 110} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+47 kazoo                     ck=ok FB=6 PMS=1 AMS=0 VDT=31 V=1 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 24, 'LKS': (5, 0), 'RKS': 0, 'AR': 31, 'AM': 0, 'DT2': 0, 'D1R': 36, 'WS': 1, 'D2R': 0, 'D1L': 1, 'RR': 3, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 4, 'TL': 15, 'LKS': (11, 0), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 3, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+48 samba whistle             ck=ok FB=0 PMS=5 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 5, 'MUL': 0, 'TL': 31, 'LKS': (0, 0), 'RKS': 0, 'AR': 63, 'AM': 1, 'DT2': 0, 'D1R': 0, 'WS': 0, 'D2R': 1, 'D1L': 0, 'RR': 4, 'SRR': 1}
+   C {'DT1': 12, 'MUL': 8, 'TL': 17, 'LKS': (0, 0), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 0, 'D2R': 18, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 238} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+49 acoustic guitar           ck=ok FB=7 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 43, 'LKS': (5, 5), 'RKS': 2, 'AR': 50, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 3, 'D2R': 6, 'D1L': 3, 'RR': 3, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 10, 'LKS': (4, 0), 'RKS': 2, 'AR': 46, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 1, 'D2R': 15, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+50 classic guitar            ck=ok FB=7 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 34, 'LKS': (6, 0), 'RKS': 2, 'AR': 50, 'AM': 0, 'DT2': 0, 'D1R': 27, 'WS': 2, 'D2R': 13, 'D1L': 3, 'RR': 4, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 11, 'LKS': (4, 0), 'RKS': 2, 'AR': 46, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 1, 'D2R': 12, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+51 hawaiian guitar           ck=ok FB=0 PMS=3 AMS=0 VDT=33 V=1 S=0
+   M {'DT1': 0, 'MUL': 2, 'TL': 43, 'LKS': (8, 0), 'RKS': 0, 'AR': 62, 'AM': 0, 'DT2': 0, 'D1R': 9, 'WS': 0, 'D2R': 5, 'D1L': 1, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 9, 'LKS': (11, 9), 'RKS': 0, 'AR': 49, 'AM': 0, 'DT2': 0, 'D1R': 8, 'WS': 3, 'D2R': 13, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 239} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+52 jazz guitar               ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 48, 'LKS': (8, 2), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 3, 'D2R': 4, 'D1L': 5, 'RR': 6, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 11, 'LKS': (11, 9), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 11, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+53 rock guitar 1             ck=ok FB=0 PMS=2 AMS=0 VDT=35 V=1 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 4, 'LKS': (5, 5), 'RKS': 0, 'AR': 45, 'AM': 0, 'DT2': 0, 'D1R': 10, 'WS': 2, 'D2R': 0, 'D1L': 1, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 23, 'LKS': (0, 0), 'RKS': 0, 'AR': 57, 'AM': 0, 'DT2': 0, 'D1R': 17, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 10, 'SRR': 6}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+54 rock guitar 2             ck=ok FB=0 PMS=4 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 4, 'TL': 28, 'LKS': (7, 0), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 41, 'WS': 3, 'D2R': 13, 'D1L': 3, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 6, 'LKS': (0, 0), 'RKS': 2, 'AR': 51, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 3, 'D2R': 10, 'D1L': 0, 'RR': 7, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+55 rock guitar 3             ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 4, 'TL': 41, 'LKS': (0, 0), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 3, 'D2R': 13, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 12, 'LKS': (0, 0), 'RKS': 2, 'AR': 62, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 3, 'D2R': 10, 'D1L': 0, 'RR': 6, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+56 pedal steel guitar        ck=ok FB=7 PMS=3 AMS=0 VDT=28 V=0 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 38, 'LKS': (8, 0), 'RKS': 0, 'AR': 62, 'AM': 0, 'DT2': 0, 'D1R': 9, 'WS': 0, 'D2R': 5, 'D1L': 0, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 15, 'LKS': (5, 9), 'RKS': 0, 'AR': 47, 'AM': 1, 'DT2': 0, 'D1R': 8, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 239} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+57 tremolo guitar            ck=ok FB=0 PMS=3 AMS=1 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 11, 'TL': 51, 'LKS': (7, 0), 'RKS': 1, 'AR': 63, 'AM': 1, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 21, 'D1L': 0, 'RR': 3, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 6, 'LKS': (5, 0), 'RKS': 1, 'AR': 63, 'AM': 1, 'DT2': 0, 'D1R': 15, 'WS': 3, 'D2R': 15, 'D1L': 0, 'RR': 8, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+58 12string guitar           ck=ok FB=4 PMS=3 AMS=0 VDT=11 V=0 S=0
+   M {'DT1': 5, 'MUL': 7, 'TL': 42, 'LKS': (0, 0), 'RKS': 1, 'AR': 52, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 3, 'D2R': 12, 'D1L': 6, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 10, 'LKS': (4, 6), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 3, 'D2R': 12, 'D1L': 0, 'RR': 6, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 110, 23: 5} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+59 electric bass             ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 20, 'LKS': (0, 0), 'RKS': 2, 'AR': 40, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 5, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 17, 'LKS': (0, 4), 'RKS': 2, 'AR': 56, 'AM': 0, 'DT2': 0, 'D1R': 10, 'WS': 0, 'D2R': 8, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 4, 'b21hi': 5}
+60 mute bass                 ck=ok FB=0 PMS=4 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 1, 'MUL': 1, 'TL': 22, 'LKS': (0, 0), 'RKS': 2, 'AR': 40, 'AM': 0, 'DT2': 0, 'D1R': 25, 'WS': 0, 'D2R': 16, 'D1L': 3, 'RR': 5, 'SRR': 3}
+   C {'DT1': 9, 'MUL': 0, 'TL': 15, 'LKS': (0, 5), 'RKS': 2, 'AR': 56, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 0, 'D2R': 8, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 4, 'b21hi': 5}
+61 picked bass               ck=ok FB=7 PMS=4 AMS=0 VDT=25 V=0 S=0
+   M {'DT1': 0, 'MUL': 6, 'TL': 51, 'LKS': (0, 0), 'RKS': 2, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 27, 'WS': 0, 'D2R': 18, 'D1L': 1, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 7, 'LKS': (0, 0), 'RKS': 2, 'AR': 53, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 3, 'D2R': 12, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+62 slap bass                 ck=ok FB=4 PMS=4 AMS=0 VDT=21 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 13, 'LKS': (0, 6), 'RKS': 1, 'AR': 39, 'AM': 0, 'DT2': 0, 'D1R': 29, 'WS': 1, 'D2R': 6, 'D1L': 3, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 19, 'LKS': (0, 0), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 22, 'WS': 0, 'D2R': 11, 'D1L': 1, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 4, 'b21hi': 5}
+63 wood bass 1               ck=ok FB=6 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 34, 'LKS': (5, 5), 'RKS': 2, 'AR': 57, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 0, 'D2R': 4, 'D1L': 3, 'RR': 3, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 11, 'LKS': (5, 6), 'RKS': 2, 'AR': 60, 'AM': 0, 'DT2': 0, 'D1R': 8, 'WS': 0, 'D2R': 15, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+64 wood bass 2               ck=ok FB=4 PMS=3 AMS=0 VDT=31 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 22, 'LKS': (0, 0), 'RKS': 2, 'AR': 50, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 9, 'D1L': 3, 'RR': 5, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 15, 'LKS': (0, 4), 'RKS': 2, 'AR': 56, 'AM': 0, 'DT2': 0, 'D1R': 19, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 4, 'b21hi': 5}
+65 bowed bass                ck=ok FB=5 PMS=3 AMS=0 VDT=39 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 18, 'LKS': (0, 7), 'RKS': 1, 'AR': 41, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 3, 'D2R': 0, 'D1L': 1, 'RR': 4, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 19, 'LKS': (11, 5), 'RKS': 1, 'AR': 28, 'AM': 0, 'DT2': 0, 'D1R': 0, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 6, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+66 banjo                     ck=ok FB=3 PMS=4 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 4, 'MUL': 1, 'TL': 12, 'LKS': (4, 0), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 19, 'WS': 0, 'D2R': 21, 'D1L': 2, 'RR': 5, 'SRR': 2}
+   C {'DT1': 11, 'MUL': 3, 'TL': 16, 'LKS': (0, 0), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 22, 'WS': 0, 'D2R': 21, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+67 ukulele                   ck=ok FB=6 PMS=4 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 47, 'LKS': (6, 5), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 3, 'D2R': 13, 'D1L': 2, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 8, 'LKS': (0, 8), 'RKS': 2, 'AR': 62, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 1, 'D2R': 19, 'D1L': 0, 'RR': 7, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+68 mandolin                  ck=ok FB=5 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 2, 'TL': 39, 'LKS': (6, 0), 'RKS': 0, 'AR': 52, 'AM': 0, 'DT2': 0, 'D1R': 29, 'WS': 0, 'D2R': 19, 'D1L': 2, 'RR': 3, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 6, 'LKS': (0, 8), 'RKS': 2, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 2, 'D2R': 16, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+69 harp                      ck=ok FB=7 PMS=3 AMS=0 VDT=0 V=0 S=1
+   M {'DT1': 0, 'MUL': 2, 'TL': 37, 'LKS': (10, 6), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 0, 'D2R': 0, 'D1L': 2, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 12, 'LKS': (4, 9), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 11, 'D1L': 0, 'RR': 6, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 6, 'b21hi': 6}
+70 sitar                     ck=ok FB=5 PMS=2 AMS=0 VDT=41 V=1 S=1
+   M {'DT1': 0, 'MUL': 1, 'TL': 21, 'LKS': (6, 0), 'RKS': 0, 'AR': 38, 'AM': 0, 'DT2': 0, 'D1R': 13, 'WS': 1, 'D2R': 16, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 4, 'TL': 21, 'LKS': (0, 0), 'RKS': 2, 'AR': 45, 'AM': 0, 'DT2': 0, 'D1R': 11, 'WS': 1, 'D2R': 11, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 238} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+71 shamisen                  ck=ok FB=7 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 32, 'LKS': (4, 9), 'RKS': 2, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 2, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 2, 'TL': 9, 'LKS': (0, 0), 'RKS': 2, 'AR': 52, 'AM': 0, 'DT2': 0, 'D1R': 17, 'WS': 3, 'D2R': 18, 'D1L': 0, 'RR': 5, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+72 jamisen                   ck=ok FB=6 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 28, 'LKS': (4, 8), 'RKS': 2, 'AR': 45, 'AM': 0, 'DT2': 0, 'D1R': 2, 'WS': 1, 'D2R': 5, 'D1L': 0, 'RR': 2, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 3, 'TL': 16, 'LKS': (0, 0), 'RKS': 2, 'AR': 52, 'AM': 0, 'DT2': 0, 'D1R': 17, 'WS': 0, 'D2R': 18, 'D1L': 0, 'RR': 5, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+73 koto                      ck=ok FB=7 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 6, 'TL': 41, 'LKS': (5, 5), 'RKS': 2, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 0, 'D2R': 23, 'D1L': 0, 'RR': 5, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 9, 'LKS': (0, 6), 'RKS': 2, 'AR': 52, 'AM': 0, 'DT2': 0, 'D1R': 17, 'WS': 3, 'D2R': 15, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+74 violin 1                  ck=ok FB=4 PMS=3 AMS=0 VDT=41 V=1 S=0
+   M {'DT1': 9, 'MUL': 1, 'TL': 19, 'LKS': (5, 5), 'RKS': 1, 'AR': 55, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 5, 'SRR': 4}
+   C {'DT1': 9, 'MUL': 1, 'TL': 21, 'LKS': (5, 0), 'RKS': 0, 'AR': 29, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+75 violin 2                  ck=ok FB=6 PMS=3 AMS=0 VDT=47 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 23, 'LKS': (0, 0), 'RKS': 1, 'AR': 55, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 18, 'LKS': (5, 0), 'RKS': 0, 'AR': 29, 'AM': 0, 'DT2': 0, 'D1R': 27, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46, 23: 8} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+76 cello                     ck=ok FB=6 PMS=3 AMS=0 VDT=41 V=1 S=0
+   M {'DT1': 5, 'MUL': 0, 'TL': 24, 'LKS': (5, 0), 'RKS': 1, 'AR': 55, 'AM': 0, 'DT2': 0, 'D1R': 12, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 5, 'SRR': 4}
+   C {'DT1': 0, 'MUL': 1, 'TL': 16, 'LKS': (6, 9), 'RKS': 0, 'AR': 29, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+77 strings                   ck=ok FB=7 PMS=3 AMS=0 VDT=11 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 36, 'LKS': (5, 0), 'RKS': 1, 'AR': 41, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 3, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 15, 'LKS': (13, 8), 'RKS': 0, 'AR': 31, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 6, 'SRR': 5}
+   NONZERO reserved: {17: 159, 19: 45} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+78 synth brass               ck=ok FB=7 PMS=2 AMS=0 VDT=0 V=1 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 28, 'LKS': (4, 7), 'RKS': 0, 'AR': 39, 'AM': 0, 'DT2': 0, 'D1R': 11, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 7, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 20, 'LKS': (0, 0), 'RKS': 0, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 21, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 10, 'SRR': 6}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 15, 'b21hi': 15}
+79 synth bass                ck=ok FB=4 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 18, 'LKS': (6, 0), 'RKS': 2, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 19, 'WS': 1, 'D2R': 0, 'D1L': 3, 'RR': 5, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 21, 'LKS': (0, 0), 'RKS': 2, 'AR': 61, 'AM': 0, 'DT2': 0, 'D1R': 35, 'WS': 0, 'D2R': 6, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 4, 'b21hi': 5}
+80 synth tom                 ck=ok FB=6 PMS=4 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 17, 'LKS': (5, 0), 'RKS': 2, 'AR': 42, 'AM': 0, 'DT2': 1, 'D1R': 35, 'WS': 1, 'D2R': 14, 'D1L': 5, 'RR': 1, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 2, 'TL': 11, 'LKS': (7, 0), 'RKS': 2, 'AR': 41, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 0, 'D2R': 19, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 238} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+81 carillon                  ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=1
+   M {'DT1': 15, 'MUL': 3, 'TL': 52, 'LKS': (8, 0), 'RKS': 0, 'AR': 49, 'AM': 0, 'DT2': 1, 'D1R': 4, 'WS': 0, 'D2R': 12, 'D1L': 0, 'RR': 4, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 15, 'LKS': (0, 0), 'RKS': 1, 'AR': 58, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 0, 'D2R': 15, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 7}
+82 chimes                    ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=1
+   M {'DT1': 0, 'MUL': 3, 'TL': 29, 'LKS': (8, 0), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 19, 'WS': 3, 'D2R': 18, 'D1L': 0, 'RR': 4, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 0, 'TL': 15, 'LKS': (0, 0), 'RKS': 1, 'AR': 62, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 0, 'D2R': 15, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 9}
+83 hand bell                 ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 7, 'TL': 62, 'LKS': (0, 1), 'RKS': 0, 'AR': 54, 'AM': 0, 'DT2': 0, 'D1R': 28, 'WS': 1, 'D2R': 15, 'D1L': 0, 'RR': 4, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 4, 'TL': 20, 'LKS': (6, 0), 'RKS': 0, 'AR': 55, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 0, 'D2R': 23, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+84 tubular bells             ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=1
+   M {'DT1': 13, 'MUL': 2, 'TL': 32, 'LKS': (8, 0), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 1, 'D1R': 4, 'WS': 0, 'D2R': 5, 'D1L': 0, 'RR': 3, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 1, 'TL': 19, 'LKS': (0, 9), 'RKS': 1, 'AR': 62, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 0, 'D2R': 15, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 7}
+85 timpani                   ck=ok FB=4 PMS=5 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 0, 'TL': 15, 'LKS': (5, 7), 'RKS': 2, 'AR': 51, 'AM': 0, 'DT2': 1, 'D1R': 38, 'WS': 1, 'D2R': 15, 'D1L': 4, 'RR': 1, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 0, 'TL': 9, 'LKS': (7, 0), 'RKS': 2, 'AR': 41, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 1, 'D2R': 14, 'D1L': 0, 'RR': 4, 'SRR': 2}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+86 steel drum 1              ck=ok FB=4 PMS=4 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 11, 'MUL': 3, 'TL': 36, 'LKS': (7, 9), 'RKS': 0, 'AR': 33, 'AM': 0, 'DT2': 1, 'D1R': 29, 'WS': 0, 'D2R': 6, 'D1L': 4, 'RR': 4, 'SRR': 2}
+   C {'DT1': 3, 'MUL': 1, 'TL': 17, 'LKS': (5, 0), 'RKS': 1, 'AR': 51, 'AM': 0, 'DT2': 0, 'D1R': 20, 'WS': 2, 'D2R': 20, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+87 steel drum 2              ck=ok FB=5 PMS=4 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 5, 'MUL': 3, 'TL': 35, 'LKS': (5, 2), 'RKS': 1, 'AR': 26, 'AM': 0, 'DT2': 0, 'D1R': 16, 'WS': 0, 'D2R': 16, 'D1L': 0, 'RR': 3, 'SRR': 2}
+   C {'DT1': 14, 'MUL': 1, 'TL': 15, 'LKS': (0, 0), 'RKS': 0, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 25, 'WS': 0, 'D2R': 25, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+88 glockenspiel              ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 10, 'TL': 55, 'LKS': (0, 3), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 0, 'D2R': 16, 'D1L': 6, 'RR': 4, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 2, 'TL': 21, 'LKS': (0, 0), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 22, 'WS': 0, 'D2R': 22, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+89 marimba 1                 ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 2, 'TL': 32, 'LKS': (6, 6), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 33, 'WS': 1, 'D2R': 21, 'D1L': 6, 'RR': 7, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 1, 'TL': 10, 'LKS': (0, 0), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 14, 'WS': 0, 'D2R': 14, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+90 marimba 2                 ck=ok FB=5 PMS=4 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 0, 'MUL': 3, 'TL': 47, 'LKS': (5, 2), 'RKS': 2, 'AR': 47, 'AM': 0, 'DT2': 0, 'D1R': 29, 'WS': 0, 'D2R': 24, 'D1L': 0, 'RR': 3, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 1, 'TL': 8, 'LKS': (12, 10), 'RKS': 2, 'AR': 41, 'AM': 0, 'DT2': 0, 'D1R': 15, 'WS': 0, 'D2R': 15, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+91 vibraphone                ck=ok FB=0 PMS=4 AMS=2 VDT=0 V=0 S=0
+   M {'DT1': 10, 'MUL': 5, 'TL': 47, 'LKS': (9, 5), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 22, 'WS': 0, 'D2R': 0, 'D1L': 4, 'RR': 4, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 1, 'TL': 12, 'LKS': (0, 7), 'RKS': 2, 'AR': 63, 'AM': 1, 'DT2': 0, 'D1R': 11, 'WS': 0, 'D2R': 11, 'D1L': 0, 'RR': 4, 'SRR': 2}
+   NONZERO reserved: {17: 159, 18: 11, 19: 238} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+92 human chorus              ck=ok FB=0 PMS=4 AMS=0 VDT=21 V=1 S=0
+   M {'DT1': 9, 'MUL': 0, 'TL': 32, 'LKS': (0, 5), 'RKS': 1, 'AR': 33, 'AM': 1, 'DT2': 0, 'D1R': 20, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 3, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 2, 'TL': 20, 'LKS': (13, 0), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 109, 23: 5} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+93 human voice 1             ck=ok FB=0 PMS=3 AMS=0 VDT=24 V=1 S=0
+   M {'DT1': 9, 'MUL': 1, 'TL': 31, 'LKS': (7, 0), 'RKS': 1, 'AR': 21, 'AM': 1, 'DT2': 0, 'D1R': 24, 'WS': 0, 'D2R': 0, 'D1L': 1, 'RR': 3, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 2, 'TL': 19, 'LKS': (13, 0), 'RKS': 0, 'AR': 32, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 109, 23: 5} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+94 human voice 2             ck=ok FB=0 PMS=3 AMS=0 VDT=21 V=1 S=0
+   M {'DT1': 9, 'MUL': 0, 'TL': 17, 'LKS': (8, 0), 'RKS': 1, 'AR': 21, 'AM': 0, 'DT2': 0, 'D1R': 18, 'WS': 3, 'D2R': 0, 'D1L': 1, 'RR': 3, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 2, 'TL': 22, 'LKS': (12, 0), 'RKS': 0, 'AR': 27, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 7, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 109, 23: 5} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+95 whistle                   ck=ok FB=7 PMS=3 AMS=1 VDT=31 V=1 S=0
+   M {'DT1': 5, 'MUL': 1, 'TL': 71, 'LKS': (2, 1), 'RKS': 0, 'AR': 36, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 0, 'D2R': 0, 'D1L': 13, 'RR': 6, 'SRR': 3}
+   C {'DT1': 0, 'MUL': 2, 'TL': 13, 'LKS': (4, 9), 'RKS': 0, 'AR': 39, 'AM': 1, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 9, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46, 23: 3} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+96 ice block                 ck=ok FB=0 PMS=4 AMS=0 VDT=0 V=1 S=0
+   M {'DT1': 0, 'MUL': 5, 'TL': 45, 'LKS': (0, 1), 'RKS': 0, 'AR': 44, 'AM': 0, 'DT2': 0, 'D1R': 11, 'WS': 1, 'D2R': 11, 'D1L': 0, 'RR': 4, 'SRR': 2}
+   C {'DT1': 0, 'MUL': 4, 'TL': 21, 'LKS': (0, 0), 'RKS': 0, 'AR': 55, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 0, 'D2R': 23, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+97 musical saw               ck=ok FB=0 PMS=6 AMS=0 VDT=21 V=1 S=1
+   M {'DT1': 0, 'MUL': 3, 'TL': 52, 'LKS': (9, 0), 'RKS': 0, 'AR': 17, 'AM': 0, 'DT2': 0, 'D1R': 24, 'WS': 2, 'D2R': 0, 'D1L': 0, 'RR': 3, 'SRR': 1}
+   C {'DT1': 0, 'MUL': 1, 'TL': 16, 'LKS': (11, 0), 'RKS': 0, 'AR': 35, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 1, 'D2R': 0, 'D1L': 0, 'RR': 6, 'SRR': 4}
+   NONZERO reserved: {17: 159, 18: 11, 19: 238, 23: 4} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+98 music box                 ck=ok FB=0 PMS=3 AMS=0 VDT=0 V=0 S=0
+   M {'DT1': 2, 'MUL': 15, 'TL': 53, 'LKS': (0, 1), 'RKS': 2, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 50, 'WS': 0, 'D2R': 0, 'D1L': 7, 'RR': 8, 'SRR': 5}
+   C {'DT1': 0, 'MUL': 4, 'TL': 25, 'LKS': (0, 0), 'RKS': 1, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 23, 'WS': 0, 'D2R': 23, 'D1L': 0, 'RR': 5, 'SRR': 3}
+   NONZERO reserved: {17: 159, 18: 23, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}
+99 sine wave                 ck=ok FB=0 PMS=3 AMS=0 VDT=11 V=0 S=0
+   M {'DT1': 0, 'MUL': 1, 'TL': 127, 'LKS': (0, 0), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   C {'DT1': 0, 'MUL': 1, 'TL': 13, 'LKS': (11, 9), 'RKS': 0, 'AR': 63, 'AM': 0, 'DT2': 0, 'D1R': 1, 'WS': 0, 'D2R': 0, 'D1L': 0, 'RR': 8, 'SRR': 5}
+   NONZERO reserved: {17: 159, 18: 11, 19: 46} {'b15': 64, 'b16': 8, 'b20hi': 5, 'b21hi': 5}

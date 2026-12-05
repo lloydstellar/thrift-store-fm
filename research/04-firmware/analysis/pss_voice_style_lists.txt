@@ -1,0 +1,205 @@
+     PSS-480, PSS-580, PSS-680   PSS 780
+
+00   Synth Brass                 Piano 1
+01   Jazz Organ                  Piano 2
+02   Pipe Organ 1                Electric Piano 1
+03   Piano 1                     Electric Piano 2
+04   Harpsichord 1               Honky-tonk Piano
+05   Electric Piano 1            Toy Piano
+06   Celesta                     Reed Organ
+07   Vibraphone                  Pipe Organ 1
+08   Marimba 1                   Pipe Organ 2
+09   Steel Drum 1                Small Church Organ
+10   Violin 1                    Electronic Organ
+11   Cello                       Transistor Organ
+12   Jazz Guitar                 Tremolo Organ
+13   Rock Guitar 1               Jazz Organ
+14   Wood Bass 1                 Street Organ
+15   Trumpet                     Harpsichord 1
+16   Trombone                    Harpsichord 2
+17   Horn                        Funky Ciavi
+18   Soprano Sax                 Celesta
+19   Clarinet                    Glass Celesta
+20   Flute                       Accordion
+21   Oboe                        Bandoneon
+22   Harmonica                   Trumpet
+23   Whistle                     MuteTrumpet
+24   Music Box                   Wow Trumpet
+25   Honky-Tonk Piano            Electric Trumpet
+26   Toy Piano                   Horn
+27   Transistor Organ            Alpenhorn
+28   Tremolo Organ               Trombone
+29   Small Church Organ          Tuba
+30   Funky Clavi                 Brass Ensemble
+31   Accordion                   Soprano Sax
+32   Glockenspiel                Alto Sax
+33   Hawaiian Guitar             Tenor Sax
+34   Banjo                       Clarinet
+35   Bowed Bass                  Bass Clarinet
+36   Acoustic Guitar             Oboe
+37   Harp                        Bassoon
+38   Picked Bass                 Piccolo
+39   Slap Bass                   Flute
+40   Ukulele                     Panflute
+41   Strings                     Recorder
+42   Alpenhorn                   Ocarina
+43   Bagpipe                     Woodwind Ensemble
+44   Mute Trumpet                Bagpipe
+45   Tenor Sax                   Harmonica
+46   Jug                         Jug
+47   Panflute                    Kazoo
+48   Ice Block            Samba Whistle
+49   Reed Organ           Acoustic Guitar
+50   Electronic Organ     Classic Guitar
+51   Pipe Organ 2         Hawaiian Guitar
+52   Piano 2              Jazz Guitar
+53   Harpscichord 2       Rock Guitar 1
+54   Electric Piano 2     Rock Guitar 2
+55   Glass Celesta        Rock Guitar 3
+56   Bandoneon            Pedal Steel Guitar
+57   Street Organ         Tremolo Guitar
+58   Synth Bass           12-String Guitar
+59   Marimba 2            Electric Bass
+60   Steel Drum 2         Mute Bass
+61   Chimes               Picked Bass
+62   Tubular Bells        Slap Bass
+63   Hand Bell            Wood Bass 1
+64   Carillon             Wood Bass 2
+65   Synth Tom            Bowed Bass
+66   Timpani              Banjo
+67   Violin 2             Ukulele
+68   Rock Guitar 2        Mandolin
+69   Tremolo Guitar       Harp
+70   Rock Guitar 3        Sitar
+71   Pedal Steel Guitar   Shamisen
+72   12String Guitar      Jamisen
+73   Classic Guitar       Koto
+74   Mandolin             Violin 1
+75   Sitar                Violin 2
+76   Koto                 Ceilo
+77   Shamisen             Strings
+78   Jamisen              Synth Brass
+79   Mute Bass            Synth Bass
+80   Electric Bass        Synth Tom
+81   Wood Bass 2          Carillon
+82   Electric Trumpet     Chimes
+83   Wow Trumpet          Hand Bell
+84   Tuba                 Tubular Bells
+85   Alto Sax             Timpani
+86   Bass Clarinet        Steel Drum 1
+87   Bassoon              Steel Drum 2
+88   Recorder             Glockenspiel
+89   Ocarina              Marimba 1
+90   Piccolo              Marimba 2
+91   Samba Whistle        Vibraphone
+92   Brass Ensemble       Human Chorus
+93   Woodwind Ensemble    Human Voice 1
+94   Human Voice 1        Human Voice 2
+95   Human Voice 2        Whistle
+96   Human Chorus         Ice Block
+97   Kazoo                Musical Saw
+98   Musical Saw   Music Box
+99   Sine Wave     Sine Wave
+     PSS-480, PSS-580, PSS-680   PSS-780
+
+00   Rhythm & Blues 1            Rhythm & Blues 1
+01   Rhythm & Blues 2            Rhythm & Blues 2
+02   Slow Blues                  Rhythm & Blues 3
+03   Gospel                      R&B With Horns
+04   Disco                       Slow Blues 1
+05   Rap                         Slow Blues 2
+06   Safari                      Gospel
+07   Fusion 1                    Rap
+08   Fusion 2                    Blues Shuffle 1
+09   16Beat 1                    Blues Shuffle 2
+10   16Beat 2                    Motown Shuffle
+11   Techno Rock 1               Safari
+12   Techno Rock 2               Fusion 1
+13   Funk 1                      Fusion 2
+14   Funk 2                      Pop Ballad 1
+15   Funk 3                      Pop Ballad 2
+16   Funk 4                      Native Fantasy
+17   Rock’n’ Roll 1              New Age Ballad 1
+18   Rock’n’ Roll 2              New Age Ballad 2
+19   Rock’n’ Roll 3              Techno Groove
+20   Rock-a-Bailad               Techno Dance
+21   Hard Rock                   Techno Rock 1
+22   Heavy Metal                 Techno Rock 2
+23   Speed Metal                 Techno Funk
+24   Pop Rock 1                  Techno Latin
+25   Pop Rock 2                  Rock
+26   Rock Baroque                Rock Shuffle 1
+27   Christmas Rock              Rock Shuffle 2
+28   Oriental Rock               Rock-a-Ballad
+29   Brass Rock                  Hard Rock 1
+30   Swing Guitar                Hard Rock 2
+31   Swing Piano                 Heavy Metal
+32   Swing Organ                 Speed Metal
+33   Swing Vibraphone            Brass Rock
+34   Big Band 1                  Folk Rock
+35   Big Band 2                  Swing Guitar
+36   Big Band 3                  Swing Piano
+37   Big Band (Waltz)            Swing Organ
+38   Modern Jazz                 Swing Vibraphone
+39   Jazz Waltz                  Big Band 1
+40   5/4 Swing                   Big Band 2
+41   Jazz Ballad                 Big Band (Waltz)
+42   Shuffle                     Modern Jazz
+43   Boogie Woogie Piano 1       Jazz Waltz
+44   Boogie Woogie Piano 2       5/4 Swing
+45   Boogie Woogie Piano 3       Jazz Ballad 1
+46   Boogie Big Band 1           Jazz Ballad 2
+47   Boogie Big Band 2           Shuffle
+48   Dixieland Combo        Boogie Woogie 1
+49   Dixieland Banjo        Boogie Woogie 2
+50   Jazz Baroque           Boogie Woogie 3
+51   Bossa Nova 1           Dixieland Jazz
+52   Bossa Nova 2           Dixieland Banjo
+53   Samba 1                Jazz Baroque
+54   Samba 2                Bossa Nova 1
+55   Samba 3                Bossa Nova 2
+56   Salsa 1                Bossa Nova 3
+57   Salsa 2                Bossa Nova 4
+58   Salsa 3                Samba
+59   Tango                  Tango 1
+60   Habanera               Tango 2
+61   Mambo 1                Habanera
+62   Mambo 2                Mambo
+63   Mambo 3                Conga
+64   Rhumba                 Rhumba
+65   Cha-Cha-Cha            Cha-cha-cha
+66   Conga                  Merengue
+67   Merengue               Reggae 1
+68   Calypso 1              Reggae 2
+69   Calypso 2              Cuban
+70   Son Afro               Beguine
+71   Reggae                 Mariachi
+72   Cuban                  Folklore
+73   Beguine                March 1
+74   Island Folklore        March 2
+75   Mariachi               Majestic March
+76   Argentine Folklore     Fanfare
+77   March 1                Lullaby
+78   March 2                Baroque
+79   Majestic March         Baroque (Waltz)
+80   Fanfare                String Quartet
+81   Lullaby                Viennese Waltz
+82   Baroque                Minuet
+83   Baroque (Waltz)        Polka
+84   String Quartet         Bolero
+85   Viennese Waltz         Flamenco
+86   Polka                  Classical Guitar
+87   Bolero                 Ragtime Piano
+88   Flamenco               Rickety-Tick
+89   Classical Guitar       Country
+90   Ragtime Piano          Country Piano 1
+91   Country                Country Piano 2
+92   Country Piano          Country Steel Guitar
+93   Country Steel Guitar   Bluegrass
+94   Bluegrass              Circus Band
+95   Street Organ           Street Organ
+96   Hawaiian               Hawaiian
+97   Mandolin Band          Mandolin Band
+98   Chanson              Chanson
+99   Barbershop Quartet   Barbershop Quartet
+
