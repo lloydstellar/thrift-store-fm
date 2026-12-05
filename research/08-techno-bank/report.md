@@ -58,6 +58,16 @@ De schakelaars zijn nu ook per klank vastgelegd. `rev` en `por` zet de plugin bi
 
 Daarna zijn alle 100 klanken opnieuw op niveau gebracht volgens dezelfde regel als in de eerste ronde. Alle akkoordpieken liggen nu tussen -13,4 en -12,6 dBFS. De bank is gesorteerd op soort: bassen, stabs, plucks, bellen, percussie, leads, pads en texturen, en effecten.
 
-**Niet gebruikt, wel gevonden:** 35 gebruikersklanken voor de PSS-x80 zelf, als sysex in ons eigen formaat. Ze komen van Keri Ferenc, Alfonse (alfonsemusic.com), Lee Borell en Bobby Spasic. Geen van die verzamelingen noemt een licentie, dus ze staan niet in de bank. De kandidaten en de ruwe bestanden staan lokaal in `downloads/` (niet in git). Twee YMF281B-klanken uit emu2413 zijn ook weggelaten, omdat emu2413 ze zelf een reconstructie noemt en geen ROM-dump.
+**Gebruikersklanken voor de PSS-x80.** De agents vonden ook 35 klanken die mensen op de PSS-x80 zelf hebben gemaakt, als sysex in ons eigen formaat. Ze komen van Keri Ferenc, Alfonse (alfonsemusic.com), Lee Borell en Bobby Spasic. Geen van die verzamelingen noemt een licentie. Erik vindt dat geen bezwaar: het zijn eenvoudige voices van 32 bytes. Ze worden gebruikt met de maker in `source` en met een eigen naam. Twee YMF281B-klanken uit emu2413 blijven weg, omdat emu2413 ze zelf een reconstructie noemt en geen ROM-dump. De kandidaten en de ruwe bestanden staan lokaal in `downloads/` (niet in git).
+
+## Derde ronde
+
+Erik keurde ORCH HIT, MAJOR STAB en ATONAL HIT af (slots 20, 22 en 31). Hun plek is opgevuld met drie stabs uit die gebruikersklanken:
+
+- 20: CRUNCH STAB ("Crunchpiano" van Alfonse)
+- 22: RASP STAB (T1P03, voice 1, van Lee Borell)
+- 31: DIVE STAB ("Brassy Sweepdown" van Alfonse)
+
+"Orch Hit_2" van Keri Ferenc is bewust overgeslagen, omdat ORCH HIT net was afgekeurd. Alle drie zijn op niveau gebracht volgens dezelfde regel (akkoordpiek -13,0 tot -13,1 dBFS).
 
 Een bijvangst: 41 van die sysex-bestanden hebben nibbles boven 15 maar wel een kloppende checksum. `pss::voice::fromSysex` weigert die nu. Als er een sysex-import komt, kunnen we beter de lage 4 bits nemen.
