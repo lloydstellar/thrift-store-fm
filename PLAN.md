@@ -15,7 +15,7 @@ Bijgewerkt 5 december 2026. Gebaseerd op de zes onderzoeksrapporten in `research
 - **Interface:** ontwerp B ("Het paneel"), alle teksten in het Engels.
 - **Naam:** Thrift Store FM, fabrikant Lloyd Stellar. Geen "PSS-480" of "PortaSound" in de productnaam.
 - **Fabriekspresets** worden meegeleverd (3,2 KB voicedata uit de ROM, zoals Dexed dat met de DX7-presets doet).
-- **Drie banks** als tabbladen, standaard FACTORY: FACTORY (programma 0-99, de ROM), TECHNO/ELECTRO (100-199, 40 eigen klanken, zie `research/08-techno-bank/`) en USER (200-299). De USER-bank staat als JSON in de map met programmagegevens van de gebruiker (`Lloyd Stellar/Thrift Store FM/User Bank.json`) en is dus gedeeld tussen projecten. Lege plekken heten INIT. Program change kiest een plek in de bank die speelt.
+- **Drie banks** als tabbladen, standaard FACTORY: FACTORY (programma 0-99, de ROM), TECHNO/ELECTRO (100-199, 40 eigen klanken, zie `research/08-techno-bank/`) en USER (200-299). De USER-bank staat als JSON in `Lloyd Stellar/Thrift Store FM/User Bank.json` in de map met programmagegevens van de gebruiker (Windows `%APPDATA%`, macOS `~/Library/Application Support`, Linux `~/.config`) en is dus gedeeld tussen projecten. Lege plekken heten INIT. Program change kiest een plek in de bank die speelt.
 - **Uitgangsniveau:** vast +13 dB na de analoge trap, met een zachte knik vanaf -3 dBFS. Bij +13 dB piekt een akkoord van vier noten op een luide preset net onder 0 dBFS (Erik in Ableton; +18 dB was alleen met één toets goed). De VOLUME-knop staat standaard op 0 dB (-24 tot +12).
 
 ## Waar we staan

@@ -14,8 +14,11 @@ UserBank::UserBank()
 
 juce::File UserBank::file()
 {
-    return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
-        .getChildFile("Lloyd Stellar")
+    auto dir = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory);
+#if JUCE_MAC
+    dir = dir.getChildFile("Application Support"); // JUCE gives ~/Library on macOS
+#endif
+    return dir.getChildFile("Lloyd Stellar")
         .getChildFile("Thrift Store FM")
         .getChildFile("User Bank.json");
 }
