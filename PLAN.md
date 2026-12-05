@@ -16,6 +16,8 @@ Bijgewerkt 5 december 2026. Gebaseerd op de zes onderzoeksrapporten in `research
 - **Naam:** Thrift Store FM, fabrikant Lloyd Stellar. Geen "PSS-480" of "PortaSound" in de productnaam.
 - **Fabriekspresets** worden meegeleverd (3,2 KB voicedata uit de ROM, zoals Dexed dat met de DX7-presets doet).
 - **Drie banks** als tabbladen, standaard FACTORY: FACTORY (programma 0-99, de ROM), TECHNO/ELECTRO (100-199, 40 eigen klanken, zie `research/08-techno-bank/`) en USER (200-299). De USER-bank staat als JSON in `Lloyd Stellar/Thrift Store FM/User Bank.json` in de map met programmagegevens van de gebruiker (Windows `%APPDATA%`, macOS `~/Library/Application Support`, Linux `~/.config`) en is dus gedeeld tussen projecten. Lege plekken heten INIT. Program change kiest een plek in de bank die speelt.
+- **SUB** (niet op de PSS-480): een sinus 1 of 2 octaven onder elke noot, volgt per kanaal F-number/block en de envelope van de carrier, gemengd na de analoge trap. Knop SUB (OFF/−1/−2) en SUB LEVEL (−24 tot +6 dB, 0 dB = carrier op TL 13). Standaard aan (−1) bij de 19 bassen van TECHNO/ELECTRO, uit bij FACTORY.
+- **Vintage filter**: losse module achter de synth (na de +13 dB, vóór VOLUME), standaard uit, nooit door een voice gezet. Modellen: jc303 (TB-303 diode ladder, Wasp, MS-20; AGPL-3.0-or-later), Mz101 (SH-101/IR3109, AGPL-3.0, HPF toegevoegd als mix van de trappen) en HyperionMoog uit MoogLadders (Moog, Unlicense). Gekozen na onderzoek naar sst-filters, Faust, Open303, Vital, Odin 2, RobotBoy en lemus: jc303 is uit het schema afgeleid en tegen SPICE gecontroleerd en heeft dezelfde licentie. Draait 4x/2x overgesampled (intern ±176-192 kHz); OFF is een even lange vertraging, zodat de latency nooit verandert. Per model een compensatietabel voor het niveauverlies door resonantie, gemeten met sinussen.
 - **Uitgangsniveau:** vast +13 dB na de analoge trap, met een zachte knik vanaf -3 dBFS. Bij +13 dB piekt een akkoord van vier noten op een luide preset net onder 0 dBFS (Erik in Ableton; +18 dB was alleen met één toets goed). De VOLUME-knop staat standaard op 0 dB (-24 tot +12).
 
 ## Waar we staan
@@ -85,6 +87,8 @@ Nog open, voor fase 3: de schaal van de LFO-snelheid en -diepte, wat de reverb-v
 - Sysex importeren en exporteren (de code staat al in `Voice.cpp`), zodat klanken uitwisselbaar zijn met een echte PSS-480.
 - Keuze tussen "Authentiek" (12 stemmen, gedrag van mode 99) en "Uitgebreid" (meer stemmen, velocity-curve).
 - Windows-build op Eriks pc, macOS-build via de workflow, publieke repo.
+- macOS-installer: `packaging/macos/make-pkg.sh` maakt één ongesigneerde .pkg (VST3, AU, app, los te kiezen, ad-hoc gesigneerd); de workflow zet hem met `packaging/INSTALL.txt` en de handleiding in een zip. Nog niet getest op een Mac.
+- Handleiding (Engels): `docs/manual/manual.src.html`, gebouwd met `scripts/manual/build_manual.sh` (schermafbeeldingen, figuren uit echte renders, PDF via Chromium).
 
 ## Risico's
 

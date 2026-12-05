@@ -21,11 +21,14 @@ Lees eerst:
   - `TechnoBank.cpp`: de TECHNO/ELECTRO-bank, gegenereerd door `scripts/make_techno_bank.py` uit `research/08-techno-bank/patches.json`, niet met de hand bewerken. Na een wijziging: renderen (`pss480-render --bank techno`) en het niveau controleren, zie het rapport daar.
 - `src/plugin/`: JUCE-wrapper. Programma's 0-299 over drie banks (FACTORY, TECHNO/ELECTRO, USER).
   - `UserBank`: de USER-bank, 100 plekken als JSON in de map met programmagegevens van de gebruiker.
+  - `VintageFilter`: de filtermodule achter de synth (Moog, TB-303, SH-101, Wasp, MS-20), met code uit `third_party/` (zie `third_party/README.md`).
   - `PluginEditor`: de interface, ontwerp B uit `docs/ui-studies/` ("Het paneel"), getekend op 960 × 763 en geschaald met vaste verhouding.
   - `ui/Theme`: kleuren uit het logo en de lettertypen (Barlow, OFL, in `assets/fonts/`).
   - Logo, klavier-renders en lettertypen zitten als binaire data in de plugin.
 - `scripts/blender/render_keyboard.py`: rendert het vergeelde klavier naar `assets/keyboard/` (zie `research/07-keys/`).
-- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [program] [deep|save|banktest]` maakt een afbeelding van de editor zonder venster. `banktest` schrijft in de echte USER-bank: draai het met een tijdelijke `HOME`.
+- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [program] [deep|save|random|filteron|banktest|filtertest] [scale]` maakt een afbeelding van de editor zonder venster. `banktest` schrijft in de echte USER-bank: draai het met een tijdelijke `HOME`.
+- `docs/manual/`: de handleiding. Bewerk `manual.src.html`, en bouw met `scripts/manual/build_manual.sh` (maakt `manual.html`, de schermafbeeldingen en `Thrift Store FM Manual.pdf`). Draai dat opnieuw na elke wijziging aan de interface.
+- `packaging/`: `INSTALL.txt` en `macos/make-pkg.sh` (de .pkg-installer, gebruikt door de macOS-workflow).
 - `src/tools/render.cpp`: rendert presets naar WAV (`--bank techno` voor de tweede bank), handig voor A/B-vergelijkingen
 - `tests/test_core.cpp`: kerntests (stemming, presets, sysex)
 

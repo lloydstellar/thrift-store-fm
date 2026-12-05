@@ -42,13 +42,14 @@ h2 {
   font-size: 22pt;
   font-weight: 700;
   margin: 0 0 4mm;
-  padding-top: 2mm;
-  break-before: page;
+  padding-top: 4mm;
+  margin-top: 12mm;
+  border-top: 0.6pt solid var(--rule);
   break-after: avoid;
 }
 h2 .num { color: var(--orange); margin-right: 3mm; }
 h3 { font-size: 13pt; font-weight: 600; margin: 6mm 0 1.5mm; break-after: avoid; text-transform: uppercase; }
-p { margin: 0 0 3mm; }
+p { margin: 0 0 3mm; orphans: 3; widows: 3; }
 ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
 li { margin-bottom: 1mm; }
 strong { font-weight: 500; }
@@ -69,7 +70,7 @@ pre {
   break-inside: avoid;
 }
 .ui { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: 0.05em; }
-table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: auto; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: avoid; }
 th { text-align: left; font-weight: 600; font-size: 9.5pt; color: var(--dim); text-transform: uppercase; border-bottom: 1.2pt solid var(--ink); padding: 1.5mm 2mm 1.5mm 0; }
 td { border-bottom: 0.6pt solid var(--rule); padding: 1.6mm 2mm 1.6mm 0; vertical-align: top; }
 tr { break-inside: avoid; }
@@ -157,7 +158,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
   <div class="foot"><b>VERSION @VERSION@</b> &nbsp;·&nbsp; LLOYD STELLAR &nbsp;·&nbsp; FREE SOFTWARE, AGPL-3.0</div>
 </section>
 
-<h2 style="break-before: page">Contents</h2>
+<h2 style="break-before: page; border-top: none; margin-top: 0">Contents</h2>
 <ol class="toc">
   <li><a href="#welcome"><span>1</span>Welcome</a></li>
   <li><a href="#install"><span>2</span>Installing</a></li>
@@ -176,7 +177,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 </ol>
 
 <!-- ============================================================ -->
-<h2 id="welcome"><span class="num">1</span>Welcome</h2>
+<h2 id="welcome" style="break-before: page; border-top: none; margin-top: 0"><span class="num">1</span>Welcome</h2>
 
 <p>Thrift Store FM brings back the sound engine of the Yamaha PSS-480, a home keyboard from 1988 that you can still find in second-hand shops for the price of a pizza. Under its plastic case sits a small FM chip, the YM3420, with two operators per voice and twelve voices. It sounds raw, a bit metallic and very 8-bit. Legowelt liked it enough to give away a free sample pack of it.</p>
 
@@ -358,7 +359,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 
 <figure>
 <svg viewBox="0 0 720 220" width="720" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Barlow Condensed, sans-serif">
-  <line x1="40" y1="180" x2="700" y2="180" stroke="#d9dce5"/>
+  <line x1="40" y1="180" x2="710" y2="180" stroke="#d9dce5"/>
   <line x1="40" y1="30" x2="40" y2="180" stroke="#d9dce5"/>
   <text x="34" y="36" font-size="12" fill="#5d6478" text-anchor="end">full</text>
   <text x="34" y="184" font-size="12" fill="#5d6478" text-anchor="end">off</text>
@@ -366,16 +367,17 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
   <text x="60" y="212" font-size="13" font-weight="600" fill="#1b1e29" text-anchor="middle">KEY DOWN</text>
   <line x1="500" y1="20" x2="500" y2="196" stroke="#5d6478" stroke-dasharray="3 3"/>
   <text x="500" y="212" font-size="13" font-weight="600" fill="#1b1e29" text-anchor="middle">KEY UP</text>
-  <path d="M60,180 L110,32 L190,92 L500,128 L620,180" fill="none" stroke="#0077f5" stroke-width="2.4"/>
-  <path d="M500,128 L520,141 C560,150 610,165 690,176" fill="none" stroke="#cf731f" stroke-width="1.8" stroke-dasharray="5 4"/>
   <line x1="40" y1="92" x2="190" y2="92" stroke="#cf731f" stroke-dasharray="2 3"/>
-  <text x="85" y="78" font-size="14" font-weight="700" fill="#1b1e29" text-anchor="middle">ATTACK</text>
-  <text x="152" y="54" font-size="14" font-weight="700" fill="#1b1e29">DECAY 1</text>
-  <text x="46" y="88" font-size="12" font-weight="600" fill="#cf731f">SUSTAIN LEVEL</text>
-  <text x="345" y="102" font-size="14" font-weight="700" fill="#1b1e29" text-anchor="middle">DECAY 2</text>
-  <text x="345" y="118" font-size="12" fill="#5d6478" text-anchor="middle">while the key is held</text>
-  <text x="548" y="140" font-size="14" font-weight="700" fill="#1b1e29">RELEASE</text>
-  <text x="596" y="160" font-size="12" fill="#cf731f">SUSTAIN or REVERB: longer tail</text>
+  <path d="M500,128 L520,141 C560,150 610,165 690,176" fill="none" stroke="#cf731f" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <path d="M60,180 L110,32 L190,92 L500,128 L620,180" fill="none" stroke="#0077f5" stroke-width="2.4"/>
+  <text x="96" y="168" font-size="14" font-weight="700" fill="#1b1e29">ATTACK</text>
+  <text x="104" y="108" font-size="12" font-weight="600" fill="#cf731f">SUSTAIN LEVEL</text>
+  <text x="158" y="52" font-size="14" font-weight="700" fill="#1b1e29">DECAY 1</text>
+  <text x="345" y="80" font-size="14" font-weight="700" fill="#1b1e29" text-anchor="middle">DECAY 2</text>
+  <text x="345" y="95" font-size="12" fill="#5d6478" text-anchor="middle">while the key is held</text>
+  <text x="528" y="120" font-size="14" font-weight="700" fill="#1b1e29">RELEASE</text>
+  <text x="706" y="146" font-size="12" fill="#cf731f" text-anchor="end">SUSTAIN or REVERB:</text>
+  <text x="706" y="160" font-size="12" fill="#cf731f" text-anchor="end">a longer tail</text>
 </svg>
 <figcaption>The envelope of one operator. All rates run from 0 (slowest) to 63 (fastest); release from 0 to 15.</figcaption>
 </figure>
@@ -474,7 +476,37 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 <!-- ============================================================ -->
 <h2 id="filter"><span class="num">10</span>The filter module</h2>
 
-<!-- filter -->
+<p>The filter module is a separate unit after the synth, as if you plugged the keyboard into a hardware filter. The PSS-480 has no filter at all: FM makes its tone colour with MOD LEVEL and the envelopes. The module is here for the times you want the sweep and squelch of an analog synth on top of that.</p>
+
+<!-- shot:filter -->
+
+<p>The module is off by default. Voices never change it: when you pick another voice, the filter stays as it is, and saving a voice does not store it. Your DAW project remembers its settings.</p>
+
+<table>
+  <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td><span class="ui">TYPE</span></td><td>OFF, or one of five classic filter circuits. Click to choose. When TYPE is OFF, the other controls are greyed out and the sound passes untouched.</td></tr>
+  <tr><td><span class="ui">LPF</span> / <span class="ui">HPF</span></td><td>Lowpass takes away the highs above the cutoff, highpass takes away the lows below it.</td></tr>
+  <tr><td><span class="ui">CUTOFF</span></td><td>Where the filter starts working, from 20 Hz to 20 kHz. Drag left and right (or up and down); hold Shift for fine steps. Double-click to go back to 2 kHz.</td></tr>
+  <tr><td><span class="ui">RESONANCE</span></td><td>A peak at the cutoff. Turn it up for the vowel-like "wow" of a filter sweep. Near the top, most types start to whistle at the cutoff on their own (self-oscillation).</td></tr>
+</table>
+
+<h3>The five types</h3>
+<table>
+  <tr><th>Type</th><th>Circuit</th><th>Character</th></tr>
+  <tr><td><span class="ui">MOOG</span></td><td>Transistor ladder, four poles (24 dB per octave)</td><td>Round and warm. Resonance stays smooth.</td></tr>
+  <tr><td><span class="ui">TB-303</span></td><td>Diode ladder from the Roland TB-303</td><td>The acid filter: rubbery and squelchy. On the real 303, resonance thins out the bass; here the level is made up, so the peak is what you hear.</td></tr>
+  <tr><td><span class="ui">SH-101</span></td><td>Roland IR3109 chip with the SH-101's resonance circuit, four poles</td><td>Clean and strong, keeps its bass at high resonance, whistles easily.</td></tr>
+  <tr><td><span class="ui">WASP</span></td><td>EDP Wasp (1978): a two-pole filter built from cheap logic chips used as amplifiers</td><td>Gritty and nasal. Distorts when pushed.</td></tr>
+  <tr><td><span class="ui">MS-20</span></td><td>Korg35 two-pole filter from the early Korg MS-20</td><td>Aggressive. Screams at high resonance.</td></tr>
+</table>
+
+<p>The originals of the Moog, TB-303 and SH-101 filters have no highpass. Here their HPF is made from the same circuit: the outputs of its four stages are mixed into a highpass, with the resonance working as usual. The Wasp and MS-20 have a highpass of their own.</p>
+
+<p>These are not simple textbook filters. Each one simulates the real circuit, including how its transistors, diodes or chips distort, and runs at about 176 to 192 kHz inside to keep that clean. That costs CPU: the MS-20 the most, the Moog the least. It also means the filter reacts to how loud you play into it. A full chord drives it harder than a single note, as on the real hardware.</p>
+
+<div class="note"><p>The filter works on the sum of all notes, like a hardware filter after a keyboard, not on each note separately. It has no envelope of its own. For sweeps, automate CUTOFF in your DAW or turn it by hand.</p></div>
+
+<p>The circuit models come from three open-source projects: <a href="https://github.com/midilab/jc303">jc303</a> by David Lowenfels (TB-303, Wasp and MS-20), <a href="https://github.com/simozzer/Mz101">Mz101</a> by Simon Moscrop (SH-101) and <a href="https://github.com/ddiakopoulos/MoogLadders">MoogLadders</a> by Dimitri Diakopoulos (Moog).</p>
 
 <!-- ============================================================ -->
 <h2 id="midi"><span class="num">11</span>MIDI</h2>
@@ -538,6 +570,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
   <tr><td>FM engine</td><td>ymfm, Aaron Giles</td><td>BSD-3-Clause</td></tr>
   <tr><td>Plug-in framework</td><td>JUCE</td><td>AGPL-3.0</td></tr>
   <tr><td>Typeface</td><td>Barlow, Jeremy Tribby</td><td>SIL Open Font License</td></tr>
+  <tr><td>Filter models</td><td>jc303, David Lowenfels (TB-303, Wasp, MS-20); Mz101, Simon Moscrop (SH-101); MoogLadders, Dimitri Diakopoulos (Moog)</td><td>AGPL-3.0, Unlicense</td></tr>
   <tr><td>TECHNO/ELECTRO voices</td><td>Designed for this project from published FM recipes; translated instruments from SBTimbre by Jamie O'Connell (MIT), The Fat Man bank by K. Weston Phelan and George Sanger (MIT), the Furnace instrument library, and the YM2413/VRC7 ROM tables via emu2413 (MIT); PSS-x80 voices shared by Alfonse and Lee Borell</td><td>see the source</td></tr>
 </table>
 
