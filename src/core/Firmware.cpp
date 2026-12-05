@@ -3,22 +3,10 @@
 #include "Voice.h"
 
 #include <algorithm>
-#include <cmath>
 
 namespace pss
 {
 using namespace voice;
-
-namespace
-{
-// Velocity is a guess: the firmware adds a volume term to the carrier TL at
-// note-on (sub_CC54), but where that term comes from in mode 99 is not
-// traced yet. One TL step is 0.75 dB, so this spans about 23 dB.
-int velocityAttenuation(int velocity)
-{
-    return (127 - std::clamp(velocity, 1, 127)) >> 2;
-}
-} // namespace
 
 Firmware::Firmware(OpuChip& chip) : chip_(chip)
 {
@@ -30,8 +18,17 @@ void Firmware::reset()
 {
     ch_ = {};
     ageCounter_ = 0;
+    lastTarget_ = -1;
     for (int pair = 0; pair < OpuChip::kChannels / 2; ++pair)
         chip_.write(0x08, uint8_t(pair));
+
+    // LFO setup from the firmware's init routine ($C8B4); the chip model does
+    // not use these yet, see OpuChip.cpp
+    chip_.write(0x17, 0x0B);
+    chip_.write(0x17, 0x9F);
+    chip_.write(0x16, 0x2E);
+    chip_.write(0x1E, 0x02);
+
     setVoice(voice_);
 }
 
@@ -69,13 +66,16 @@ void Firmware::writeStatic(int ch)
         writeOp(0xC0, ch, op, b[kModWaveD2r + op]);
     }
     writeCh(0x20, ch, uint8_t((b[kFeedback] & 0x38) | 0x40));
-    writeRelease(ch, false);
+    writeRelease(ch, sustainActive() && !ch_[size_t(ch)].keyed);
 }
 
-void Firmware::writeRelease(int ch, bool sustained)
+// SUSTAIN (panel or CC64) swaps RR for the sustain release rate (sub_CA59):
+// on all channels when it is switched, and at every key-off. A note-on writes
+// the normal RR, but only for the carrier.
+void Firmware::writeRelease(int ch, bool sustained, int firstOp)
 {
     const auto& b = voice_.b;
-    for (int op = 0; op < 2; ++op)
+    for (int op = firstOp; op < 2; ++op)
     {
         const uint8_t d1lrr = b[kModD1lRr + op];
         const uint8_t rr = sustained ? (b[kModSrr + op] & 0x0F) : (d1lrr & 0x0F);
@@ -83,6 +83,8 @@ void Firmware::writeRelease(int ch, bool sustained)
     }
 }
 
+// sub_CC54: TL + key scaling, saturated; the carrier also gets the velocity
+// offset. Bit 7 is the chip's reverb flag, set by the REVERB button.
 void Firmware::writeLevels(int ch)
 {
     const auto& c = ch_[size_t(ch)];
@@ -91,9 +93,10 @@ void Firmware::writeLevels(int ch)
     const auto& b = voice_.b;
     const int mod = std::clamp((b[kModTl] & 0x7F) + keyScale(c.note, b[kModLks]), 0, 127);
     int car = std::clamp((b[kCarTl] & 0x7F) + keyScale(c.note, b[kCarLks]), 0, 127);
-    car = std::min(127, car + velocityAttenuation(c.velocity));
-    writeOp(0x60, ch, 0, uint8_t(mod));
-    writeOp(0x60, ch, 1, uint8_t(car));
+    car = std::min(127, car + rom::kVelocityAttenuation[std::clamp(c.velocity, 0, 127)]);
+    const uint8_t reverbBit = reverb_ ? 0x80 : 0;
+    writeOp(0x60, ch, 0, uint8_t(mod | reverbBit | (b[kModTl] & 0x80)));
+    writeOp(0x60, ch, 1, uint8_t(car | reverbBit | (b[kCarTl] & 0x80)));
 }
 
 void Firmware::writePitch(int ch)
@@ -101,7 +104,7 @@ void Firmware::writePitch(int ch)
     const auto& c = ch_[size_t(ch)];
     if (c.note < 0)
         return;
-    const int pitch = std::clamp(c.note * 32 + tuning_ + bendSteps_, 0, 127 * 32 + 31);
+    const int pitch = std::clamp(c.pitch + tuning_ + bendSteps_, 0, 127 * 32 + 31);
     int block = 0, fnum = 0;
     pitchToBlockFnum(pitch, block, fnum);
     const int hi = fnum >> 6;
@@ -110,7 +113,7 @@ void Firmware::writePitch(int ch)
     writeCh(0x38, ch, uint8_t((hi & 0x60) | (block << 2)));
 }
 
-// PMS/AMS are written only once the vibrato delay has run out (loop at $43B7)
+// PMS/AMS are written once the vibrato delay has run out (loop at $43B7)
 void Firmware::writeLfo(int ch, bool delayDone)
 {
     uint8_t data = 0;
@@ -122,15 +125,15 @@ void Firmware::writeLfo(int ch, bool delayDone)
     writeCh(0x18, ch, data);
 }
 
+// The lowest free channel, even if it is still releasing; with all 12 keyed,
+// the oldest note. Checked in the emulator for all presets: only preset 0
+// cycles through the channels instead, a firmware quirk we do not copy.
 int Firmware::allocate()
 {
-    // a free channel, the one released longest ago; otherwise the oldest note
-    int best = -1;
     for (int c = 0; c < OpuChip::kChannels; ++c)
-        if (!ch_[size_t(c)].keyed && (best < 0 || ch_[size_t(c)].age < ch_[size_t(best)].age))
-            best = c;
-    if (best >= 0)
-        return best;
+        if (!ch_[size_t(c)].keyed)
+            return c;
+    int best = -1;
     for (int c = 0; c < OpuChip::kChannels; ++c)
         if (best < 0 || ch_[size_t(c)].age < ch_[size_t(best)].age)
             best = c;
@@ -161,15 +164,19 @@ void Firmware::noteOn(int note, int velocity)
 
     ch.note = note;
     ch.velocity = velocity;
+    ch.target = note * 32;
+    // portamento glides from the previous note, also on a different channel
+    ch.pitch = (portamento_ && lastTarget_ >= 0) ? lastTarget_ : ch.target;
+    lastTarget_ = ch.target;
     ch.keyed = true;
     ch.age = ++ageCounter_;
-    ch.vibratoDelay = voice_.b[kVibratoDelay] & 0x7F;
+    // the delay counter is loaded with 2 x VDT ticks (sub_C93B)
+    ch.vibratoDelay = 2 * (voice_.b[kVibratoDelay] & 0x7F);
 
-    writeRelease(c, false);
+    writeRelease(c, false, 1);
     writeLevels(c);
     writePitch(c);
     writeLfo(c, ch.vibratoDelay == 0);
-    chip_.setChannelReverb(c, reverb_);
 
     if (retrigger)
         ch.pendingKeyOn = true;
@@ -202,7 +209,7 @@ void Firmware::allNotesOff()
             noteOff(ch_[size_t(c)].note);
 }
 
-void Firmware::afterSample()
+void Firmware::clockSample()
 {
     for (int c = 0; c < OpuChip::kChannels; ++c)
     {
@@ -214,15 +221,41 @@ void Firmware::afterSample()
             writeKeys(c);
         }
     }
+    if (++vibratoCounter_ >= kVibratoTickSamples)
+    {
+        vibratoCounter_ = 0;
+        vibratoTick();
+    }
+    if (++glideCounter_ >= kGlideTickSamples)
+    {
+        glideCounter_ = 0;
+        glideTick();
+    }
 }
 
-void Firmware::tick()
+void Firmware::vibratoTick()
 {
     for (int c = 0; c < OpuChip::kChannels; ++c)
     {
         auto& ch = ch_[size_t(c)];
         if (ch.vibratoDelay > 0 && --ch.vibratoDelay == 0)
             writeLfo(c, true);
+    }
+}
+
+// Portamento: linear in pitch, kGlideStep fine steps per update
+void Firmware::glideTick()
+{
+    for (int c = 0; c < OpuChip::kChannels; ++c)
+    {
+        auto& ch = ch_[size_t(c)];
+        if (ch.note < 0 || ch.pitch == ch.target)
+            continue;
+        if (ch.pitch < ch.target)
+            ch.pitch = std::min(ch.target, ch.pitch + kGlideStep);
+        else
+            ch.pitch = std::max(ch.target, ch.pitch - kGlideStep);
+        writePitch(c);
     }
 }
 
@@ -237,37 +270,47 @@ void Firmware::setVoice(const VoiceRecord& v)
     }
 }
 
+// CC1 / the VIBRATO button rewrite PMS/AMS on every channel right away
 void Firmware::setVibrato(bool on)
 {
     vibrato_ = on;
     for (int c = 0; c < OpuChip::kChannels; ++c)
-        if (ch_[size_t(c)].vibratoDelay == 0)
-            writeLfo(c, true);
+        writeLfo(c, true);
 }
 
 void Firmware::setSustain(bool on)
 {
     sustainPanel_ = on;
+    for (int c = 0; c < OpuChip::kChannels; ++c)
+        writeRelease(c, sustainActive());
 }
 
 void Firmware::setSustainController(bool on)
 {
     sustainCc_ = on;
+    for (int c = 0; c < OpuChip::kChannels; ++c)
+        writeRelease(c, sustainActive());
 }
 
 void Firmware::setReverb(bool on)
 {
     reverb_ = on;
     for (int c = 0; c < OpuChip::kChannels; ++c)
-        chip_.setChannelReverb(c, on);
+        writeLevels(c);
+}
+
+void Firmware::setPortamento(bool on)
+{
+    portamento_ = on;
 }
 
 void Firmware::setPitchBend(int value14)
 {
-    // mode 99 uses only the 7-bit MSB, and the result lands on the 1/32
-    // semitone grid of the F-number table
-    bend7_ = std::clamp(value14, 0, 16383) / 128 - 64;
-    const int steps = int(std::lround(bend7_ * bendRange_ * 32 / 64.0));
+    // mode 99 uses only the 7-bit MSB: (MSB - 64) x 6 fine steps at a range
+    // of 12, with MSB 127 counted as +64 so the top is exactly one octave
+    const int msb = std::clamp(value14, 0, 16383) >> 7;
+    bend7_ = (msb == 127) ? 64 : msb - 64;
+    const int steps = bend7_ * bendRange_ / 2;
     if (steps == bendSteps_)
         return;
     bendSteps_ = steps;
@@ -278,7 +321,12 @@ void Firmware::setPitchBend(int value14)
 void Firmware::setBendRange(int semitones)
 {
     bendRange_ = std::clamp(semitones, 0, 12);
-    setPitchBend((bend7_ + 64) * 128);
+    const int steps = bend7_ * bendRange_ / 2;
+    if (steps == bendSteps_)
+        return;
+    bendSteps_ = steps;
+    for (int c = 0; c < OpuChip::kChannels; ++c)
+        writePitch(c);
 }
 
 void Firmware::setTuning(int steps)

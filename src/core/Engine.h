@@ -39,7 +39,5 @@ private:
     AnalogStage analog_;
     Resampler resampler_;
     double hostRate_ = 48000.0;
-    int tickPeriod_ = 573;
-    int tickCounter_ = 0;
 };
 } // namespace pss

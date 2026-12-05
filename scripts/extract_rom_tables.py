@@ -8,6 +8,7 @@ src/core/RomData.cpp with:
   - the 100 preset voices (32 bytes each, same layout as the sysex voice record)
   - the two level key scaling tables (16 curves x 32 signed bytes)
   - the F-number table (12 semitones x 32 fine steps)
+  - the mode 99 velocity table (velocity -> carrier TL offset)
 
 Offsets come from research/04-firmware/report.md and were checked against the
 disassembly (sub_4256 for the pitch table, sub_CBA1 for key scaling).
@@ -22,6 +23,8 @@ VOICE_TABLE = 0x0EACB   # bank 3, CPU $6ACB
 FNUM_POINTER = 0x0A07B  # bank 2, CPU $607B, little-endian pointer to the F-number table
 LKS_LO_POINTER = 0x04B9D  # fixed bank, CPU $CB9D
 LKS_HI_POINTER = 0x04B9F  # fixed bank, CPU $CB9F
+VIBSUS_TABLE = 0x0C956  # bank 3, CPU $4956: default VIBRATO (bit 7) / SUSTAIN (bit 6) per preset (sub_C870)
+VELOCITY_TABLE = 0x0B890  # bank 2, CPU $7890: TL offset per MIDI velocity, found with research/04-firmware/tools/fwemu.py
 
 # Voice names from the owner's manual (panel drawing; 68/70 per the panel, the
 # spec list says "Rock Guitar 2/3" there).
@@ -48,13 +51,6 @@ NAMES = [
     "Human Voice 2", "Human Chorus", "Kazoo", "Musical Saw", "Sine Wave",
 ]
 
-# Default VIBRATO / SUSTAIN state per preset. In the ROM table these bits are
-# always 0; the panel defaults come from elsewhere in the firmware. These lists
-# come from real bulk dumps (Ctrlr panel by Martin Tarenskeen) and match the
-# owner's manual where it mentions them.
-VIBRATO_ON = {0, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 33, 35, 41, 42, 44,
-              45, 48, 50, 67, 75, 82, 83, 84, 85, 86, 87, 90, 92, 93, 94, 95, 96, 97, 98}
-SUSTAIN_ON = {37, 61, 62, 64, 75, 98}
 
 
 def bank_window(cpu_addr, bank):
@@ -69,8 +65,11 @@ def main():
         sys.exit(f"unexpected ROM (sha1 {sha1}); expected XE418C0 {EXPECTED_SHA1}")
 
     voices = [bytearray(rom[VOICE_TABLE + 32 * v: VOICE_TABLE + 32 * (v + 1)]) for v in range(100)]
+    # the ROM voice records have byte 23 (V/S) cleared; the panel defaults
+    # live in a separate table
     for v in range(100):
-        voices[v][23] = (0x80 if v in VIBRATO_ON else 0) | (0x40 if v in SUSTAIN_ON else 0)
+        voices[v][23] = rom[VIBSUS_TABLE + v] & 0xC0
+    velocity = list(rom[VELOCITY_TABLE:VELOCITY_TABLE + 128])
 
     fnum_addr = struct.unpack_from("<H", rom, FNUM_POINTER)[0]
     fnums = struct.unpack_from("<384H", rom, bank_window(fnum_addr, 2))
@@ -102,6 +101,11 @@ def main():
     out.append("const uint16_t kFnumTable[384] = {")
     for s in range(12):
         out.append("    " + ", ".join(str(x) for x in fnums[s * 32:(s + 1) * 32]) + ",")
+    out.append("};")
+    out.append("")
+    out.append("const uint8_t kVelocityAttenuation[128] = {")
+    for i in range(0, 128, 16):
+        out.append("    " + ", ".join(str(x) for x in velocity[i:i + 16]) + ",")
     out.append("};")
     for name, table in (("kLksLow", lks_lo), ("kLksHigh", lks_hi)):
         out.append("")

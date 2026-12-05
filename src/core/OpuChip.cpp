@@ -5,7 +5,12 @@
 //   08          -xxxx--- key on: bits 3/4 = even channel of the pair,
 //                        bits 5/6 = odd channel of the pair
 //               -----xxx pair (channel >> 1)
-//   0A-0F       unknown system registers (written at init, ignored here)
+//   0A-0B       timer period (0A bits 7-6 select one of four timers)
+//   0C-0F       timer control / acknowledge (not modelled)
+//   10-15       written as 0x05 at init, function unknown
+//   16, 17, 1E  LFO: 16 = rate, 17 = depth (bit 7: 1 = PM, 0 = AM),
+//               1E = waveform; the firmware writes 2E, 0B/9F and 02 once.
+//               Stored but not used yet: the rate scale is unknown.
 //
 //   Channel registers, address = base + (channel >> 1), data bit 7 selects
 //   the odd channel of the pair:
@@ -22,7 +27,8 @@
 //   carrier slot = modulator slot + 8:
 //   40-5F       xxxx---- DT1 (bit 7 = sign)
 //               ----xxxx multiple
-//   60-7F       -xxxxxxx total level
+//   60-7F       x------- reverb (set by the REVERB button on both operators)
+//               -xxxxxxx total level
 //   80-9F       xx------ rate key scaling
 //               --xxxxxx attack rate
 //   A0-BF       x------- AM enable
@@ -70,7 +76,6 @@ public:
     static constexpr uint32_t CH_FHI = 0x120;
     static constexpr uint32_t CH_FLO = 0x130;
     static constexpr uint32_t CH_BLK = 0x140;
-    static constexpr uint32_t CH_REVERB = 0x150;
     static constexpr uint32_t KEYON_INTERNAL = 0x1f0; // data: channel | opmask << 4
 
     opu_registers()
@@ -193,7 +198,6 @@ public:
     uint32_t ch_output_3(uint32_t) const { return 0; }
     uint32_t ch_feedback(uint32_t choffs) const { return byte(CH_FB, 3, 3, choffs); }
     uint32_t ch_algorithm(uint32_t) const { return 0; } // one fixed algorithm: op1 -> op2
-    uint32_t ch_reverb(uint32_t choffs) const { return byte(CH_REVERB, 0, 1, choffs); }
     uint32_t ch_lfo_pm_sens(uint32_t choffs) const { return byte(CH_LFO, 4, 3, choffs); }
     uint32_t ch_lfo_am_sens(uint32_t choffs) const { return byte(CH_LFO, 0, 2, choffs); }
     uint32_t ch_block(uint32_t choffs) const { return byte(CH_BLK, 2, 3, choffs); }
@@ -206,6 +210,7 @@ public:
     uint32_t op_detune(uint32_t opoffs) const { return byte(0x40, 4, 4, opoffs); }
     uint32_t op_multiple(uint32_t opoffs) const { return byte(0x40, 0, 4, opoffs); }
     uint32_t op_total_level(uint32_t opoffs) const { return byte(0x60, 0, 7, opoffs); }
+    uint32_t op_reverb(uint32_t opoffs) const { return byte(0x60, 7, 1, opoffs); }
     uint32_t op_ksr(uint32_t opoffs) const { return byte(0x80, 6, 2, opoffs); }
     uint32_t op_attack_rate(uint32_t opoffs) const { return byte(0x80, 0, 6, opoffs); }
     uint32_t op_lfo_am_enable(uint32_t opoffs) const { return byte(0xa0, 7, 1, opoffs); }
@@ -267,7 +272,9 @@ public:
         cache.eg_rate[EG_DECAY] = effective_rate(op_decay_rate(opoffs), ksrval);
         cache.eg_rate[EG_SUSTAIN] = effective_rate(op_sustain_rate(opoffs), ksrval);
         cache.eg_rate[EG_RELEASE] = effective_rate(op_release_rate(opoffs) * 4 + 2, ksrval);
-        cache.eg_rate[EG_REVERB] = ch_reverb(choffs) ? 5 * 4 : cache.eg_rate[EG_RELEASE];
+        // REVERB: like ymfm's OPQ, the release switches to a slow rate once it
+        // passes -18 dB; the rate itself is a guess
+        cache.eg_rate[EG_REVERB] = op_reverb(opoffs) ? 5 * 4 : cache.eg_rate[EG_RELEASE];
         cache.eg_shift = 0;
     }
 
@@ -354,6 +361,8 @@ double OpuChip::sampleRate() const
 void OpuChip::write(uint8_t reg, uint8_t data)
 {
     using regs = ymfm::opu_registers;
+    if (onWrite)
+        onWrite(reg, data);
     if (reg == 0x08)
     {
         // one write keys both channels of a pair
@@ -384,11 +393,5 @@ void OpuChip::setLfoRateHz(double hz)
 {
     impl->fm.regs().set_lfo_rate(hz, sampleRate());
     impl->fm.invalidate_caches();
-}
-
-void OpuChip::setChannelReverb(int channel, bool on)
-{
-    if (channel >= 0 && channel < kChannels)
-        impl->fm.write(uint16_t(ymfm::opu_registers::CH_REVERB + channel), on ? 1 : 0);
 }
 } // namespace pss

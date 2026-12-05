@@ -22,6 +22,9 @@ extern const char* const kPresetNames[kNumPresets];
 // F-number for each semitone (C..B) in 32 fine steps of about 3.1 cents.
 extern const uint16_t kFnumTable[384];
 
+// Mode 99: TL steps added to the carrier per MIDI velocity (0..127).
+extern const uint8_t kVelocityAttenuation[128];
+
 // Level key scaling: signed TL offsets. kLksLow is used for notes 24..59,
 // kLksHigh for notes 60 and up (see Firmware::keyScale).
 extern const int8_t kLksLow[16][32];

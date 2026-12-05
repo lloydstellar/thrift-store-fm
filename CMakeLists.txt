@@ -46,6 +46,9 @@ if(PSS_BUILD_TESTS)
     add_executable(pss480-render src/tools/render.cpp src/tools/WavWriter.cpp)
     target_link_libraries(pss480-render PRIVATE pss_core)
 
+    add_executable(pss480-regtrace src/tools/regtrace.cpp)
+    target_link_libraries(pss480-regtrace PRIVATE pss_core)
+
     add_executable(pss_tests tests/test_core.cpp)
     target_link_libraries(pss_tests PRIVATE pss_core)
     add_test(NAME core COMMAND pss_tests)

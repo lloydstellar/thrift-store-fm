@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 
 namespace pss
@@ -31,9 +32,11 @@ public:
     // Generate n mono samples of the summed FM output, saturated to 16 bits.
     void generate(int32_t* out, int n);
 
-    // Model controls without a known chip register.
+    // The LFO rate register's scale is unknown, so the rate is set directly.
     void setLfoRateHz(double hz);
-    void setChannelReverb(int channel, bool on);
+
+    // Optional hook that sees every register write (for tests and tools).
+    std::function<void(uint8_t reg, uint8_t data)> onWrite;
 
 private:
     struct Impl;

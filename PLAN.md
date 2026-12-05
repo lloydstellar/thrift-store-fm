@@ -51,15 +51,16 @@ De firmwarelaag is opnieuw geschreven in C++ op basis van de disassembly. De ori
 - pluginval strictness 10 zonder fouten (VST3, Linux).
 - Render-tool: `pss480-render --all --out-dir <map>`.
 
-### Fase 2: firmware verder ontleden
-Doel: de gokken uit `docs/opu-model.md` vervangen door wat de firmware echt doet.
-- De volumeterm bij note-on (`sub_CC54`): hoe velocity en MELODY VOL in de carrier-TL komen.
-- De timer van de firmware: hoe lang één eenheid vibratodelay duurt.
-- Wat REVERB en PORTAMENTO in registers doen.
-- Waar registers `0x0A`-`0x0F` voor dienen (mogelijk LFO-snelheid of uitgangsniveaus).
-- Welk veld de DECAY-schuif op het paneel aanpast.
+### Fase 2: firmware verder ontleden (klaar)
+De originele firmware draait nu in een emulator (`research/04-firmware/tools/fwemu.py`), en `compare_firmware.py` legt onze firmwarelaag ernaast. Presets 1-99 komen register voor register overeen. Opgelost:
+- velocity (ROM-tabel), MELODY VOL, pitch bend (±12, alleen de MSB), vibratovertraging (26 ms per eenheid);
+- REVERB is bit 7 van het TL-register: een functie van de chip zelf;
+- SUSTAIN/CC64 en VIBRATO/CC1 werken direct op alle kanalen;
+- portamento (per noot, vanaf de vorige noot);
+- stemtoewijzing: laagste vrije kanaal;
+- registers `0x0A`-`0x0F` zijn timers; `0x16`/`0x17`/`0x1E` zijn de LFO.
 
-Gereedschap: de disassembler van agent 4 (`research/04-firmware/tools/dis65c02.py`). Als dat vastloopt, de MAME-driver `ympsr16` lokaal zo ver aanvullen dat de firmware draait, en alle schrijfacties naar `$0200-$02FF` loggen.
+Nog open, voor fase 3: de schaal van de LFO-snelheid en -diepte, wat de reverb-vlag in de chip precies doet, en de portamentosnelheden 1, 2, 4 en 5. Details in `docs/opu-model.md`.
 
 ### Fase 3: kalibreren tegen de PS-48 samplepack
 - Erik koopt de pack en zet hem in `reference/ps48/`.

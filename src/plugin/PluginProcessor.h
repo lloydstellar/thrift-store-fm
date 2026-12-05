@@ -72,7 +72,7 @@ private:
     // last parameter values the processor has acted on
     int lastVoice_ = -1;
     std::array<int, kNumPanel> lastPanel_ {};
-    int lastVibrato_ = -1, lastSustain_ = -1, lastReverb_ = -1, lastBend_ = -1, lastTuning_ = 999, lastAnalog_ = -1;
+    int lastVibrato_ = -1, lastSustain_ = -1, lastReverb_ = -1, lastPortamento_ = -1, lastBend_ = -1, lastTuning_ = 999, lastAnalog_ = -1;
 
     // values to push into the parameters on the message thread
     std::atomic<int> pendingVoice_ { -1 };

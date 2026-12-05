@@ -120,6 +120,57 @@ void testSysexRoundTrip()
     }
 }
 
+void testVelocityTable()
+{
+    // values read from the firmware running in the emulator (mode 99)
+    CHECK(pss::rom::kVelocityAttenuation[127] == 0, "vel 127");
+    CHECK(pss::rom::kVelocityAttenuation[100] == 3, "vel 100");
+    CHECK(pss::rom::kVelocityAttenuation[64] == 8, "vel 64");
+    CHECK(pss::rom::kVelocityAttenuation[1] == 31, "vel 1");
+}
+
+void testBendOctave()
+{
+    // MSB 127 is exactly one octave up at the hardware range of 12
+    pss::Engine e;
+    e.prepare(48000.0);
+    e.setAnalogStage(false);
+    e.firmware().setVoice(pss::rom::kPresets[99]);
+    e.handleMidi(0xE0, 0x7F, 0x7F);
+    auto x = renderNote(e, 69, 1.0, 48000.0);
+    std::vector<float> tail(x.begin() + x.size() / 4, x.end());
+    const double f = measureFrequency(tail, 48000.0);
+    CHECK(std::abs(f - 880.0) < 1.0, "bend max -> %.3f Hz", f);
+}
+
+void testAllocation()
+{
+    // lowest free channel; a chord fills the gap left by a released note
+    pss::OpuChip chip;
+    std::vector<int> keyed;
+    uint8_t state[6] = {};
+    chip.onWrite = [&](uint8_t reg, uint8_t data)
+    {
+        if (reg != 0x08)
+            return;
+        const int pair = data & 7;
+        if ((data & 0x18) && !(state[pair] & 0x18))
+            keyed.push_back(pair * 2);
+        if ((data & 0x60) && !(state[pair] & 0x60))
+            keyed.push_back(pair * 2 + 1);
+        state[pair] = data & 0x78;
+    };
+    pss::Firmware fw(chip);
+    fw.noteOn(60, 100);
+    fw.noteOn(62, 100);
+    fw.noteOn(64, 100);
+    fw.noteOff(62);
+    fw.noteOn(65, 100);
+    fw.noteOn(67, 100);
+    const std::vector<int> expect { 0, 1, 2, 1, 3 };
+    CHECK(keyed == expect, "allocation order");
+}
+
 void testPolyphony()
 {
     // 13 notes: the 13th steals the oldest, so the first note stops
@@ -147,6 +198,9 @@ int main()
     testAllPresetsSound();
     testSysexRoundTrip();
     testPolyphony();
+    testVelocityTable();
+    testBendOctave();
+    testAllocation();
     if (failures == 0)
         std::printf("all tests passed\n");
     return failures == 0 ? 0 : 1;

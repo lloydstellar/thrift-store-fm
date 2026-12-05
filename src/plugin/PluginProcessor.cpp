@@ -70,7 +70,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createLayou
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "vibrato", 1 }, "Vibrato", vibratoDefault(init)));
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "sustain", 1 }, "Sustain", sustainDefault(init)));
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "reverb", 1 }, "Reverb", false));
-    addInt("bendRange", "Pitch Bend Range", 0, 12, 2);
+    layout.add(std::make_unique<AudioParameterBool>(ParameterID { "portamento", 1 }, "Portamento", false));
+    addInt("bendRange", "Pitch Bend Range", 0, 12, 12);
     addInt("tuning", "Tuning", -16, 16, 0);
     layout.add(std::make_unique<AudioParameterBool>(ParameterID { "analog", 1 }, "Analog Output Stage", true));
     layout.add(std::make_unique<AudioParameterFloat>(ParameterID { "gain", 1 }, "Output Gain",
@@ -156,7 +157,7 @@ void PluginProcessor::syncParameters()
             lastVoice_ = paramInt(voiceParam_);
             for (int p = 0; p < kNumPanel; ++p)
                 lastPanel_[size_t(p)] = paramInt(panelParams_[size_t(p)]);
-            lastVibrato_ = lastSustain_ = lastReverb_ = lastBend_ = lastAnalog_ = -1;
+            lastVibrato_ = lastSustain_ = lastReverb_ = lastPortamento_ = lastBend_ = lastAnalog_ = -1;
             lastTuning_ = 999;
         }
     }
@@ -195,6 +196,8 @@ void PluginProcessor::syncParameters()
         fw.setSustain((lastSustain_ = x) != 0);
     if (const int x = paramInt(params.getParameter("reverb")); x != lastReverb_)
         fw.setReverb((lastReverb_ = x) != 0);
+    if (const int x = paramInt(params.getParameter("portamento")); x != lastPortamento_)
+        fw.setPortamento((lastPortamento_ = x) != 0);
     if (const int x = paramInt(params.getParameter("bendRange")); x != lastBend_)
         fw.setBendRange(lastBend_ = x);
     if (const int x = paramInt(params.getParameter("tuning")); x != lastTuning_)

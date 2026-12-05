@@ -12,10 +12,8 @@ Engine::Engine()
 void Engine::prepare(double hostRate)
 {
     hostRate_ = hostRate;
-    tickPeriod_ = int(std::lround(chip_.sampleRate() / Firmware::kTickHz));
     analog_.prepare(chip_.sampleRate());
     resampler_.setup(chip_.sampleRate(), hostRate_);
-    tickCounter_ = 0;
 }
 
 void Engine::reset()
@@ -61,14 +59,9 @@ void Engine::handleMidi(uint8_t status, uint8_t data1, uint8_t data2)
 
 float Engine::nextChipSample()
 {
-    if (++tickCounter_ >= tickPeriod_)
-    {
-        tickCounter_ = 0;
-        firmware_.tick();
-    }
     int32_t raw = 0;
     chip_.generate(&raw, 1);
-    firmware_.afterSample();
+    firmware_.clockSample();
     return analog_.process(float(raw) / 32768.0f);
 }
 
