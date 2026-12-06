@@ -58,7 +58,7 @@ Versie in `CMakeLists.txt` (`project(... VERSION x.y.z)`); daarna de handleiding
 
 - Linux: `scripts/package-linux.sh` (Docker, Ubuntu 22.04, dus glibc 2.35) maakt `dist/Thrift-Store-FM-<versie>-Linux-x86_64.tar.gz`.
 - macOS: de workflow "macOS build" met de hand starten (`gh workflow run macos.yml`), daarna `gh run download`. Geeft `Thrift-Store-FM-<versie>-macOS.zip` met de .pkg.
-- Windows: op Eriks pc, `.\scripts\build-windows.ps1 -Package` (zie `docs/BUILD_WINDOWS.md`).
+- Windows: de workflow "Windows build" met de hand starten (`gh workflow run windows.yml`), of op Eriks pc `.\scripts\build-windows.ps1 -Package` (zie `docs/BUILD_WINDOWS.md`). Sinds de repo publiek is kosten Actions-minuten niets; Erik vroeg bij 1.0.0 om de Windows-zip via GitHub te bouwen.
 
 `packaging/THIRD-PARTY-NOTICES.txt` komt uit `scripts/make_notices.py`; draai dat opnieuw bij een nieuwe JUCE-versie of nieuwe code van derden. Downloads staan op lloydstellar.nl, de broncode op GitHub (publiek). Commits als `Lloyd Stellar <342993767+lloydstellar@users.noreply.github.com>`.
 

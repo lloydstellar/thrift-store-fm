@@ -1,0 +1,31 @@
+# Windows build and package. Manual only, like the macOS workflow. Day-to-day
+# Windows builds happen on Erik's own PC (docs/BUILD_WINDOWS.md); this one makes
+# the release zip with the same script.
+name: Windows build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build, test and package
+        shell: pwsh
+        run: .\scripts\build-windows.ps1 -Package
+
+      - name: Validate VST3
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pluginval
+          $vst3 = Get-ChildItem -Directory -Recurse dist -Filter "Thrift Store FM.vst3" | Select-Object -First 1
+          .\pluginval\pluginval.exe --strictness-level 10 --validate-in-process --output-dir pluginval-log $vst3.FullName
+          if ($LASTEXITCODE -ne 0) { throw "pluginval failed" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thrift-store-fm-windows
+          path: dist/Thrift-Store-FM-*-Windows.zip
