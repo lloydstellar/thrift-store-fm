@@ -33,8 +33,15 @@ while [ $# -gt 0 ]; do
     # an unsigned release
     codesign --force --deep --sign - "$root/$(basename "$bundle")"
     # keep the installer from "relocating" to an older copy elsewhere on disk
+    # (pkgbuild may list no bundle at all, for the VST3 for example; then
+    # there is nothing to relocate)
     pkgbuild --analyze --root "$root" "$WORK/$id.plist"
-    /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$WORK/$id.plist"
+    i=0
+    while /usr/libexec/PlistBuddy -c "Print :$i" "$WORK/$id.plist" > /dev/null 2>&1; do
+        /usr/libexec/PlistBuddy -c "Delete :$i:BundleIsRelocatable" "$WORK/$id.plist" > /dev/null 2>&1 || true
+        /usr/libexec/PlistBuddy -c "Add :$i:BundleIsRelocatable bool false" "$WORK/$id.plist"
+        i=$((i + 1))
+    done
     pkgbuild --root "$root" --component-plist "$WORK/$id.plist" \
         --identifier "com.lloydstellar.thriftstorefm.$id" --version "$VERSION" \
         --install-location "$dest" "$WORK/$id.pkg"
