@@ -31,10 +31,12 @@ jobs:
       - name: Package
         run: |
           VERSION=$(sed -n 's/^project(ThriftStoreFM VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
-          packaging/macos/make-pkg.sh build/ThriftStoreFM_artefacts/Release "$VERSION" dist
-          cp packaging/INSTALL.txt "docs/manual/Thrift Store FM Manual.pdf" dist/
+          DIR="dist/Thrift Store FM $VERSION"
+          packaging/macos/make-pkg.sh build/ThriftStoreFM_artefacts/Release "$VERSION" "$DIR"
+          cp packaging/INSTALL.txt packaging/THIRD-PARTY-NOTICES.txt "docs/manual/Thrift Store FM Manual.pdf" "$DIR/"
+          cp LICENSE "$DIR/LICENSE.txt"
           cd dist
-          zip -r "$GITHUB_WORKSPACE/Thrift-Store-FM-$VERSION-macOS.zip" .
+          zip -r -X "$GITHUB_WORKSPACE/Thrift-Store-FM-$VERSION-macOS.zip" "Thrift Store FM $VERSION"
 
       - uses: actions/upload-artifact@v4
         with:

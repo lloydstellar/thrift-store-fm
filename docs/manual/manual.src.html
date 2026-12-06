@@ -196,7 +196,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 <h2 id="install"><span class="num">2</span>Installing</h2>
 
 <h3>macOS</h3>
-<p>Download <code>Thrift-Store-FM-&lt;version&gt;-macOS.zip</code> from the release page and double-click it. You get the installer <code>Thrift-Store-FM-&lt;version&gt;-macOS.pkg</code>, a text file with these instructions and this manual.</p>
+<p>All downloads are on <a href="https://lloydstellar.nl">lloydstellar.nl</a>. Download <code>Thrift-Store-FM-&lt;version&gt;-macOS.zip</code> and double-click it. You get the installer <code>Thrift-Store-FM-&lt;version&gt;-macOS.pkg</code>, a text file with these instructions and this manual.</p>
 
 <div class="note">
 <p><strong>The installer is not signed by Apple.</strong> Signing and notarizing costs a yearly fee, and Thrift Store FM is free. macOS blocks unsigned installers the first time you open them. You can allow it once, as described below. From macOS 15 (Sequoia) on, the old trick of right-clicking and choosing Open no longer works.</p>
@@ -210,7 +210,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
   <li>The installer starts. Click through it. Under <span class="ui">CUSTOMISE</span> you can leave out the VST3, the Audio Unit or the standalone app.</li>
 </ol>
 
-<p>If you prefer Terminal: the command below removes the "downloaded from the internet" mark from the installer. After that, a double-click opens it without a warning. Only do this with a file from the official release page.</p>
+<p>If you prefer Terminal: the command below removes the "downloaded from the internet" mark from the installer. After that, a double-click opens it without a warning. Only do this with a file from lloydstellar.nl.</p>
 <pre>xattr -d com.apple.quarantine ~/Downloads/Thrift-Store-FM-*-macOS.pkg</pre>
 
 <table>
@@ -223,10 +223,10 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 <p>Then let your DAW look for new plug-ins. In Ableton Live: <span class="ui">SETTINGS › PLUG-INS</span>, switch on <span class="ui">USE AUDIO UNITS</span> or <span class="ui">USE VST3 PLUG-IN SYSTEM FOLDERS</span> and click <span class="ui">RESCAN</span>. In Logic Pro the synth appears under <span class="ui">AU INSTRUMENTS › LLOYD STELLAR</span>; if it does not, restart the Mac once. To uninstall, delete the three files in the table.</p>
 
 <h3>Windows</h3>
-<p>Copy the folder <code>Thrift Store FM.vst3</code> to <code>C:\Program Files\Common Files\VST3</code> and rescan plug-ins in your DAW. If Windows warns about an unknown publisher when you start the standalone app, click <span class="ui">MORE INFO</span> and then <span class="ui">RUN ANYWAY</span>.</p>
+<p>Unpack <code>Thrift-Store-FM-&lt;version&gt;-Windows.zip</code> (right-click, <span class="ui">EXTRACT ALL</span>). Copy the folder <code>Thrift Store FM.vst3</code> to <code>C:\Program Files\Common Files\VST3</code> and rescan plug-ins in your DAW. <code>Thrift Store FM.exe</code> is the standalone app; put it wherever you like. If Windows warns about an unknown publisher when you start it, click <span class="ui">MORE INFO</span> and then <span class="ui">RUN ANYWAY</span>.</p>
 
 <h3>Linux</h3>
-<p>Copy <code>Thrift Store FM.vst3</code> to <code>~/.vst3</code> and <code>Thrift Store FM.lv2</code> to <code>~/.lv2</code>.</p>
+<p>Unpack <code>Thrift-Store-FM-&lt;version&gt;-Linux-x86_64.tar.gz</code>. Copy <code>Thrift Store FM.vst3</code> to <code>~/.vst3</code> and <code>Thrift Store FM.lv2</code> to <code>~/.lv2</code>. The file <code>Thrift Store FM</code> is the standalone app (ALSA or JACK). It runs on 64-bit Linux with glibc 2.35 or newer, such as Ubuntu 22.04, Debian 12 and Fedora 36.</p>
 
 <!-- ============================================================ -->
 <h2 id="tour"><span class="num">3</span>A quick tour</h2>
@@ -571,7 +571,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 <!-- ============================================================ -->
 <h2 id="credits"><span class="num">14</span>Credits and license</h2>
 
-<p>Thrift Store FM is made by Lloyd Stellar and is free software under the GNU Affero General Public License, version 3. The source code is on GitHub. You may use the plug-in in any music, commercial or not.</p>
+<p>Thrift Store FM is made by Lloyd Stellar and is free software under the GNU Affero General Public License, version 3. The source code is at <a href="https://github.com/lloydstellar/thrift-store-fm">github.com/lloydstellar/thrift-store-fm</a>; the licences of the code and fonts from other projects are in <code>THIRD-PARTY-NOTICES.txt</code>, next to this manual. You may use the plug-in in any music, commercial or not.</p>
 
 <table>
   <tr><th>Part</th><th>By</th><th>License</th></tr>

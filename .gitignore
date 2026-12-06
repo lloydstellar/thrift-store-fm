@@ -25,3 +25,6 @@ compile_commands.json
 # Derived from Yamaha's firmware and manuals: kept local, regenerate from the ROM
 /research/04-firmware/analysis/*.lst
 /research/05-features-midi/manual-pages/
+
+# Release packages
+/dist/

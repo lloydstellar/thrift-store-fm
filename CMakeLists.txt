@@ -1,14 +1,19 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(ThriftStoreFM VERSION 0.1.0 LANGUAGES C CXX)
+# before project(), so the compiler flags pick it up
+if(APPLE)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
+endif()
+
+project(ThriftStoreFM VERSION 1.0.0 LANGUAGES C CXX)
+
+# Windows: the C++ runtime inside the plug-in, so users need no Visual C++
+# redistributable
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-
-if(APPLE)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
-endif()
 
 option(PSS_BUILD_PLUGIN "Build the JUCE plugin" ON)
 option(PSS_BUILD_TESTS "Build tests and the render tool" ON)

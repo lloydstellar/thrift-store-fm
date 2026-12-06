@@ -2,8 +2,11 @@ THRIFT STORE FM - INSTALLATION
 ==============================
 
 Thrift Store FM is a free, open-source software synthesizer by Lloyd Stellar.
-It comes as a VST3 plug-in, an Audio Unit (macOS) and a standalone app.
-The full manual is in "Thrift Store FM Manual.pdf".
+It comes as a VST3 plug-in, an Audio Unit (macOS), an LV2 plug-in (Linux)
+and a standalone app. The full manual is in "Thrift Store FM Manual.pdf".
+
+Downloads: https://lloydstellar.nl
+Source code: https://github.com/lloydstellar/thrift-store-fm
 
 
 macOS (12 or newer, Apple Silicon and Intel)
@@ -36,8 +39,7 @@ without the warning. Change the path if the file is not in Downloads.
 
   xattr -d com.apple.quarantine ~/Downloads/Thrift-Store-FM-*-macOS.pkg
 
-Only do this with a file you downloaded from the Thrift Store FM release
-page on GitHub.
+Only do this with a file you downloaded from lloydstellar.nl.
 
 Where the files go:
 
@@ -60,19 +62,40 @@ To uninstall, delete the three files listed above.
 Windows 10 and 11 (64-bit)
 --------------------------
 
-Copy the folder "Thrift Store FM.vst3" to:
+First unpack the zip: right-click it and choose "Extract All".
+
+VST3: copy the whole folder "Thrift Store FM.vst3" to
 
   C:\Program Files\Common Files\VST3
 
-Then rescan plug-ins in your DAW. Windows may warn about an unknown
-publisher when you start the standalone app ("Windows protected your PC").
+Windows asks for administrator permission; click "Continue". Then rescan
+plug-ins in your DAW.
+
+Standalone: "Thrift Store FM.exe" plays without a DAW. Put it anywhere you
+like, for example in C:\Program Files\Thrift Store FM. Windows may warn
+about an unknown publisher the first time ("Windows protected your PC").
 Click "More info" and then "Run anyway".
 
+To uninstall, delete the folder and the .exe.
 
-Linux
------
 
-Copy "Thrift Store FM.vst3" to ~/.vst3 and "Thrift Store FM.lv2" to ~/.lv2.
+Linux (64-bit x86, glibc 2.35 or newer: Ubuntu 22.04, Debian 12,
+Fedora 36 and later)
+----------------------------------------------------------------
+
+Unpack the archive and copy the plug-ins to the folders in your home
+directory:
+
+  mkdir -p ~/.vst3 ~/.lv2
+  cp -r "Thrift Store FM.vst3" ~/.vst3/
+  cp -r "Thrift Store FM.lv2" ~/.lv2/
+
+Then rescan plug-ins in your DAW (Bitwig, Reaper, Ardour and others).
+
+"Thrift Store FM" is the standalone app. It needs ALSA or JACK; start it
+from a file manager or with ./"Thrift Store FM".
+
+To uninstall, delete the two folders.
 
 
 Your own sounds
@@ -92,6 +115,9 @@ License
 -------
 
 Thrift Store FM is free software under the GNU Affero General Public
-License v3. The source code is on GitHub. "Yamaha", "PortaSound" and
+License v3 (LICENSE.txt). The source code is at
+https://github.com/lloydstellar/thrift-store-fm. The code and fonts from
+other projects, with their licences, are listed in THIRD-PARTY-NOTICES.txt.
+"Yamaha", "PortaSound" and
 "PSS-480" are trademarks of Yamaha Corporation. Thrift Store FM is not
 made, endorsed or supported by Yamaha.

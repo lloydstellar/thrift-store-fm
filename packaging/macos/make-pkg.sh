@@ -4,7 +4,7 @@
 # or notarized; INSTALL.txt and the manual explain how to open it.
 #
 #   packaging/macos/make-pkg.sh <artefacts dir> <version> <output dir>
-#   e.g. packaging/macos/make-pkg.sh build/ThriftStoreFM_artefacts/Release 0.1.0 dist
+#   e.g. packaging/macos/make-pkg.sh build/ThriftStoreFM_artefacts/Release 1.0.0 dist
 #
 # Runs on macOS only (pkgbuild, productbuild, codesign).
 set -eu

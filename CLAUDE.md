@@ -52,6 +52,16 @@ macOS: `.github/workflows/macos.yml`, alleen met de hand starten (workflow_dispa
 
 Validatie: `xvfb-run -a pluginval --strictness-level 10 <pad naar .vst3>` (met editortests op een virtueel scherm).
 
+## Release
+
+Versie in `CMakeLists.txt` (`project(... VERSION x.y.z)`); daarna de handleiding opnieuw bouwen (de versie staat op de voorpagina). Drie pakketten, elk met een map `Thrift Store FM <versie>` met de plugin, `INSTALL.txt`, `LICENSE.txt`, `THIRD-PARTY-NOTICES.txt` en de handleiding:
+
+- Linux: `scripts/package-linux.sh` (Docker, Ubuntu 22.04, dus glibc 2.35) maakt `dist/Thrift-Store-FM-<versie>-Linux-x86_64.tar.gz`.
+- macOS: de workflow "macOS build" met de hand starten (`gh workflow run macos.yml`), daarna `gh run download`. Geeft `Thrift-Store-FM-<versie>-macOS.zip` met de .pkg.
+- Windows: op Eriks pc, `.\scripts\build-windows.ps1 -Package` (zie `docs/BUILD_WINDOWS.md`).
+
+`packaging/THIRD-PARTY-NOTICES.txt` komt uit `scripts/make_notices.py`; draai dat opnieuw bij een nieuwe JUCE-versie of nieuwe code van derden. Downloads staan op lloydstellar.nl, de broncode op GitHub (publiek). Commits als `Lloyd Stellar <342993767+lloydstellar@users.noreply.github.com>`.
+
 ## Regels
 
 - De firmware-ROM, samplepacks en alles in `research/**/downloads/` gaan nooit in git (zie `.gitignore`).
