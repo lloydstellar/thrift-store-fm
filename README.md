@@ -1,6 +1,6 @@
 # Thrift Store FM
 
-A software model of the FM sound of the Yamaha PortaSound PSS-480 (1988), the kind of home keyboard you find in a thrift store for ten euros. VST3, AU, LV2 and standalone, by Lloyd Stellar.
+A software model of the FM sound of the Yamaha PortaSound PSS-480 (1988), the kind of home keyboard you find in a thrift store for about 30 euros. VST3, AU, LV2 and standalone, by Lloyd Stellar.
 
 The PSS-480 makes its sound with the YM3420 "OPU", a Yamaha chip that combines a 65C02 CPU with a 2-operator, 12-voice FM synth. There is no datasheet for it and no existing emulation. This project rebuilds it from:
 
