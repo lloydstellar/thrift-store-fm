@@ -11,30 +11,36 @@
 
 namespace
 {
-// Passband loss of each model per resonance step (0, 0.1 .. 1.0), measured at
-// 176.4 kHz with a 0.5 sine far inside the passband: lowpass at 4 kHz with
-// 250 Hz, highpass at 250 Hz with 4 kHz. The filter adds it back, so resonance
-// adds a peak instead of taking away level. Where a model self-oscillates at
-// 1.0 the 0.9 value is used.
+// Passband loss of each model per resonance step (0, 0.1 .. 1.0), without
+// makeup, measured by "pss480-filter-response table" with a 0.2 sine (about
+// one held note at the module input) far inside the passband: lowpass at
+// 4 kHz with 250 Hz, highpass at 250 Hz with 4 kHz. The filter adds it back,
+// so resonance adds a peak instead of taking away level. Where a model
+// self-oscillates at 1.0 the 0.9 value is used. The Moog takes its makeup
+// before the ladder (see process), so its values were refined with
+// "table 0.2 48000 check". At full level (a 1.0 sine) the Moog comes out
+// about 3.5 dB quieter in both modes, the others within 1 dB.
 constexpr float kLossLp[VintageFilter::kNumTypes][11] = {
     {},
-    { -1.3f, -1.0f, -0.8f, -0.7f, -0.6f, -0.5f, -0.5f, -0.4f, -0.4f, -0.4f, -0.3f },        // Moog
-    { -1.7f, -4.6f, -7.1f, -9.2f, -11.2f, -13.0f, -14.7f, -16.4f, -18.3f, -20.7f, -24.7f }, // TB-303
-    { -0.1f, -1.3f, -2.2f, -2.8f, -3.2f, -3.5f, -3.8f, -4.0f, -4.2f, -4.3f, -4.3f },        // SH-101
+    { -0.3f, -0.2f, -0.1f, -0.1f, -0.1f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f },        // Moog
+    { -1.6f, -4.6f, -7.1f, -9.2f, -11.2f, -13.0f, -14.7f, -16.4f, -18.3f, -20.7f, -24.7f }, // TB-303
+    { -0.1f, -1.4f, -2.2f, -2.8f, -3.2f, -3.6f, -3.8f, -4.0f, -4.2f, -4.3f, -4.3f },        // SH-101
     { -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f },        // Wasp
-    { -0.3f, -0.2f, -0.2f, -0.2f, -0.2f, -0.2f, -0.2f, -0.2f, -0.2f, -0.2f, -0.2f },        // MS-20
+    { -0.1f, -0.1f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f, -0.0f },        // MS-20
 };
 constexpr float kLossHp[VintageFilter::kNumTypes][11] = {
     {},
-    { -1.3f, 0.7f, 1.8f, 2.5f, 3.0f, 3.3f, 3.6f, 3.7f, 3.9f, 4.0f, 4.0f },
-    { 0.3f, 0.3f, 0.4f, 0.4f, 0.4f, 0.5f, 0.5f, 0.6f, 0.6f, 0.7f, 0.7f },
+    { -0.3f, 2.6f, 4.8f, 6.5f, 7.9f, 9.1f, 10.2f, 11.1f, 11.9f, 12.7f, 13.4f },
+    { 0.4f, 0.4f, 0.5f, 0.5f, 0.6f, 0.6f, 0.6f, 0.7f, 0.7f, 0.8f, 1.3f },
     { -0.1f, -0.1f, -0.1f, -0.1f, -0.1f, -0.1f, -0.1f, -0.1f, -0.1f, -0.1f, -0.1f },
     { 5.4f, 5.4f, 5.4f, 5.5f, 5.5f, 5.5f, 5.5f, 5.5f, 5.5f, 5.5f, 5.5f },
-    { -1.1f, -1.1f, -1.1f, -1.1f, -1.1f, -1.1f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f },
+    { -1.1f, -1.1f, -1.1f, -1.1f, -1.1f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f },
 };
 
-float makeup(int type, bool highpass, float res)
+float makeup(int type, bool highpass, float res, bool on)
 {
+    if (!on)
+        return 1.0f;
     const auto& t = highpass ? kLossHp[type] : kLossLp[type];
     const float x = juce::jlimit(0.0f, 1.0f, res) * 10.0f;
     const int i = juce::jmin(9, int(x));
@@ -158,7 +164,7 @@ void VintageFilter::process(float* samples, int n)
     auto up = oversampling_->processSamplesUp(block);
     float* x = up.getChannelPointer(0);
     const float logTarget = std::log(targetCutoff_);
-    float gain = makeup(activeType_, activeHighpass_, res_);
+    float gain = makeup(activeType_, activeHighpass_, res_, makeupOn_);
     for (size_t i = 0; i < up.getNumSamples(); ++i)
     {
         // controls glide at the internal rate; coefficients follow every 8 samples
@@ -176,9 +182,11 @@ void VintageFilter::process(float* samples, int n)
             wasp_->setResonance(dfl::resonancePot(dfl::FILTER_WASP, res_));
             ms20_->setCutoff(cutoff);
             ms20_->setResonance(dfl::resonancePot(dfl::FILTER_MS20, res_));
-            gain = makeup(activeType_, activeHighpass_, res_);
+            gain = makeup(activeType_, activeHighpass_, res_, makeupOn_);
         }
-        const float y = tick(x[i], cutoff, res_) * gain;
+        // the Moog gets its makeup before the ladder: its highpass boosts the
+        // input with the resonance, which would drive the saturation harder
+        const float y = activeType_ == kMoog ? tick(x[i] * gain, cutoff, res_) : tick(x[i], cutoff, res_) * gain;
         x[i] = std::isfinite(y) ? y : 0.0f;
     }
     oversampling_->processSamplesDown(block);

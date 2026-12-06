@@ -44,6 +44,9 @@ public:
 
     void process(float* samples, int n);
 
+    // for measuring the loss tables (pss480-filter-response table)
+    void setPassbandMakeup(bool on) { makeupOn_ = on; }
+
 private:
     float tick(float x, float cutoff, float res);
     void resetModels();
@@ -61,6 +64,7 @@ private:
     float targetCutoff_ = 2000.0f, targetRes_ = 0.0f;
     float logCutoff_ = 0.0f, res_ = 0.0f, smooth_ = 0.0f;
     int controlCounter_ = 0;
+    bool makeupOn_ = true;
     float dcIn_ = 0.0f, dcOut_ = 0.0f, dcCoef_ = 0.9997f;
 
     // OFF: a plain delay as long as the oversampler's latency
