@@ -1,5 +1,5 @@
 // Renders the plugin editor to a PNG without opening a window, for reviewing
-// the UI from the command line: ui-snapshot out.png [voice] [deep|save|random|filteron|banktest|filtertest] [scale]
+// the UI from the command line: ui-snapshot out.png [voice] [deep|save|random|filteron|keys|banktest|filtertest] [scale]
 
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
@@ -129,6 +129,13 @@ int main(int argc, char** argv)
         auto* chart = content->getChildComponent(1);
         chart->mouseDown(juce::MouseEvent(juce::Desktop::getInstance().getMainMouseSource(), { 546, 14 }, {}, 1.0f, 0, 0, 0, 0, chart, chart,
                                           juce::Time::getCurrentTime(), { 546, 14 }, juce::Time::getCurrentTime(), 1, false));
+    }
+    if (argc > 3 && juce::String(argv[3]) == "keys")
+    {
+        // hold C3, D#3 and E3 on the on-screen keyboard
+        for (int note : { 60, 63, 64 })
+            proc.keyboardState.noteOn(1, note, 0.8f);
+        static_cast<PluginEditor*>(editor.get())->refreshNow();
     }
     const float scale = argc > 4 ? juce::String(argv[4]).getFloatValue() : 1.0f;
     editor->setSize(juce::roundToInt(PluginEditor::kWidth * scale), juce::roundToInt(PluginEditor::kHeight * scale));

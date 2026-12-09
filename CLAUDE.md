@@ -26,7 +26,7 @@ Lees eerst:
   - `ui/Theme`: kleuren uit het logo en de lettertypen (Barlow, OFL, in `assets/fonts/`).
   - Logo, klavier-renders en lettertypen zitten als binaire data in de plugin.
 - `scripts/blender/render_keyboard.py`: rendert het vergeelde klavier naar `assets/keyboard/` (zie `research/07-keys/`).
-- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [program] [deep|save|random|filteron|banktest|filtertest] [scale]` maakt een afbeelding van de editor zonder venster. `banktest` schrijft in de echte USER-bank: draai het met een tijdelijke `HOME`.
+- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [program] [deep|save|random|filteron|keys|banktest|filtertest] [scale]` maakt een afbeelding van de editor zonder venster. `banktest` schrijft in de echte USER-bank: draai het met een tijdelijke `HOME`.
 - `docs/manual/`: de handleiding. Bewerk `manual.src.html`, en bouw met `scripts/manual/build_manual.sh` (maakt `manual.html`, de schermafbeeldingen en `Thrift Store FM Manual.pdf`). Draai dat opnieuw na elke wijziging aan de interface.
 - `packaging/`: `INSTALL.txt` en `macos/make-pkg.sh` (de .pkg-installer, gebruikt door de macOS-workflow).
 - `src/tools/filter_response.cpp`: `pss480-filter-response [cutoff] [resonance] [amplitude]` meet de frequentiekarakteristiek van de filtermodule met sinussen (voor de figuur in de handleiding, en om de niveautabellen in `VintageFilter.cpp` te controleren).

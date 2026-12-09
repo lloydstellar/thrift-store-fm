@@ -40,7 +40,8 @@ WHITE_STEPS = [0, 2, 4, 5, 7, 9, 11]
 
 def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    args = {"out": "assets/keyboard", "preview": False, "samples": 128, "only_up": False}
+    args = {"out": "assets/keyboard", "preview": False, "samples": 128, "only_up": False,
+            "keys": None, "press_deg": PRESS_DEG, "hinge_back": 0.0}
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -52,6 +53,12 @@ def parse_args():
             args["preview"] = True
         elif a == "--only-up":
             args["only_up"] = True
+        elif a == "--keys":  # only these pressed keys, no strip or keys.json (for trying things)
+            args["keys"] = [int(k) for k in argv[i + 1].split(",")]; i += 1
+        elif a == "--press-deg":
+            args["press_deg"] = float(argv[i + 1]); i += 1
+        elif a == "--hinge-back":  # mm behind the back of the key
+            args["hinge_back"] = float(argv[i + 1]); i += 1
         i += 1
     return args
 
@@ -317,19 +324,22 @@ def make_materials():
     m.use_nodes = True
     n, l, p = nodes_of(m)
     geo = n.new("ShaderNodeNewGeometry")
+    # object coordinates: the keys are modelled in place (origin at the world
+    # origin), so these match the world at rest and move with a pressed key
+    pos = n.new("ShaderNodeTexCoord").outputs["Object"]
     info = n.new("ShaderNodeObjectInfo")             # Color = this key's yellowed tint
     wear_attr = n.new("ShaderNodeAttribute")          # 0..1, most played keys around middle C
     wear_attr.attribute_type = "OBJECT"
     wear_attr.attribute_name = "wear"
     sep_n = n.new("ShaderNodeSeparateXYZ"); l.new(geo.outputs["Normal"], sep_n.inputs[0])
-    sep_p = n.new("ShaderNodeSeparateXYZ"); l.new(geo.outputs["Position"], sep_p.inputs[0])
+    sep_p = n.new("ShaderNodeSeparateXYZ"); l.new(pos, sep_p.inputs[0])
 
     # exposure: the top faces the light, the sides much less
     exposure = map_range(n, l, sep_n.outputs["Z"], 0.25, 0.95, 0.3, 1.0)
     # shielded: below the top plate (beside neighbours), and under the panel edge
     height = map_range(n, l, sep_p.outputs["Z"], 0.0006, 0.0027, 0.25, 1.0)
     back = map_range(n, l, sep_p.outputs["Y"], (WHITE_LEN - 9) * MM, (WHITE_LEN - 3) * MM, 1.0, 0.3)
-    cloud = map_range(n, l, noise(n, l, geo.outputs["Position"], 140.0, 2.0), 0.35, 0.65, 0.9, 1.08)
+    cloud = map_range(n, l, noise(n, l, pos, 140.0, 2.0), 0.35, 0.65, 0.9, 1.08)
     mask = math_node(n, l, "MULTIPLY", math_node(n, l, "MULTIPLY", exposure, height),
                      math_node(n, l, "MULTIPLY", back, cloud), clamp=True)
     base = mix_color(n, l, mask, NEW_WHITE, info.outputs["Color"])
@@ -340,10 +350,10 @@ def make_materials():
     ao.samples = 16
     ao.inputs["Distance"].default_value = 0.0016
     dirt = map_range(n, l, ao.outputs["AO"], 0.85, 0.3, 0.0, 0.9)
-    dirt = math_node(n, l, "MULTIPLY", dirt, map_range(n, l, noise(n, l, geo.outputs["Position"], 380.0, 3.0), 0.3, 0.7, 0.4, 1.0))
+    dirt = math_node(n, l, "MULTIPLY", dirt, map_range(n, l, noise(n, l, pos, 380.0, 3.0), 0.3, 0.7, 0.4, 1.0))
     base = mix_color(n, l, dirt, base, GRIME)
     # dust and dirt specks, more on the front half
-    dots = specks(n, l, geo.outputs["Position"], 1100.0, 0.09, 90.0, 0.52)
+    dots = specks(n, l, pos, 1100.0, 0.09, 90.0, 0.52)
     base = mix_color(n, l, math_node(n, l, "MULTIPLY", dots, 0.8), base, srgb("5A4E3A"))
     l.new(base, p.inputs["Base Color"])
 
@@ -355,7 +365,7 @@ def make_materials():
     l.new(rough, p.inputs["Roughness"])
     mapping = n.new("ShaderNodeMapping")
     mapping.inputs["Scale"].default_value = (1.0, 0.04, 1.0)
-    l.new(geo.outputs["Position"], mapping.inputs["Vector"])
+    l.new(pos, mapping.inputs["Vector"])
     scratch = noise(n, l, mapping.outputs["Vector"], 2600.0, 3.0)
     bump = n.new("ShaderNodeBump")
     bump.inputs["Distance"].default_value = 0.00002
@@ -373,14 +383,15 @@ def make_materials():
     m.use_nodes = True
     n, l, p = nodes_of(m)
     geo = n.new("ShaderNodeNewGeometry")
+    pos = n.new("ShaderNodeTexCoord").outputs["Object"]
     wear_attr = n.new("ShaderNodeAttribute")
     wear_attr.attribute_type = "OBJECT"
     wear_attr.attribute_name = "wear"
-    smudge = map_range(n, l, noise(n, l, geo.outputs["Position"], 110.0, 4.0), 0.52, 0.72, 0.0, 0.14)
+    smudge = map_range(n, l, noise(n, l, pos, 110.0, 4.0), 0.52, 0.72, 0.0, 0.14)
     rough = math_node(n, l, "ADD", 0.09, smudge)
     rough = math_node(n, l, "ADD", rough, math_node(n, l, "MULTIPLY", wear_attr.outputs["Fac"], 0.08))
     l.new(rough, p.inputs["Roughness"])
-    dust = specks(n, l, geo.outputs["Position"], 1500.0, 0.07, 70.0, 0.6)
+    dust = specks(n, l, pos, 1500.0, 0.07, 70.0, 0.6)
     base = mix_color(n, l, math_node(n, l, "MULTIPLY", dust, 0.7), srgb("0B0A08"), srgb("8A8478"))
     l.new(base, p.inputs["Base Color"])
     mats["black"] = m
@@ -390,7 +401,8 @@ def make_materials():
     m.use_nodes = True
     n, l, p = nodes_of(m)
     geo = n.new("ShaderNodeNewGeometry")
-    grain = map_range(n, l, noise(n, l, geo.outputs["Position"], 900.0, 4.0), 0.3, 0.7, 0.0, 1.0)
+    pos = n.new("ShaderNodeTexCoord").outputs["Object"]
+    grain = map_range(n, l, noise(n, l, pos, 900.0, 4.0), 0.3, 0.7, 0.0, 1.0)
     l.new(mix_color(n, l, grain, OLD_BREAK, srgb("B8B09C")), p.inputs["Base Color"])
     p.inputs["Roughness"].default_value = 0.78
     mats["fracture"] = m
@@ -529,16 +541,22 @@ def build_scene(args):
     return objs, cam
 
 
+# how a key moves when pressed; main() fills it in from the arguments
+PRESS = {"deg": PRESS_DEG, "hinge_back": 0.0}
+
+
 def press(obj, pressed):
-    """Rotate a key about the hinge line at its back (y = hinge_y, z = 0).
-    Key meshes are built in world coordinates; the rest pose adds the small
-    height and tilt differences of an old keyboard."""
+    """Rotate a key about a hinge line behind it (z = 0). The rest pose adds
+    the small height and tilt differences of an old keyboard, about the back
+    of the key. A positive rotation about X takes the front edge down."""
     from mathutils import Matrix
-    hinge = Vector((0, obj["hinge_y"], 0))
-    angle = obj["rest_tilt"] + (math.radians(PRESS_DEG) if pressed else 0.0)
-    rot = Matrix.Rotation(-angle, 4, "X")
-    obj.matrix_world = (Matrix.Translation((0, 0, obj["rest_z"])) @ Matrix.Translation(hinge)
-                        @ rot @ Matrix.Translation(-hinge))
+    back = Vector((0, obj["hinge_y"], 0))
+    rest = Matrix.Translation(back) @ Matrix.Rotation(-obj["rest_tilt"], 4, "X") @ Matrix.Translation(-back)
+    m = rest
+    if pressed:
+        hinge = Vector((0, obj["hinge_y"] + PRESS["hinge_back"] * MM, 0))
+        m = Matrix.Translation(hinge) @ Matrix.Rotation(math.radians(PRESS["deg"]), 4, "X") @ Matrix.Translation(-hinge) @ rest
+    obj.matrix_world = Matrix.Translation((0, 0, obj["rest_z"])) @ m
 
 
 def key_rect(obj, cam, sc):
@@ -573,12 +591,26 @@ def main():
     os.makedirs(out, exist_ok=True)
     objs, cam = build_scene(args)
     sc = bpy.context.scene
-    render(os.path.join(out, "keyboard.png"))
+    PRESS["deg"], PRESS["hinge_back"] = args["press_deg"], args["hinge_back"]
+    if args["keys"] is None:
+        render(os.path.join(out, "keyboard.png"))
     if args["preview"] or args["only_up"]:
         return
     rects = {}
     for i, (o, kk) in objs.items():
+        if args["keys"] is not None and i not in args["keys"]:
+            continue
+        # crop around the key both up and pressed: the front edge moves when
+        # the key goes down
         x, y, w, h = key_rect(o, cam, sc)
+        press(o, True)
+        bpy.context.view_layer.update()
+        px, py, pw, ph = key_rect(o, cam, sc)
+        press(o, False)
+        bpy.context.view_layer.update()
+        x1, y1 = max(x + w, px + pw), max(y + h, py + ph)
+        x, y = min(x, px), min(y, py)
+        w, h = x1 - x, y1 - y
         sc.render.use_border = True
         sc.render.use_crop_to_border = True
         rx, ry = sc.render.resolution_x, sc.render.resolution_y
@@ -589,6 +621,9 @@ def main():
         press(o, False)
         rects[i] = {"x": x, "y": y, "w": w, "h": h, "black": kk["black"], "note": FIRST_NOTE + i}
     sc.render.use_border = False
+    if args["keys"] is not None:
+        print("rects", json.dumps(rects))
+        return
     with open(os.path.join(out, "keys.json"), "w") as f:
         json.dump({"width": sc.render.resolution_x, "height": sc.render.resolution_y, "keys": rects}, f, indent=1)
 

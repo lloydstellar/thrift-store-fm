@@ -21,6 +21,7 @@
   --panel: #08090e;
   --blue: #0077f5;
   --orange: #cf731f;
+  --orange-ink: #b45f12; /* orange for small text and behind white text: 4.6:1 on white */
   --tint: #f3f5f9;
 }
 @page { size: A4; margin: 18mm 18mm 20mm 18mm; }
@@ -115,7 +116,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 /* contents */
 .toc { list-style: none; padding: 0; columns: 1; }
 .toc li { font-family: "Barlow Condensed", sans-serif; font-size: 13pt; font-weight: 500; border-bottom: 0.6pt solid var(--rule); padding: 1.6mm 0; letter-spacing: 0.04em; }
-.toc li span { color: var(--orange); display: inline-block; width: 9mm; font-weight: 700; }
+.toc li span { color: var(--orange-ink); display: inline-block; width: 9mm; font-weight: 700; }
 .toc a { color: inherit; text-decoration: none; }
 
 /* overview callouts */
@@ -124,7 +125,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
   position: absolute;
   width: 6.5mm; height: 6.5mm; margin: -3.25mm 0 0 -3.25mm;
   border-radius: 50%;
-  background: var(--orange); color: white; border: 0.8pt solid white;
+  background: var(--orange-ink); color: white; border: 0.8pt solid white;
   font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 10pt;
   display: flex; align-items: center; justify-content: center;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
@@ -133,7 +134,7 @@ figcaption { font-size: 9pt; color: var(--dim); margin-top: 2mm; }
 .legend div { padding-left: 8mm; position: relative; }
 .legend b {
   position: absolute; left: 0; top: 0.4mm;
-  width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--orange); color: white;
+  width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--orange-ink); color: white;
   font-family: "Barlow Condensed", sans-serif; font-size: 9pt; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;

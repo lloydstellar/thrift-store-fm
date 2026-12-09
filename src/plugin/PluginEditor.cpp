@@ -1155,9 +1155,11 @@ struct KeyboardView : juce::Component
     void paint(juce::Graphics& g) override
     {
         g.drawImage(strip, getLocalBounds().toFloat());
-        for (int i = 0; i < 49; ++i)
-            if (down[size_t(i)])
-                g.drawImage(keys[size_t(i)].pressed, keys[size_t(i)].rect * 0.5f);
+        // white keys first: their crops overlap the black keys beside them
+        for (bool black : { false, true })
+            for (int i = 0; i < 49; ++i)
+                if (down[size_t(i)] && keys[size_t(i)].black == black)
+                    g.drawImage(keys[size_t(i)].pressed, keys[size_t(i)].rect * 0.5f);
     }
 
     int keyAt(juce::Point<float> p) const

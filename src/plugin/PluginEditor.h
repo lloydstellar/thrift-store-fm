@@ -17,6 +17,10 @@ public:
     void paint(juce::Graphics&) override;
     void resized() override;
 
+    // what the timer does (follow the processor, the keyboard state), now:
+    // for the snapshot tool, which has no running message loop
+    void refreshNow() { timerCallback(); }
+
 private:
     void timerCallback() override;
 
