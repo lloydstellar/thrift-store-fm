@@ -21,6 +21,9 @@ public:
     // for the snapshot tool, which has no running message loop
     void refreshNow() { timerCallback(); }
 
+    // the update notice as if lloydstellar.nl had this version, for the snapshot tool
+    void showUpdate(const juce::String& version);
+
 private:
     void timerCallback() override;
 

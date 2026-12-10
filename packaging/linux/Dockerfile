@@ -5,6 +5,6 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
         g++ make ninja-build git ca-certificates python3-pip pkg-config \
         libasound2-dev libjack-jackd2-dev libfreetype-dev libfontconfig1-dev \
         libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev \
-        libxrandr-dev libxrender-dev libxi-dev libgl1-mesa-dev \
+        libxrandr-dev libxrender-dev libxi-dev libgl1-mesa-dev libcurl4-openssl-dev \
     && pip3 install --no-cache-dir "cmake>=3.25,<4" \
     && rm -rf /var/lib/apt/lists/*

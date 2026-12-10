@@ -5,6 +5,10 @@ name: macOS build
 on:
   workflow_dispatch:
 
+# no update checks from test runs (github.com/lloydstellar/update-check)
+env:
+  LLOYDSTELLAR_NO_UPDATE_CHECK: "1"
+
 jobs:
   build:
     runs-on: macos-15
@@ -22,6 +26,8 @@ jobs:
 
       - name: Validate AU
         run: |
+          # Logic sandboxes AUs on Apple Silicon: the update check needs network.client
+          plutil -p "build/ThriftStoreFM_artefacts/Release/AU/Thrift Store FM.component/Contents/Info.plist" | grep -E '"network.client" => (1|true)'
           mkdir -p ~/Library/Audio/Plug-Ins/Components
           cp -R "build/ThriftStoreFM_artefacts/Release/AU/Thrift Store FM.component" ~/Library/Audio/Plug-Ins/Components/
           killall -9 AudioComponentRegistrar || true

@@ -67,6 +67,13 @@ if(PSS_BUILD_PLUGIN)
         GIT_SHALLOW ON)
     FetchContent_MakeAvailable(juce)
 
+    # update check, shared by all Lloyd Stellar plug-ins (MIT, see its README)
+    FetchContent_Declare(lloydstellar_update_check
+        GIT_REPOSITORY https://github.com/lloydstellar/update-check.git
+        GIT_TAG v1.0.0
+        GIT_SHALLOW ON)
+    FetchContent_MakeAvailable(lloydstellar_update_check)
+
     set(PSS_FORMATS VST3 Standalone)
     if(APPLE)
         list(APPEND PSS_FORMATS AU)
@@ -86,6 +93,7 @@ if(PSS_BUILD_PLUGIN)
         IS_MIDI_EFFECT FALSE
         EDITOR_WANTS_KEYBOARD_FOCUS FALSE
         COPY_PLUGIN_AFTER_BUILD FALSE
+        NEEDS_CURL TRUE # https on Linux, for the update check
         VST3_CATEGORIES Instrument Synth
         AU_MAIN_TYPE kAudioUnitType_MusicDevice
         LV2URI "https://github.com/lloydstellar/thrift-store-fm"
@@ -124,9 +132,10 @@ if(PSS_BUILD_PLUGIN)
         ${PSS_KEY_IMAGES}
         ${PSS_FONTS})
 
+    lloydstellar_add_update_check(ThriftStoreFM)
+
     target_compile_definitions(ThriftStoreFM PUBLIC
         JUCE_WEB_BROWSER=0
-        JUCE_USE_CURL=0
         JUCE_VST3_CAN_REPLACE_VST2=0
         JUCE_DISPLAY_SPLASH_SCREEN=0)
 
@@ -152,8 +161,10 @@ if(PSS_BUILD_PLUGIN)
         src/plugin/VintageFilter.cpp
         src/plugin/ui/Theme.cpp)
     target_include_directories(pss480-ui-snapshot PRIVATE src/plugin)
+    lloydstellar_add_update_check(pss480-ui-snapshot)
     target_compile_definitions(pss480-ui-snapshot PRIVATE
         JucePlugin_Name="Thrift Store FM"
+        JucePlugin_VersionString="${PROJECT_VERSION}"
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
     target_link_libraries(pss480-ui-snapshot PRIVATE
         pss_core pss_filters ThriftStoreFMAssets juce::juce_audio_utils juce::juce_gui_extra juce::juce_dsp

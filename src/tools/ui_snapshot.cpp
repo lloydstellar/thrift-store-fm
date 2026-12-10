@@ -1,5 +1,5 @@
 // Renders the plugin editor to a PNG without opening a window, for reviewing
-// the UI from the command line: ui-snapshot out.png [voice] [deep|save|random|filteron|keys|banktest|filtertest] [scale]
+// the UI from the command line: ui-snapshot out.png [voice] [deep|save|random|filteron|keys|update|banktest|filtertest] [scale]
 
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
@@ -137,6 +137,8 @@ int main(int argc, char** argv)
             proc.keyboardState.noteOn(1, note, 0.8f);
         static_cast<PluginEditor*>(editor.get())->refreshNow();
     }
+    if (argc > 3 && juce::String(argv[3]) == "update")
+        static_cast<PluginEditor*>(editor.get())->showUpdate("1.0.2");
     const float scale = argc > 4 ? juce::String(argv[4]).getFloatValue() : 1.0f;
     editor->setSize(juce::roundToInt(PluginEditor::kWidth * scale), juce::roundToInt(PluginEditor::kHeight * scale));
     auto img = editor->createComponentSnapshot(editor->getLocalBounds(), true, 1.0f);

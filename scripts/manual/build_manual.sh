@@ -49,6 +49,7 @@ shot user 201 panel && crop user 16 108 588 400 user
 shot panel 0 panel && crop panel 620 108 324 400 panel
 shot deep 103 deep && crop deep 620 108 324 400 deep
 shot bar 103 filteron && crop bar 0 520 960 80 bar && crop bar 0 600 960 64 filter
+shot update 0 update && crop update 0 0 540 92 update
 
 python3 -I scripts/manual/make_figures.py build/pss480-render "$IMG" \
     build/pss480-filter-response_artefacts/Release/pss480-filter-response > /dev/null
@@ -67,6 +68,7 @@ captions = {
     "bar": "The switches, SUB LEVEL and the global settings.",
     "filter": "The vintage filter module, here on TB-303 with some resonance.",
     "filteroff": "The same module with TYPE on OFF: the other controls are greyed out.",
+    "update": "A newer version is on lloydstellar.nl. Click the notice to go to the download page.",
 }
 def shot(m):
     name = m.group(1)

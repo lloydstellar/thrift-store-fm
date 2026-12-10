@@ -6,6 +6,10 @@ name: Windows build
 on:
   workflow_dispatch:
 
+# no update checks from test runs (github.com/lloydstellar/update-check)
+env:
+  LLOYDSTELLAR_NO_UPDATE_CHECK: "1"
+
 jobs:
   build:
     runs-on: windows-2025

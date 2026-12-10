@@ -4,6 +4,8 @@
 #include "Voice.h"
 #include "ui/Theme.h"
 
+#include <lloydstellar/UpdateCheck.h>
+
 #include <array>
 #include <bitset>
 #include <cstring>
@@ -178,6 +180,7 @@ struct TopBar : juce::Component
     explicit TopBar(Model& m) : model(m), logo(image("logo.png")) {}
 
     const juce::Rectangle<float> voiceWin { 452, 28, 74, 56 }, dataWin { 660, 28, 104, 56 };
+    const juce::Rectangle<float> logoRect { 18, 14, 263, 64 }, updateRect { 296, 32, 136, 28 };
     const juce::Rectangle<float> vDown { 560, 34, 34, 30 }, vUp { 598, 34, 34, 30 };
     const juce::Rectangle<float> dDown { 790, 34, 34, 30 }, dUp { 828, 34, 34, 30 };
 
@@ -187,7 +190,16 @@ struct TopBar : juce::Component
         g.fillAll(ground);
         g.setColour(rule);
         g.fillRect(0.0f, 91.0f, 960.0f, 1.0f);
-        g.drawImage(logo, { 18, 14, 263, 64 }, juce::RectanglePlacement::xLeft | juce::RectanglePlacement::onlyReduceInSize);
+        g.drawImage(logo, logoRect, juce::RectanglePlacement::xLeft | juce::RectanglePlacement::onlyReduceInSize);
+        if (update.isNotEmpty())
+        {
+            // a newer version on lloydstellar.nl: click to go to the download page
+            const bool hot = updateRect.contains(mouse) && isMouseOver();
+            g.setColour(hot ? orange : orange.withAlpha(0.7f));
+            g.drawRoundedRectangle(updateRect.reduced(0.5f), 3.0f, 1.0f);
+            drawLabel(g, "UPDATE " + update, updateRect, tracked(F.panelSemi(12), 0.14f), hot ? text : orange,
+                      juce::Justification::centred);
+        }
 
         const int sel = model.selected;
         const juce::String plabel = juce::String(sel) + " " + juce::String(kPanelNames[sel]).toUpperCase()
@@ -219,7 +231,10 @@ struct TopBar : juce::Component
     {
         mouse = e.position;
         const bool overDisplay = voiceWin.contains(mouse) || dataWin.contains(mouse);
-        setMouseCursor(overDisplay ? juce::MouseCursor::UpDownResizeCursor : juce::MouseCursor::NormalCursor);
+        const bool overLink = logoRect.contains(mouse) || (update.isNotEmpty() && updateRect.contains(mouse));
+        setMouseCursor(overDisplay ? juce::MouseCursor::UpDownResizeCursor
+                       : overLink  ? juce::MouseCursor::PointingHandCursor
+                                   : juce::MouseCursor::NormalCursor);
         repaint();
     }
     void mouseExit(const juce::MouseEvent&) override { repaint(); }
@@ -249,6 +264,16 @@ struct TopBar : juce::Component
     void mouseDown(const juce::MouseEvent& e) override
     {
         mouse = e.position;
+        if (logoRect.contains(mouse) && onLogo)
+        {
+            onLogo(localAreaToGlobal(logoRect.toNearestInt()));
+            return;
+        }
+        if (update.isNotEmpty() && updateRect.contains(mouse) && onUpdate)
+        {
+            onUpdate();
+            return;
+        }
         if (voiceWin.contains(mouse))
         {
             draggingVoice = true;
@@ -271,6 +296,9 @@ struct TopBar : juce::Component
 
     Model& model;
     juce::Image logo;
+    juce::String update; // newer version on lloydstellar.nl, or empty
+    std::function<void(juce::Rectangle<int>)> onLogo;
+    std::function<void()> onUpdate;
     juce::Point<float> mouse;
     Drag drag;
     bool draggingVoice = false;
@@ -1248,6 +1276,43 @@ struct PluginEditor::Content : juce::Component
         filter.setBounds(0, 600, 960, 64);
         keyboard.setBounds(0, 664, 960, 163);
         setSize(kWidth, kHeight);
+
+        top.onLogo = [this](juce::Rectangle<int> area) { showAboutMenu(area); };
+        top.onUpdate = [this] { updates->downloadPage().launchInDefaultBrowser(); };
+        startUpdateCheck();
+    }
+
+    // Once a day at most, for all Lloyd Stellar plug-ins together; see
+    // github.com/lloydstellar/update-check. Not in the tools (no host, no message loop).
+    void startUpdateCheck()
+    {
+        top.update = {};
+        top.repaint();
+        updates = std::make_unique<lloydstellar::UpdateCheck>("thrift-store-fm", JucePlugin_VersionString);
+        if (model.proc.wrapperType != juce::AudioProcessor::wrapperType_Undefined)
+            updates->start([this](const juce::String& v)
+                           {
+                               top.update = v;
+                               top.repaint();
+                           });
+    }
+
+    // the logo: version, the update setting and the website
+    void showAboutMenu(juce::Rectangle<int> area)
+    {
+        juce::PopupMenu menu;
+        menu.addSectionHeader(juce::String("Thrift Store FM ") + JucePlugin_VersionString);
+        if (top.update.isNotEmpty())
+            menu.addItem("Download version " + top.update, [this] { updates->downloadPage().launchInDefaultBrowser(); });
+        menu.addItem("Check for updates", true, lloydstellar::UpdateCheck::isEnabled(),
+                     [this]
+                     {
+                         lloydstellar::UpdateCheck::setEnabled(! lloydstellar::UpdateCheck::isEnabled());
+                         startUpdateCheck();
+                     });
+        menu.addItem("Open lloydstellar.nl", [] { juce::URL("https://lloydstellar.nl/plugins.html").launchInDefaultBrowser(); });
+        // the menu closes when the editor goes, so its items can use this
+        menu.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&top).withTargetScreenArea(area));
     }
 
     ~Content() override { setLookAndFeel(nullptr); }
@@ -1262,6 +1327,7 @@ struct PluginEditor::Content : juce::Component
     EffectsBar effects;
     FilterStrip filter;
     KeyboardView keyboard;
+    std::unique_ptr<lloydstellar::UpdateCheck> updates; // after top: its callback uses top
     pss::VoiceRecord lastVoice {};
     int lastBankVersion = -1;
 };
@@ -1278,6 +1344,12 @@ PluginEditor::PluginEditor(PluginProcessor& p)
 }
 
 PluginEditor::~PluginEditor() = default;
+
+void PluginEditor::showUpdate(const juce::String& version)
+{
+    content_->top.update = version;
+    content_->top.repaint();
+}
 
 void PluginEditor::paint(juce::Graphics& g)
 {

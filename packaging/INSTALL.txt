@@ -111,6 +111,20 @@ projects. Back it up together with your music:
 Uninstalling the plug-in does not delete this file.
 
 
+Updates
+-------
+
+When you open the plug-in's window, it asks lloydstellar.nl at most once a
+day whether there is a newer version. If there is, an UPDATE notice appears
+next to the logo; click it to go to the download page. Nothing is
+downloaded or installed by itself, the request carries no information about
+you or your music, and the website does not log it. Details:
+https://github.com/lloydstellar/update-check
+
+To turn it off, click the logo and untick "Check for updates". That setting
+counts for all Lloyd Stellar plug-ins.
+
+
 License
 -------
 

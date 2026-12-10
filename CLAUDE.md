@@ -26,10 +26,11 @@ Lees eerst:
   - `ui/Theme`: kleuren uit het logo en de lettertypen (Barlow, OFL, in `assets/fonts/`).
   - Logo, klavier-renders en lettertypen zitten als binaire data in de plugin.
 - `scripts/blender/render_keyboard.py`: rendert het vergeelde klavier naar `assets/keyboard/` (zie `research/07-keys/`).
-- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [program] [deep|save|random|filteron|keys|banktest|filtertest] [scale]` maakt een afbeelding van de editor zonder venster. `banktest` schrijft in de echte USER-bank: draai het met een tijdelijke `HOME`.
+- `src/tools/ui_snapshot.cpp`: `pss480-ui-snapshot out.png [program] [deep|save|random|filteron|keys|update|banktest|filtertest] [scale]` maakt een afbeelding van de editor zonder venster. `banktest` schrijft in de echte USER-bank: draai het met een tijdelijke `HOME`.
 - `docs/manual/`: de handleiding. Bewerk `manual.src.html`, en bouw met `scripts/manual/build_manual.sh` (maakt `manual.html`, de schermafbeeldingen en `Thrift Store FM Manual.pdf`). Draai dat opnieuw na elke wijziging aan de interface.
 - `packaging/`: `INSTALL.txt` en `macos/make-pkg.sh` (de .pkg-installer, gebruikt door de macOS-workflow).
 - `src/tools/filter_response.cpp`: `pss480-filter-response [cutoff] [resonance] [amplitude]` meet de frequentiekarakteristiek van de filtermodule met sinussen (voor de figuur in de handleiding, en om de niveautabellen in `VintageFilter.cpp` te controleren).
+- Update-check: de module `lloydstellar/update-check` (MIT, eigen repo, via FetchContent op een vaste tag). Lees de `CLAUDE.md` en `README.md` daar. In de editor: klik op het logo voor het menu (versie, "Check for updates", website); de melding UPDATE staat naast het logo. Op Linux daarom `NEEDS_CURL TRUE` (libcurl wordt pas geladen als de check draait, `package-linux.sh` controleert dat). Tests en pluginval met `LLOYDSTELLAR_NO_UPDATE_CHECK=1`. Lokaal tegen een werkkopie bouwen: `-DFETCHCONTENT_SOURCE_DIR_LLOYDSTELLAR_UPDATE_CHECK=~/vst/update-check`.
 - `src/tools/render.cpp`: rendert presets naar WAV (`--bank techno` voor de tweede bank), handig voor A/B-vergelijkingen
 - `tests/test_core.cpp`: kerntests (stemming, presets, sysex)
 
@@ -46,11 +47,11 @@ ctest --test-dir build
 
 Alleen de kern zonder JUCE: `-DPSS_BUILD_PLUGIN=OFF`.
 
-Windows: op Eriks eigen pc, zie `docs/BUILD_WINDOWS.md` (`scripts/build-windows.ps1`). Niet via GitHub Actions.
+Windows: op Eriks eigen pc, zie `docs/BUILD_WINDOWS.md` (`scripts/build-windows.ps1`), of met de hand de workflow `windows.yml`. Nooit automatisch bij push.
 
-macOS: `.github/workflows/macos.yml`, alleen met de hand starten (workflow_dispatch). Niet automatisch bij push: macOS-minuten zijn duur op een privé-repo.
+macOS: `.github/workflows/macos.yml`, alleen met de hand starten (workflow_dispatch). Niet automatisch bij push.
 
-Validatie: `xvfb-run -a pluginval --strictness-level 10 <pad naar .vst3>` (met editortests op een virtueel scherm).
+Validatie: `LLOYDSTELLAR_NO_UPDATE_CHECK=1 xvfb-run -a pluginval --strictness-level 10 <pad naar .vst3>` (met editortests op een virtueel scherm).
 
 ## Release
 
@@ -59,6 +60,8 @@ Versie in `CMakeLists.txt` (`project(... VERSION x.y.z)`); daarna de handleiding
 - Linux: `scripts/package-linux.sh` (Docker, Ubuntu 22.04, dus glibc 2.35) maakt `dist/Thrift-Store-FM-<versie>-Linux-x86_64.tar.gz`.
 - macOS: de workflow "macOS build" met de hand starten (`gh workflow run macos.yml`), daarna `gh run download`. Geeft `Thrift-Store-FM-<versie>-macOS.zip` met de .pkg.
 - Windows: de workflow "Windows build" met de hand starten (`gh workflow run windows.yml`), of op Eriks pc `.\scripts\build-windows.ps1 -Package` (zie `docs/BUILD_WINDOWS.md`). Sinds de repo publiek is kosten Actions-minuten niets; Erik vroeg bij 1.0.0 om de Windows-zip via GitHub te bouwen.
+
+Na het online zetten van de pakketten: de versie in `updates.json` op lloydstellar.nl ophogen (zie `docs/server.md` in de update-check-repo). Pas dan zien gebruikers de melding.
 
 `packaging/THIRD-PARTY-NOTICES.txt` komt uit `scripts/make_notices.py`; draai dat opnieuw bij een nieuwe JUCE-versie of nieuwe code van derden. Downloads staan op lloydstellar.nl, de broncode op GitHub (publiek). Commits als `Lloyd Stellar <342993767+lloydstellar@users.noreply.github.com>`.
 

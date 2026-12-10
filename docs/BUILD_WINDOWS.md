@@ -28,6 +28,7 @@ Resultaat:
 Als pluginval geïnstalleerd is:
 
 ```powershell
+$env:LLOYDSTELLAR_NO_UPDATE_CHECK = "1"   # geen update-check vanuit tests
 pluginval.exe --strictness-level 10 "build-windows\ThriftStoreFM_artefacts\Release\VST3\Thrift Store FM.vst3"
 ```
 
