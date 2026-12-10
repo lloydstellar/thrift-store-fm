@@ -5,7 +5,7 @@ if(APPLE)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 endif()
 
-project(ThriftStoreFM VERSION 1.0.1 LANGUAGES C CXX)
+project(ThriftStoreFM VERSION 1.0.2 LANGUAGES C CXX)
 
 # Windows: the C++ runtime inside the plug-in, so users need no Visual C++
 # redistributable

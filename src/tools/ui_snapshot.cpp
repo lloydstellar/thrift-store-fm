@@ -138,7 +138,7 @@ int main(int argc, char** argv)
         static_cast<PluginEditor*>(editor.get())->refreshNow();
     }
     if (argc > 3 && juce::String(argv[3]) == "update")
-        static_cast<PluginEditor*>(editor.get())->showUpdate("1.0.2");
+        static_cast<PluginEditor*>(editor.get())->showUpdate("1.1.0");
     const float scale = argc > 4 ? juce::String(argv[4]).getFloatValue() : 1.0f;
     editor->setSize(juce::roundToInt(PluginEditor::kWidth * scale), juce::roundToInt(PluginEditor::kHeight * scale));
     auto img = editor->createComponentSnapshot(editor->getLocalBounds(), true, 1.0f);
